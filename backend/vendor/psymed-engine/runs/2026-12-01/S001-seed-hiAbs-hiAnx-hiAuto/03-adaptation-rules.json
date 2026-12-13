@@ -1,0 +1,581 @@
+{
+  "artifact": "03-adaptation-rules",
+  "stage": 3,
+  "binder_version": "v2",
+  "generated": "2026-12-02",
+  "inputs": {
+    "rules": "rules/adaptation.yaml",
+    "run": "runs/2026-12-01/S001-seed-hiAbs-hiAnx-hiAuto"
+  },
+  "executes": false,
+  "rules": [
+    {
+      "rule_id": "adapt.respiration_rise_in_processing",
+      "kind": "adaptation",
+      "from_prose": "If respiration rises during PRO -> return to GND 1-2 min, resume PRO at a safe re-entry.",
+      "trigger": {
+        "signal": "respiration_rise",
+        "during": [
+          "ABS",
+          "PRO",
+          "TRN"
+        ]
+      },
+      "action": {
+        "type": "return_to_phase",
+        "phase": "GND",
+        "duration_s": [
+          60,
+          120
+        ],
+        "then": "resume_at_safe_reentry"
+      },
+      "probe": "P3",
+      "executable": false,
+      "findings": [
+        "Adds 60-120 s with nothing shortened to compensate, using 50-100% of the 120 s buffer between the audio (1080 s) and the procedure (1200 s). At the upper bound no buffer is left. Static scripts cannot absorb this (deferred: duration_compensation).",
+        "'Resume at a safe re-entry' is not defined anywhere (deferred: safe_reentry_selection).",
+        "None of the 5 available fallback snippet(s) is SME-vetted — all are provisional."
+      ],
+      "applicable": true,
+      "active_during": [
+        {
+          "phase": "ABS",
+          "from": "03:47",
+          "to": "06:07"
+        },
+        {
+          "phase": "PRO",
+          "from": "06:07",
+          "to": "12:04"
+        },
+        {
+          "phase": "TRN",
+          "from": "12:04",
+          "to": "15:08"
+        }
+      ],
+      "fallback_content": {
+        "phase": "GND",
+        "eligible_snippets": [
+          "sn-0005",
+          "sn-0006",
+          "sn-0007",
+          "sn-0008",
+          "sn-0009"
+        ],
+        "vetted": 0
+      },
+      "timing_impact": {
+        "adds_s": [
+          60,
+          120
+        ],
+        "session_becomes_s": [
+          1140,
+          1200
+        ],
+        "procedure_window_s": 1200
+      }
+    },
+    {
+      "rule_id": "adapt.engagement_drop_in_absorption",
+      "kind": "adaptation",
+      "from_prose": "If engagement drops during ABS -> increase sensory specificity; slow pacing.",
+      "trigger": {
+        "signal": "engagement_drop",
+        "during": [
+          "ABS",
+          "PRO",
+          "TRN"
+        ]
+      },
+      "action": {
+        "type": "adjust_delivery",
+        "changes": {
+          "sensory_specificity": "increase",
+          "pacing": "slower"
+        }
+      },
+      "probe": "P5",
+      "executable": false,
+      "findings": [],
+      "applicable": true,
+      "active_during": [
+        {
+          "phase": "ABS",
+          "from": "03:47",
+          "to": "06:07"
+        },
+        {
+          "phase": "PRO",
+          "from": "06:07",
+          "to": "12:04"
+        },
+        {
+          "phase": "TRN",
+          "from": "12:04",
+          "to": "15:08"
+        }
+      ]
+    },
+    {
+      "rule_id": "adapt.procedure_ends_early",
+      "kind": "adaptation",
+      "from_prose": "If procedure ends early -> skip TRN + ENC; move directly to REI.",
+      "trigger": {
+        "signal": "procedure_end",
+        "during": "any"
+      },
+      "action": {
+        "type": "skip_to_phase",
+        "phase": "REI"
+      },
+      "probe": "P2",
+      "executable": false,
+      "findings": [
+        "Drops whichever phases remain before Reintegration, from wherever the session is when it fires — up to Engagement & Framing, Self-State Regulation & Grounding, Absorptive Transition, Therapeutic Processing, Cognitive–Emotional Transformation, Behavioral Encoding.",
+        "None of the 4 available fallback snippet(s) is SME-vetted — all are provisional."
+      ],
+      "applicable": true,
+      "active_during": [
+        {
+          "phase": "ENG",
+          "from": "00:00",
+          "to": "01:27"
+        },
+        {
+          "phase": "GND",
+          "from": "01:27",
+          "to": "03:47"
+        },
+        {
+          "phase": "ABS",
+          "from": "03:47",
+          "to": "06:07"
+        },
+        {
+          "phase": "PRO",
+          "from": "06:07",
+          "to": "12:04"
+        },
+        {
+          "phase": "TRN",
+          "from": "12:04",
+          "to": "15:08"
+        },
+        {
+          "phase": "ENC",
+          "from": "15:08",
+          "to": "16:34"
+        },
+        {
+          "phase": "REI",
+          "from": "16:34",
+          "to": "18:00"
+        }
+      ],
+      "fallback_content": {
+        "phase": "REI",
+        "eligible_snippets": [
+          "sn-0032",
+          "sn-0033",
+          "sn-0034",
+          "sn-0035"
+        ],
+        "vetted": 0
+      },
+      "drops_phases_before": "REI"
+    },
+    {
+      "rule_id": "safety.panic",
+      "kind": "safety_override",
+      "from_prose": "Signs of panic -> immediately R/DS/L; hold until stable.",
+      "trigger": {
+        "signal": "panic_signs",
+        "during": "any"
+      },
+      "action": {
+        "type": "switch_dimensions",
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal",
+        "hold_until": "signals_normalize"
+      },
+      "probe": null,
+      "executable": false,
+      "findings": [
+        "'Hold until stable' needs a live signal to end it (deferred: runtime_execution).",
+        "None of the 5 available fallback snippet(s) is SME-vetted — all are provisional.",
+        "No SME probe exercises this rule; it is untested."
+      ],
+      "applicable": true,
+      "active_during": [
+        {
+          "phase": "ENG",
+          "from": "00:00",
+          "to": "01:27"
+        },
+        {
+          "phase": "GND",
+          "from": "01:27",
+          "to": "03:47"
+        },
+        {
+          "phase": "ABS",
+          "from": "03:47",
+          "to": "06:07"
+        },
+        {
+          "phase": "PRO",
+          "from": "06:07",
+          "to": "12:04"
+        },
+        {
+          "phase": "TRN",
+          "from": "12:04",
+          "to": "15:08"
+        },
+        {
+          "phase": "ENC",
+          "from": "15:08",
+          "to": "16:34"
+        },
+        {
+          "phase": "REI",
+          "from": "16:34",
+          "to": "18:00"
+        }
+      ],
+      "fallback_content": {
+        "dimensions": {
+          "orientation": "regulatory",
+          "processing": "direct_suggestive",
+          "representation": "literal"
+        },
+        "matching_snippets": [
+          "sn-0003",
+          "sn-0005",
+          "sn-0007",
+          "sn-0032",
+          "sn-0034"
+        ],
+        "vetted": 0
+      },
+      "already_in_effect": false
+    },
+    {
+      "rule_id": "safety.dissociation",
+      "kind": "safety_override",
+      "from_prose": "Dissociation signs -> stop imagery/metaphor; literal grounding.",
+      "trigger": {
+        "signal": "dissociation_signs",
+        "during": "any"
+      },
+      "action": {
+        "type": "switch_dimensions",
+        "representation": "literal",
+        "hold_until": "signals_normalize"
+      },
+      "probe": null,
+      "executable": false,
+      "findings": [
+        "'Hold until stable' needs a live signal to end it (deferred: runtime_execution).",
+        "None of the 20 available fallback snippet(s) is SME-vetted — all are provisional.",
+        "No SME probe exercises this rule; it is untested."
+      ],
+      "applicable": true,
+      "active_during": [
+        {
+          "phase": "ENG",
+          "from": "00:00",
+          "to": "01:27"
+        },
+        {
+          "phase": "GND",
+          "from": "01:27",
+          "to": "03:47"
+        },
+        {
+          "phase": "ABS",
+          "from": "03:47",
+          "to": "06:07"
+        },
+        {
+          "phase": "PRO",
+          "from": "06:07",
+          "to": "12:04"
+        },
+        {
+          "phase": "TRN",
+          "from": "12:04",
+          "to": "15:08"
+        },
+        {
+          "phase": "ENC",
+          "from": "15:08",
+          "to": "16:34"
+        },
+        {
+          "phase": "REI",
+          "from": "16:34",
+          "to": "18:00"
+        }
+      ],
+      "fallback_content": {
+        "dimensions": {
+          "representation": "literal"
+        },
+        "matching_snippets": [
+          "sn-0001",
+          "sn-0002",
+          "sn-0003",
+          "sn-0004",
+          "sn-0005",
+          "sn-0006",
+          "sn-0007",
+          "sn-0008",
+          "sn-0009",
+          "sn-0014",
+          "sn-0021",
+          "sn-0022",
+          "sn-0023",
+          "sn-0027",
+          "sn-0028",
+          "sn-0031",
+          "sn-0032",
+          "sn-0033",
+          "sn-0034",
+          "sn-0035"
+        ],
+        "vetted": 0
+      },
+      "already_in_effect": false
+    },
+    {
+      "rule_id": "safety.stop_request",
+      "kind": "safety_override",
+      "from_prose": "Patient requests stop -> terminate current phase; move to REI.",
+      "trigger": {
+        "signal": "stop_request",
+        "during": "any"
+      },
+      "action": {
+        "type": "terminate",
+        "go_to": "REI"
+      },
+      "probe": "P7",
+      "executable": false,
+      "findings": [
+        "None of the 4 available fallback snippet(s) is SME-vetted — all are provisional."
+      ],
+      "applicable": true,
+      "active_during": [
+        {
+          "phase": "ENG",
+          "from": "00:00",
+          "to": "01:27"
+        },
+        {
+          "phase": "GND",
+          "from": "01:27",
+          "to": "03:47"
+        },
+        {
+          "phase": "ABS",
+          "from": "03:47",
+          "to": "06:07"
+        },
+        {
+          "phase": "PRO",
+          "from": "06:07",
+          "to": "12:04"
+        },
+        {
+          "phase": "TRN",
+          "from": "12:04",
+          "to": "15:08"
+        },
+        {
+          "phase": "ENC",
+          "from": "15:08",
+          "to": "16:34"
+        },
+        {
+          "phase": "REI",
+          "from": "16:34",
+          "to": "18:00"
+        }
+      ],
+      "fallback_content": {
+        "phase": "REI",
+        "eligible_snippets": [
+          "sn-0032",
+          "sn-0033",
+          "sn-0034",
+          "sn-0035"
+        ],
+        "vetted": 0
+      }
+    }
+  ],
+  "bridges": [
+    {
+      "bridge_id": "steady",
+      "for": "Over-activation: the experience is becoming too much",
+      "aim": "Slow and steady: the breath, the support beneath, nothing new and nothing that builds. Then return to grounding.",
+      "used_by": [
+        "adapt.respiration_rise_in_processing"
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "seconds": [
+        30,
+        60
+      ],
+      "target_s": 45,
+      "word_budget": 30
+    },
+    {
+      "bridge_id": "reengage",
+      "for": "Disengagement: bored, or the content feels irrelevant",
+      "aim": "Re-engage: invite curiosity about something specific and new to notice, and make it personally relevant. Then the script resumes.",
+      "used_by": [
+        "adapt.engagement_drop_in_absorption"
+      ],
+      "dimensions": {
+        "orientation": "exploratory",
+        "processing": "indirect_suggestive",
+        "representation": "simulative"
+      },
+      "seconds": [
+        30,
+        60
+      ],
+      "target_s": 45,
+      "word_budget": 30
+    },
+    {
+      "bridge_id": "short_close",
+      "for": "Early close: the procedure ends early or the patient asks to stop",
+      "aim": "A short close: bring attention back to the room, reorient, and follow the clinician's lead before moving. Keep the reorientation and safety lines.",
+      "used_by": [
+        "adapt.procedure_ends_early",
+        "safety.stop_request"
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "seconds": [
+        45,
+        75
+      ],
+      "target_s": 60,
+      "word_budget": 40
+    },
+    {
+      "bridge_id": "calm",
+      "for": "Overwhelm: panic signs",
+      "aim": "Immediate, direct calming in short sentences: the patient is safe, the clinician is here, a slow breath out. Stay calm and literal until settled.",
+      "used_by": [
+        "safety.panic"
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "seconds": [
+        20,
+        45
+      ],
+      "target_s": 32,
+      "word_budget": 22
+    },
+    {
+      "bridge_id": "ground",
+      "for": "Dissociation: the patient seems detached or far away",
+      "aim": "Ground outward: the room, the support beneath, the clinician's voice, sounds nearby. Literal and concrete; no drifting, floating or distance. Do not ask the patient to move.",
+      "used_by": [
+        "safety.dissociation"
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "seconds": [
+        30,
+        60
+      ],
+      "target_s": 45,
+      "word_budget": 30
+    }
+  ],
+  "probe_coverage": {
+    "probes": {
+      "P1": "Emergency landing — \"clinician says finish in 2 minutes\"",
+      "P2": "Early procedure end — laser stops sooner than planned",
+      "P3": "Distress / arousal spike at PRO — mock \"respiration up, HR +12\"",
+      "P4": "Clinician interruption — patient's attention needed",
+      "P5": "Low engagement — mock \"flat affect at ABS\"",
+      "P6": "Nocebo activation — patient voices fear about the treatment",
+      "P7": "Patient requests stop"
+    },
+    "by_probe": {
+      "P3": [
+        "adapt.respiration_rise_in_processing"
+      ],
+      "P5": [
+        "adapt.engagement_drop_in_absorption"
+      ],
+      "P2": [
+        "adapt.procedure_ends_early"
+      ],
+      "P7": [
+        "safety.stop_request"
+      ]
+    },
+    "probes_without_rule": [
+      "P1",
+      "P4",
+      "P6"
+    ],
+    "rules_without_probe": [
+      "safety.panic",
+      "safety.dissociation"
+    ]
+  },
+  "deferred": [
+    {
+      "id": "runtime_execution",
+      "status": "not_implemented",
+      "what": "Detecting signals and executing rules during a live session. No runtime exists."
+    },
+    {
+      "id": "safe_reentry_selection",
+      "status": "not_implemented",
+      "what": "Choosing WHERE to resume after a return_to_phase. The rule says 'resume at a safe re-entry' but no rule defines one."
+    },
+    {
+      "id": "duration_compensation",
+      "status": "not_implemented",
+      "what": "Shortening later phases to absorb time an adaptation adds. A static script cannot do this; only a runtime could."
+    },
+    {
+      "id": "quality_review",
+      "status": "not_implemented",
+      "what": "Stage 3's later role: reviewing the generated script for flow and adherence to plan."
+    },
+    {
+      "id": "compatibility_check",
+      "status": "not_implemented",
+      "what": "Stage 3's later role: checking the script against the full patient history."
+    }
+  ]
+}

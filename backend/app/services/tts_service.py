@@ -1,120 +1,192 @@
 """
-Text-to-speech service using OpenAI TTS API.
-Generates 3 audio files per session (before, during, after).
-Handles the 4096-character TTS limit by chunking at sentence boundaries.
+Text-to-speech using Google Cloud TTS (Chirp 3 HD).
+
+The engine timeline is speech segments and explicit pauses. Pauses become SSML
+<break> tags so the silence is part of the synthesized audio, not a gap we
+splice in afterwards. Requests are capped at 5,000 bytes, so a long script is
+split at segment boundaries and the MP3s are joined.
 """
 
-import os
-import re
+from __future__ import annotations
+
+import base64
+import html
+import io
 import logging
-from openai import OpenAI
+import os
+
+import httpx
+
 from app.config import get_settings
 
 logger = logging.getLogger(__name__)
 
-TTS_CHAR_LIMIT = 4000  # Stay below OpenAI's 4096 hard limit
-MEDIA_DIR = os.path.join(os.path.dirname(__file__), '..', '..', 'media', 'sessions')
+MEDIA_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "media", "sessions")
+TTS_URL = "https://texttospeech.googleapis.com/v1/text:synthesize"
+# Stay under Google's 5,000-byte request limit once <speak> wrappers are added.
+SSML_BYTE_LIMIT = 4500
+# One <break> is kept to 10s; longer pauses are several breaks in a row.
+MAX_BREAK_S = 10
+
+# Short id stored on the profile -> Chirp 3 HD voice name.
+VOICES = {
+    "leda": "en-US-Chirp3-HD-Leda",
+    "aoede": "en-US-Chirp3-HD-Aoede",
+    "kore": "en-US-Chirp3-HD-Kore",
+    "charon": "en-US-Chirp3-HD-Charon",
+    "fenrir": "en-US-Chirp3-HD-Fenrir",
+    "puck": "en-US-Chirp3-HD-Puck",
+}
+DEFAULT_VOICE = "leda"
+# Older stored voice ids still map onto the Chirp 3 HD voices.
+LEGACY_VOICES = {
+    "alloy": "leda",
+    "nova": "aoede",
+    "shimmer": "kore",
+    "echo": "charon",
+    "onyx": "fenrir",
+    "fable": "puck",
+}
 
 
-def get_audio_path(session_id: str, phase: str) -> str:
+def resolve_voice(voice: str | None) -> str:
+    """Map a stored or submitted voice to a known id. Unknown values become the default."""
+    key = (voice or "").strip().lower()
+    key = LEGACY_VOICES.get(key, key)
+    return key if key in VOICES else DEFAULT_VOICE
+
+
+def get_audio_path(session_id: str) -> str:
     os.makedirs(MEDIA_DIR, exist_ok=True)
-    return os.path.join(MEDIA_DIR, f"{session_id}_{phase}.mp3")
+    return os.path.join(MEDIA_DIR, f"{session_id}.mp3")
 
 
-def _split_into_sentences(text: str) -> list[str]:
-    sentences = re.split(r'(?<=[.!?])\s+', text.strip())
-    return [s.strip() for s in sentences if s.strip()]
+def _break_ssml(seconds: float) -> str:
+    remaining = seconds
+    parts: list[str] = []
+    while remaining > 0.05:
+        chunk = min(remaining, MAX_BREAK_S)
+        remaining -= chunk
+        rendered = f"{chunk:.3f}".rstrip("0").rstrip(".")
+        parts.append(f'<break time="{rendered}s"/>')
+    return "".join(parts)
 
 
-def _chunk_text(text: str, max_len: int = TTS_CHAR_LIMIT) -> list[str]:
-    """Split text into chunks at sentence boundaries, each under max_len chars."""
-    if len(text) <= max_len:
-        return [text]
+def _piece_ssml(item: dict) -> str:
+    say = item.get("say")
+    if isinstance(say, str) and say.strip():
+        return html.escape(say.strip())
+    pause = item.get("pause_s")
+    if isinstance(pause, (int, float)) and pause > 0:
+        return _break_ssml(float(pause))
+    return ""
 
-    sentences = _split_into_sentences(text)
-    chunks = []
-    current = ""
-    for sentence in sentences:
-        if len(sentence) > max_len:
-            logger.warning(f"Single sentence exceeds {max_len} chars; truncating")
-            sentence = sentence[:max_len]
-        if len(current) + len(sentence) + 1 <= max_len:
-            current = (current + " " + sentence).strip()
+
+def _wrap(inner: str) -> str:
+    return f"<speak>{inner}</speak>"
+
+
+def build_ssml_chunks(timeline: list[dict]) -> list[str]:
+    """Pack the timeline into SSML documents under the request size limit."""
+    pieces: list[str] = []
+    for item in timeline:
+        piece = _piece_ssml(item)
+        if not piece:
+            continue
+        if len(_wrap(piece).encode()) > SSML_BYTE_LIMIT and item.get("say"):
+            pieces.extend(_split_say(item["say"]))
         else:
-            if current:
-                chunks.append(current)
-            current = sentence
+            pieces.append(piece)
+
+    chunks: list[str] = []
+    current: list[str] = []
+    size = len(_wrap("").encode())
+    for piece in pieces:
+        piece_size = len(piece.encode())
+        if current and size + piece_size > SSML_BYTE_LIMIT:
+            chunks.append(_wrap("".join(current)))
+            current = []
+            size = len(_wrap("").encode())
+        current.append(piece)
+        size += piece_size
     if current:
-        chunks.append(current)
+        chunks.append(_wrap("".join(current)))
     return chunks
 
 
-def generate_audio(session_id: str, phase: str, script: str, voice: str) -> str:
-    """
-    Generate an MP3 audio file for the given script.
-    Returns the file path.
-    """
-    settings = get_settings()
-    client = OpenAI(api_key=settings.openai_api_key)
-    out_path = get_audio_path(session_id, phase)
+def _split_say(text: str) -> list[str]:
+    """Split one long spoken line so each piece fits in a request."""
+    words = html.escape(text.strip()).split()
+    parts: list[str] = []
+    current = ""
+    limit = SSML_BYTE_LIMIT - len(_wrap("").encode())
+    for word in words:
+        candidate = f"{current} {word}".strip()
+        if len(candidate.encode()) > limit and current:
+            parts.append(current)
+            current = word
+        else:
+            current = candidate
+    if current:
+        parts.append(current)
+    return parts
 
-    chunks = _chunk_text(script)
 
-    if len(chunks) == 1:
-        response = client.audio.speech.create(
-            model="tts-1-hd",
-            voice=voice,  # type: ignore[arg-type]
-            input=chunks[0],
-        )
+def _synthesize(ssml: str, voice_name: str, api_key: str) -> bytes:
+    response = httpx.post(
+        TTS_URL,
+        params={"key": api_key},
+        json={
+            "input": {"ssml": ssml},
+            "voice": {"languageCode": "en-US", "name": voice_name},
+            "audioConfig": {"audioEncoding": "MP3"},
+        },
+        timeout=180,
+    )
+    if response.status_code >= 400:
+        detail = response.text[:500]
+        raise RuntimeError(f"Google TTS failed ({response.status_code}): {detail}")
+    content = response.json().get("audioContent")
+    if not content:
+        raise RuntimeError("Google TTS returned no audio")
+    return base64.b64decode(content)
+
+
+def _write_mp3(parts: list[bytes], out_path: str) -> None:
+    if len(parts) == 1:
         with open(out_path, "wb") as f:
-            f.write(response.content)
-        logger.info(f"Generated audio: {out_path} ({len(script)} chars, 1 chunk)")
-    else:
-        # Multiple chunks — concatenate audio bytes directly (simple concat of MP3 frames)
-        logger.info(f"Script exceeds {TTS_CHAR_LIMIT} chars; generating {len(chunks)} chunks")
-        audio_parts = []
-        for i, chunk in enumerate(chunks):
-            response = client.audio.speech.create(
-                model="tts-1-hd",
-                voice=voice,  # type: ignore[arg-type]
-                input=chunk,
-            )
-            audio_parts.append(response.content)
-            logger.info(f"  Chunk {i+1}/{len(chunks)}: {len(chunk)} chars")
+            f.write(parts[0])
+        return
+    try:
+        from pydub import AudioSegment
 
-        try:
-            # Prefer pydub for proper MP3 concatenation
-            from pydub import AudioSegment
-            import io
-            combined = AudioSegment.empty()
-            for part in audio_parts:
-                segment = AudioSegment.from_mp3(io.BytesIO(part))
-                combined += segment
-            combined.export(out_path, format="mp3")
-        except Exception:
-            # Fallback: raw bytes concat (good enough for prototype)
-            logger.warning("pydub not available or failed; using raw bytes concat")
-            with open(out_path, "wb") as f:
-                for part in audio_parts:
-                    f.write(part)
+        combined = AudioSegment.empty()
+        for part in parts:
+            combined += AudioSegment.from_mp3(io.BytesIO(part))
+        combined.export(out_path, format="mp3")
+    except Exception as exc:
+        logger.warning("Could not join MP3s with pydub (%s); appending bytes. Install ffmpeg for clean joins.", exc)
+        with open(out_path, "wb") as f:
+            for part in parts:
+                f.write(part)
 
+
+def generate_session_audio(session_id: str, timeline: list[dict], voice: str) -> str:
+    """Synthesize the full session, including engine pauses. Returns the MP3 path."""
+    settings = get_settings()
+    if not settings.google_tts_api_key:
+        raise RuntimeError("GOOGLE_TTS_API_KEY is not set")
+
+    voice_id = resolve_voice(voice)
+    chunks = build_ssml_chunks(timeline)
+    if not chunks:
+        raise RuntimeError("Script has nothing to speak")
+
+    pause_s = sum(float(item["pause_s"]) for item in timeline if item.get("pause_s"))
+    logger.info(
+        "Google TTS: voice=%s chunks=%d pause_s=%.0f", voice_id, len(chunks), pause_s
+    )
+    parts = [_synthesize(ssml, VOICES[voice_id], settings.google_tts_api_key) for ssml in chunks]
+    out_path = get_audio_path(session_id)
+    _write_mp3(parts, out_path)
     return out_path
-
-
-def generate_session_audio(
-    session_id: str,
-    scripts: dict[str, str],
-    voice: str,
-) -> dict[str, str]:
-    """Generate all 3 phase audio files. Returns dict of phase -> file path."""
-    paths = {}
-    for phase_key, script_key in [
-        ("before", "before_script"),
-        ("during", "during_script"),
-        ("after", "after_script"),
-    ]:
-        script = scripts.get(script_key, "")
-        if not script:
-            continue
-        paths[phase_key] = generate_audio(session_id, phase_key, script, voice)
-    return paths

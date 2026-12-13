@@ -1,0 +1,976 @@
+{
+  "artifact": "02-personalization",
+  "stage": 2,
+  "planner_version": "v2",
+  "generated": "2026-12-01",
+  "inputs": {
+    "profile": "library/_work/Q0002/00-profile.yaml",
+    "selection": "library/_work/Q0002/01-template-selection.json",
+    "template": "rules/templates/pain-clinic-lllt.mother.yaml",
+    "banks": [
+      "bank/snippets.yaml",
+      "bank/sources/relaxation-techniques.yaml"
+    ],
+    "personalization_rules": "rules/personalization.yaml"
+  },
+  "template_id": "pain-clinic-lllt",
+  "session_s": 1380,
+  "session_source": "clinic spec audio_target_min",
+  "psychology": {
+    "absorption": "low",
+    "anxiety": "low",
+    "autonomy": "high",
+    "dissociation": "low"
+  },
+  "prior_sessions": {
+    "count": 0,
+    "feedback_signals": [],
+    "note": "None recorded: the plan follows the mother template except for pre-session rules."
+  },
+  "screening": {
+    "active": [],
+    "note": "Passages containing a listed word are not offered (filter F5); the writer and critic receive the rules; the final script is scanned (G7)."
+  },
+  "pacing": {
+    "pause_factor": 0.977,
+    "by": [
+      "pers.abs_low.less_pause",
+      "pers.auto_high.more_pause"
+    ],
+    "speech_fraction": 0.316,
+    "speech_fraction_default": 0.3,
+    "beat_s": [
+      2.9,
+      11.7
+    ],
+    "settle_s": [
+      14.7,
+      44.0
+    ],
+    "settle_share": 0.65
+  },
+  "rules_fired": [
+    {
+      "rule_id": "pers.anx_low.standard_pacing",
+      "when": {
+        "anxiety": "low"
+      },
+      "applies": "pre_session",
+      "effect": "Standard durations; brisker pacing; transformative-approach orientation permitted (gently) in the transformation phase.",
+      "effects": []
+    },
+    {
+      "rule_id": "pers.abs_low.less_pause",
+      "when": {
+        "absorption": "low"
+      },
+      "applies": "pre_session",
+      "effect": "Less silence: a patient who does not readily absorb into the experience is left alone less.",
+      "effects": [
+        {
+          "type": "pacing",
+          "pause_factor": 0.85
+        }
+      ]
+    },
+    {
+      "rule_id": "pers.auto_high.more_pause",
+      "when": {
+        "autonomy": "high"
+      },
+      "applies": "pre_session",
+      "effect": "More silence: a patient who wants to stay in charge gets more room and space of their own.",
+      "effects": [
+        {
+          "type": "pacing",
+          "pause_factor": 1.15
+        }
+      ]
+    }
+  ],
+  "rules_not_fired": [
+    {
+      "rule_id": "pers.abs_low.literal_only",
+      "when": {
+        "absorption": "low"
+      },
+      "applies": "on_feedback: imagery_did_not_hold",
+      "effect": "Restrict representation to literal. No constructed scenes, no cross-domain metaphor. Content stays with actual sensation, actual body, actual room. Applies to every phase including the transformation phase, which is converted to literal framing.",
+      "effects": [
+        {
+          "type": "constrain",
+          "phases": "all",
+          "axis": "representation",
+          "allowed": [
+            "literal"
+          ]
+        },
+        {
+          "type": "set_target",
+          "phases": "all",
+          "axis": "representation",
+          "value": "literal"
+        }
+      ],
+      "reason_not_fired": "held until feedback: imagery_did_not_hold (The patient could not get into, or stay with, the imagined scenes.)"
+    },
+    {
+      "rule_id": "pers.abs_high.unlock_simulative_metaphorical",
+      "when": {
+        "absorption": "high"
+      },
+      "applies": "pre_session",
+      "effect": "Unlock simulative and metaphorical representation; permit scene-building and symbolic transformation in the absorptive-transition, processing, and transformation phases.",
+      "effects": [],
+      "reason_not_fired": "absorption is low (rule needs high)"
+    },
+    {
+      "rule_id": "pers.abs_high.extend_pro",
+      "when": {
+        "absorption": "high"
+      },
+      "applies": "on_feedback: wanted_more_time_in_imagery",
+      "effect": "Extend the processing phase duration (x~1.3 on the anxiety-adjusted base - see `precedence`), since this patient can sustain longer immersive work.",
+      "effects": [
+        {
+          "type": "duration_multiply",
+          "phases": [
+            "PRO"
+          ],
+          "factor": 1.3
+        }
+      ],
+      "reason_not_fired": "absorption is low (rule needs high)"
+    },
+    {
+      "rule_id": "pers.auto_high.invitational_only",
+      "when": {
+        "autonomy": "high"
+      },
+      "applies": "on_feedback: felt_directed",
+      "effect": "Processing style must be indirect-suggestive or reflective - never direct-suggestive. Every proposed change is framed as a possibility the patient may take up ('you may find', 'perhaps', 'if it suits you'), never as an instruction. Avoid imperatives entirely.",
+      "effects": [
+        {
+          "type": "constrain",
+          "phases": "all",
+          "axis": "processing",
+          "exclude": [
+            "direct_suggestive"
+          ]
+        }
+      ],
+      "reason_not_fired": "held until feedback: felt_directed (The patient felt told what to do or feel.)"
+    },
+    {
+      "rule_id": "pers.auto_high.exploratory_framing",
+      "when": {
+        "autonomy": "high"
+      },
+      "applies": "on_feedback: felt_directed",
+      "effect": "Lean orientation toward exploratory where a phase permits either; the patient discovers rather than being led. Preserve explicit choice points ('you can stay with this, or let it go').",
+      "effects": [
+        {
+          "type": "prefer",
+          "phases": "all",
+          "axis": "orientation",
+          "values": [
+            "exploratory"
+          ]
+        }
+      ],
+      "reason_not_fired": "held until feedback: felt_directed (The patient felt told what to do or feel.)"
+    },
+    {
+      "rule_id": "pers.auto_low.direct_permitted",
+      "when": {
+        "autonomy": "low"
+      },
+      "applies": "on_feedback: wanted_clearer_guidance",
+      "effect": "Direct-suggestive processing is welcome; this patient is comfortable being guided and does not need permissive hedging. Plain instructions ('let your shoulders drop') land better than invitations ('perhaps your shoulders may soften'). Regulatory framing is fine; no need to force exploratory.",
+      "effects": [
+        {
+          "type": "prefer",
+          "phases": "all",
+          "axis": "processing",
+          "values": [
+            "direct_suggestive"
+          ]
+        }
+      ],
+      "reason_not_fired": "autonomy is high (rule needs low)"
+    },
+    {
+      "rule_id": "pers.auto_low.reduce_hedging",
+      "when": {
+        "autonomy": "low"
+      },
+      "applies": "on_feedback: wanted_clearer_guidance",
+      "effect": "Minimize hedging language. Fewer 'perhaps' / 'you may' constructions; the guide can take a clear leading voice.",
+      "effects": [
+        {
+          "type": "generation_note",
+          "text": "Minimize hedging ('perhaps', 'you may'); the guide takes a clear leading voice."
+        }
+      ],
+      "reason_not_fired": "autonomy is high (rule needs low)"
+    },
+    {
+      "rule_id": "pers.anx_high.extend_opening",
+      "when": {
+        "anxiety": "high"
+      },
+      "applies": "on_feedback: needed_longer_settling",
+      "effect": "Extend the engagement and grounding phases (x~1.4); gate entry to the processing phase. (Pauses: see pers.anx_high.less_pause; the SME asked for less pause, not more, under high stress.)",
+      "effects": [
+        {
+          "type": "duration_multiply",
+          "phases": [
+            "ENG",
+            "GND"
+          ],
+          "factor": 1.4
+        },
+        {
+          "type": "duration_multiply",
+          "phases": [
+            "PRO"
+          ],
+          "factor": 0.5
+        }
+      ],
+      "reason_not_fired": "anxiety is low (rule needs high)"
+    },
+    {
+      "rule_id": "pers.anx_high.soften_trn",
+      "when": {
+        "anxiety": "high"
+      },
+      "applies": "pre_session",
+      "effect": "Drop transformative-approach orientation in the transformation phase (becomes regulatory); add literal safety framing. SAFETY OVERRIDE - takes precedence over other axes' claims on that phase.",
+      "effects": [
+        {
+          "type": "set_target",
+          "phases": [
+            "TRN"
+          ],
+          "axis": "orientation",
+          "value": "regulatory"
+        },
+        {
+          "type": "constrain",
+          "phases": [
+            "TRN"
+          ],
+          "axis": "orientation",
+          "exclude": [
+            "transformative_approach"
+          ]
+        },
+        {
+          "type": "set_target",
+          "phases": [
+            "TRN"
+          ],
+          "axis": "representation",
+          "value": "literal"
+        },
+        {
+          "type": "constrain",
+          "phases": [
+            "TRN"
+          ],
+          "axis": "representation",
+          "allowed": [
+            "literal"
+          ]
+        }
+      ],
+      "reason_not_fired": "anxiety is low (rule needs high)"
+    },
+    {
+      "rule_id": "pers.anx_high.extend_rei",
+      "when": {
+        "anxiety": "high"
+      },
+      "applies": "on_feedback: ending_too_abrupt",
+      "effect": "Lengthen the reintegration phase; extra reorientation and reassurance on close.",
+      "effects": [
+        {
+          "type": "duration_multiply",
+          "phases": [
+            "REI"
+          ],
+          "factor": 1.4
+        }
+      ],
+      "reason_not_fired": "anxiety is low (rule needs high)"
+    },
+    {
+      "rule_id": "pers.dissoc_high.force_literal",
+      "when": {
+        "dissociation": "high"
+      },
+      "applies": "pre_session",
+      "effect": "Force literal, low-ambiguity phrasing; no indirect suggestion; external grounding. Overrides absorption's representation unlock.",
+      "effects": [
+        {
+          "type": "constrain",
+          "phases": "all",
+          "axis": "representation",
+          "allowed": [
+            "literal"
+          ]
+        },
+        {
+          "type": "constrain",
+          "phases": "all",
+          "axis": "processing",
+          "exclude": [
+            "indirect_suggestive"
+          ]
+        }
+      ],
+      "reason_not_fired": "dissociation is low (rule needs high)"
+    },
+    {
+      "rule_id": "pers.anx_high.less_pause",
+      "when": {
+        "anxiety": "high"
+      },
+      "applies": "pre_session",
+      "effect": "Less silence: an anxious patient has more continuous voice presence and shorter pauses.",
+      "effects": [
+        {
+          "type": "pacing",
+          "pause_factor": 0.85
+        }
+      ],
+      "reason_not_fired": "anxiety is low (rule needs high)"
+    },
+    {
+      "rule_id": "pers.abs_low.reengage_concrete",
+      "when": {
+        "absorption": "low"
+      },
+      "applies": "on_feedback: disengaged",
+      "effect": "Re-engage through concrete, real experience: specific, checkable sensations and details of the actual room; more voice.",
+      "effects": [
+        {
+          "type": "generation_note",
+          "text": "Re-engage through concrete, real experience: name specific sensations and details of the actual room the patient can check for themselves."
+        },
+        {
+          "type": "pacing",
+          "pause_factor": 0.85
+        }
+      ],
+      "reason_not_fired": "held until feedback: disengaged (The patient felt bored, or the content felt irrelevant to them.)"
+    },
+    {
+      "rule_id": "pers.abs_high.reengage_imagery",
+      "when": {
+        "absorption": "high"
+      },
+      "applies": "on_feedback: disengaged",
+      "effect": "Re-engage through richer imagery that is personally relevant; fewer generic scenes.",
+      "effects": [
+        {
+          "type": "prefer",
+          "phases": [
+            "ABS",
+            "PRO"
+          ],
+          "axis": "representation",
+          "values": [
+            "simulative",
+            "metaphorical"
+          ]
+        },
+        {
+          "type": "generation_note",
+          "text": "Make the imagery richer and personally relevant (a kind of place the patient values); avoid generic scenes."
+        }
+      ],
+      "reason_not_fired": "absorption is low (rule needs high)"
+    },
+    {
+      "rule_id": "pers.any.overwhelmed_steady",
+      "when": {},
+      "applies": "on_feedback: overwhelmed",
+      "effect": "Keep intensity low: longer grounding, no confrontation in the transformation phase, fewer and gentler images, nothing that builds.",
+      "effects": [
+        {
+          "type": "duration_multiply",
+          "phases": [
+            "GND"
+          ],
+          "factor": 1.3
+        },
+        {
+          "type": "constrain",
+          "phases": [
+            "TRN"
+          ],
+          "axis": "orientation",
+          "exclude": [
+            "transformative_approach"
+          ]
+        },
+        {
+          "type": "prefer",
+          "phases": [
+            "ABS",
+            "PRO"
+          ],
+          "axis": "representation",
+          "values": [
+            "literal"
+          ]
+        },
+        {
+          "type": "generation_note",
+          "text": "Keep intensity low: fewer and gentler images, more grounding, nothing that builds or escalates."
+        }
+      ],
+      "reason_not_fired": "held until feedback: overwhelmed (It was too much: the experience felt too intense or overwhelming.)"
+    },
+    {
+      "rule_id": "pers.any.detached_ground",
+      "when": {},
+      "applies": "on_feedback: detached",
+      "effect": "Ground outward: literal, low-ambiguity content anchored in the room and the clinician's presence; no indirect suggestion.",
+      "effects": [
+        {
+          "type": "constrain",
+          "phases": "all",
+          "axis": "representation",
+          "allowed": [
+            "literal"
+          ]
+        },
+        {
+          "type": "constrain",
+          "phases": "all",
+          "axis": "processing",
+          "exclude": [
+            "indirect_suggestive"
+          ]
+        },
+        {
+          "type": "generation_note",
+          "text": "Anchor outward: the room, the support beneath the patient, the clinician's presence. No drifting, floating or distance."
+        }
+      ],
+      "reason_not_fired": "held until feedback: detached (The patient felt detached, spaced out or far away.)"
+    }
+  ],
+  "durations": [
+    {
+      "phase": "ENG",
+      "template_pct": 8,
+      "flex_pct": [
+        4,
+        13
+      ],
+      "base_s": 110.4,
+      "factors": [],
+      "combined_factor": 1,
+      "requested_s": 110.4,
+      "final_s": 111,
+      "final_pct": 8.0,
+      "clamped": null
+    },
+    {
+      "phase": "GND",
+      "template_pct": 13,
+      "flex_pct": [
+        8,
+        21
+      ],
+      "base_s": 179.4,
+      "factors": [],
+      "combined_factor": 1,
+      "requested_s": 179.4,
+      "final_s": 179,
+      "final_pct": 13.0,
+      "clamped": null
+    },
+    {
+      "phase": "ABS",
+      "template_pct": 13,
+      "flex_pct": [
+        8,
+        21
+      ],
+      "base_s": 179.4,
+      "factors": [],
+      "combined_factor": 1,
+      "requested_s": 179.4,
+      "final_s": 179,
+      "final_pct": 13.0,
+      "clamped": null
+    },
+    {
+      "phase": "PRO",
+      "template_pct": 33,
+      "flex_pct": [
+        20,
+        63
+      ],
+      "base_s": 455.4,
+      "factors": [],
+      "combined_factor": 1,
+      "requested_s": 455.4,
+      "final_s": 456,
+      "final_pct": 33.0,
+      "clamped": null
+    },
+    {
+      "phase": "TRN",
+      "template_pct": 17,
+      "flex_pct": [
+        8,
+        25
+      ],
+      "base_s": 234.6,
+      "factors": [],
+      "combined_factor": 1,
+      "requested_s": 234.6,
+      "final_s": 235,
+      "final_pct": 17.0,
+      "clamped": null
+    },
+    {
+      "phase": "ENC",
+      "template_pct": 8,
+      "flex_pct": [
+        4,
+        13
+      ],
+      "base_s": 110.4,
+      "factors": [],
+      "combined_factor": 1,
+      "requested_s": 110.4,
+      "final_s": 110,
+      "final_pct": 8.0,
+      "clamped": null
+    },
+    {
+      "phase": "REI",
+      "template_pct": 8,
+      "flex_pct": [
+        4,
+        13
+      ],
+      "base_s": 110.4,
+      "factors": [],
+      "combined_factor": 1,
+      "requested_s": 110.4,
+      "final_s": 110,
+      "final_pct": 8.0,
+      "clamped": null
+    }
+  ],
+  "duration_method": "Each phase starts at its template share of the session, is multiplied by every fired duration factor, then all phases are rescaled together to fill the session exactly. A phase pushed outside its flexible range is fixed at the bound and the others are rescaled again. Seconds are rounded so the total is exact.",
+  "speech_budget": {
+    "speech_fraction": 0.316,
+    "seconds_per_word": 0.476,
+    "words_by_phase": {
+      "ENG": 74,
+      "GND": 119,
+      "ABS": 119,
+      "PRO": 303,
+      "TRN": 156,
+      "ENC": 73,
+      "REI": 73
+    }
+  },
+  "cells": {
+    "ENG": {
+      "target": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "template_target": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "allowed": {
+        "orientation": {
+          "values": [
+            "exploratory",
+            "regulatory",
+            "transformative_approach"
+          ],
+          "by": []
+        },
+        "processing": {
+          "values": [
+            "reflective",
+            "indirect_suggestive",
+            "direct_suggestive"
+          ],
+          "by": []
+        },
+        "representation": {
+          "values": [
+            "literal",
+            "simulative",
+            "metaphorical"
+          ],
+          "by": []
+        }
+      },
+      "prefer": {
+        "orientation": {
+          "values": [],
+          "by": []
+        },
+        "processing": {
+          "values": [],
+          "by": []
+        },
+        "representation": {
+          "values": [],
+          "by": []
+        }
+      },
+      "target_changes": [],
+      "factors": [],
+      "notes": []
+    },
+    "GND": {
+      "target": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "template_target": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "allowed": {
+        "orientation": {
+          "values": [
+            "exploratory",
+            "regulatory",
+            "transformative_approach"
+          ],
+          "by": []
+        },
+        "processing": {
+          "values": [
+            "reflective",
+            "indirect_suggestive",
+            "direct_suggestive"
+          ],
+          "by": []
+        },
+        "representation": {
+          "values": [
+            "literal",
+            "simulative",
+            "metaphorical"
+          ],
+          "by": []
+        }
+      },
+      "prefer": {
+        "orientation": {
+          "values": [],
+          "by": []
+        },
+        "processing": {
+          "values": [],
+          "by": []
+        },
+        "representation": {
+          "values": [],
+          "by": []
+        }
+      },
+      "target_changes": [],
+      "factors": [],
+      "notes": []
+    },
+    "ABS": {
+      "target": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "simulative"
+      },
+      "template_target": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "simulative"
+      },
+      "allowed": {
+        "orientation": {
+          "values": [
+            "exploratory",
+            "regulatory",
+            "transformative_approach"
+          ],
+          "by": []
+        },
+        "processing": {
+          "values": [
+            "reflective",
+            "indirect_suggestive",
+            "direct_suggestive"
+          ],
+          "by": []
+        },
+        "representation": {
+          "values": [
+            "literal",
+            "simulative",
+            "metaphorical"
+          ],
+          "by": []
+        }
+      },
+      "prefer": {
+        "orientation": {
+          "values": [],
+          "by": []
+        },
+        "processing": {
+          "values": [],
+          "by": []
+        },
+        "representation": {
+          "values": [],
+          "by": []
+        }
+      },
+      "target_changes": [],
+      "factors": [],
+      "notes": []
+    },
+    "PRO": {
+      "target": {
+        "orientation": "regulatory",
+        "processing": "indirect_suggestive",
+        "representation": "simulative"
+      },
+      "template_target": {
+        "orientation": "regulatory",
+        "processing": "indirect_suggestive",
+        "representation": "simulative"
+      },
+      "allowed": {
+        "orientation": {
+          "values": [
+            "exploratory",
+            "regulatory",
+            "transformative_approach"
+          ],
+          "by": []
+        },
+        "processing": {
+          "values": [
+            "reflective",
+            "indirect_suggestive",
+            "direct_suggestive"
+          ],
+          "by": []
+        },
+        "representation": {
+          "values": [
+            "literal",
+            "simulative",
+            "metaphorical"
+          ],
+          "by": []
+        }
+      },
+      "prefer": {
+        "orientation": {
+          "values": [],
+          "by": []
+        },
+        "processing": {
+          "values": [],
+          "by": []
+        },
+        "representation": {
+          "values": [],
+          "by": []
+        }
+      },
+      "target_changes": [],
+      "factors": [],
+      "notes": []
+    },
+    "TRN": {
+      "target": {
+        "orientation": "transformative_approach",
+        "processing": "indirect_suggestive",
+        "representation": "metaphorical"
+      },
+      "template_target": {
+        "orientation": "transformative_approach",
+        "processing": "indirect_suggestive",
+        "representation": "metaphorical"
+      },
+      "allowed": {
+        "orientation": {
+          "values": [
+            "exploratory",
+            "regulatory",
+            "transformative_approach"
+          ],
+          "by": []
+        },
+        "processing": {
+          "values": [
+            "reflective",
+            "indirect_suggestive",
+            "direct_suggestive"
+          ],
+          "by": []
+        },
+        "representation": {
+          "values": [
+            "literal",
+            "simulative",
+            "metaphorical"
+          ],
+          "by": []
+        }
+      },
+      "prefer": {
+        "orientation": {
+          "values": [],
+          "by": []
+        },
+        "processing": {
+          "values": [],
+          "by": []
+        },
+        "representation": {
+          "values": [],
+          "by": []
+        }
+      },
+      "target_changes": [],
+      "factors": [],
+      "notes": []
+    },
+    "ENC": {
+      "target": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "template_target": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "allowed": {
+        "orientation": {
+          "values": [
+            "exploratory",
+            "regulatory",
+            "transformative_approach"
+          ],
+          "by": []
+        },
+        "processing": {
+          "values": [
+            "reflective",
+            "indirect_suggestive",
+            "direct_suggestive"
+          ],
+          "by": []
+        },
+        "representation": {
+          "values": [
+            "literal",
+            "simulative",
+            "metaphorical"
+          ],
+          "by": []
+        }
+      },
+      "prefer": {
+        "orientation": {
+          "values": [],
+          "by": []
+        },
+        "processing": {
+          "values": [],
+          "by": []
+        },
+        "representation": {
+          "values": [],
+          "by": []
+        }
+      },
+      "target_changes": [],
+      "factors": [],
+      "notes": []
+    },
+    "REI": {
+      "target": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "template_target": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "allowed": {
+        "orientation": {
+          "values": [
+            "exploratory",
+            "regulatory",
+            "transformative_approach"
+          ],
+          "by": []
+        },
+        "processing": {
+          "values": [
+            "reflective",
+            "indirect_suggestive",
+            "direct_suggestive"
+          ],
+          "by": []
+        },
+        "representation": {
+          "values": [
+            "literal",
+            "simulative",
+            "metaphorical"
+          ],
+          "by": []
+        }
+      },
+      "prefer": {
+        "orientation": {
+          "values": [],
+          "by": []
+        },
+        "processing": {
+          "values": [],
+          "by": []
+        },
+        "representation": {
+          "values": [],
+          "by": []
+        }
+      },
+      "target_changes": [],
+      "factors": [],
+      "notes": []
+    }
+  },
+  "generation_notes": []
+}

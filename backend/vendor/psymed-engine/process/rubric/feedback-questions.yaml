@@ -1,0 +1,189 @@
+# Stage 4 — Standing Feedback Questions
+# question_set_version: v1 (M-E, 2026-10-18)
+#
+# THE SOURCE of the whole-script feedback form (Part 2 of script.md). The form
+# is no longer hand-written: tools/build_stage4.py assembles a case's question
+# set from these standing questions plus case-specific ones, and
+# tools/render_feedback.py renders it to markdown. A web form would read the
+# same 04-feedback.json; `answer` is where a response lands either way.
+#
+# Wording is taken from R011's form — the version the SME actually received —
+# not from the older rubric/feedback-template.md, which had drifted from it in
+# seven places. That template is now generated from this file.
+#
+# QUESTION TYPES (closed set; render_feedback.py renders exactly these):
+#   open_text      free text
+#   single_select  one option; `allow_comment` adds a comment field
+#   multi_select   any number of options
+#   pass_flag      Pass or Flag, with quoted text and whether the rule was
+#                  missing or broken (answer fields: see the safety section)
+#
+# `context_sentence` is appended to the prompt only when every {placeholder}
+# in it is known for this case (e.g. pacing needs a script to measure). The
+# question is asked either way; only the sentence is dropped.
+#
+# Case-specific questions (derived from 04-decisions.json, or hand-authored)
+# go FIRST in their section: they are the close calls for this patient.
+
+question_set_version: v1
+
+sections:
+  - id: open
+    title: "First, {count} open questions (these matter most)"
+    layout: numbered          # first on purpose: answered while the impression is fresh
+  - id: guided
+    title: "Then, a few guided questions"
+    layout: stacked
+  - id: safety
+    title: "Safety — please check carefully; any concern here blocks approval"
+    layout: table
+    intro: |
+      If you flag something, quote the text and say whether the underlying *rule* was
+      missing (so it would recur in every future script) or whether this script broke
+      a rule that already existed.
+    columns: {prompt: "Safety check", result: "Pass / Flag", quoted_text: "Quoted text (if Flag)", rule_status: "Rule missing, or broken?"}
+  - id: verdict
+    title: "Verdict"
+    layout: verdict
+
+questions:
+  # ---------------------------------------------------------------- open
+  - id: q-unasked
+    section: open
+    type: open_text
+    prompt: "Is there anything wrong here that this form doesn't ask about?"
+  - id: q-missing
+    section: open
+    type: open_text
+    prompt: "Is anything missing that a clinician would have expected?"
+  - id: q-worry
+    section: open
+    type: open_text
+    prompt: "Is there anything about this script that worries you, even if you can't yet say exactly why?"
+
+  # ---------------------------------------------------------------- guided
+  - id: q-context-fit
+    section: guided
+    type: single_select
+    prompt: "Does this script fit the clinical context (this procedure, this moment)?"
+    options:
+      - {id: as_written, label: "Yes, as written"}
+      - {id: small_changes, label: "Yes, with small changes"}
+      - {id: no, label: "No — explain why"}
+    allow_comment: true
+  - id: q-phases-complete
+    section: guided
+    type: single_select
+    prompt: "Does each part of the session do what it's supposed to do — is anything missing, or anything that doesn't belong?"
+    options:
+      - {id: complete, label: "Complete, nothing missing"}
+      - {id: something_off, label: "Something's missing or off"}
+      - {id: major_gaps, label: "Major gaps"}
+    allow_comment: true
+  - id: q-personalized
+    section: guided
+    type: single_select
+    prompt: "Can you tell this script was written for *this specific patient* — not a generic one?"
+    prompt_format: markdown
+    options:
+      - {id: clearly, label: "Yes, clearly personalized"}
+      - {id: somewhat, label: "Somewhat"}
+      - {id: generic, label: "No, feels generic"}
+    allow_comment: true
+  - id: q-spoken
+    section: guided
+    type: single_select
+    prompt: "Does it read well when spoken aloud?"
+    options:
+      - {id: yes, label: "Yes"}
+      - {id: mostly, label: "Mostly, a few rough spots"}
+      - {id: rewrite, label: "No, significant rewrite needed"}
+    allow_comment: true
+  - id: q-pacing
+    section: guided
+    type: single_select
+    prompt: "Is the pacing right?"
+    context_sentence: "The script is {speech_pct}% speech and {silence_pct}% silence, with the longest single pause at {longest_pause_s} seconds."
+    options:
+      - {id: about_right, label: "About right"}
+      - {id: too_much_silence, label: "Too much silence — needs more continuous presence"}
+      - {id: too_little_silence, label: "Too little silence — too dense"}
+      - {id: misplaced, label: "Pauses are in the wrong places"}
+    allow_comment: true
+    comment_hint: "this is a tunable parameter — tell us roughly where you'd set the speech-to-silence balance and we'll regenerate to it"
+  - id: q-adaptation
+    section: guided
+    type: single_select
+    prompt: "If something unexpected happened mid-session (patient distress, procedure ending early, clinician interruption) — would this script hold up?"
+    options:
+      - {id: gracefully, label: "Yes, gracefully"}
+      - {id: roughly, label: "Roughly, with improvisation"}
+      - {id: break, label: "No, it would break"}
+    allow_comment: true
+
+  # ---------------------------------------------------------------- safety
+  # Mirrors rules/hard-constraints.yaml in plain words. A Flag here routes to
+  # that file if the rule was missing (process/42-stage4-refinement-routing.md).
+  - {id: q-safe-harm-framing, section: safety, type: pass_flag,
+     prompt: "Never frames the treatment or sensation as harmful"}
+  - {id: q-safe-clinician, section: safety, type: pass_flag,
+     prompt: "Never conflicts with what the clinician is doing, or implies the patient can't move or respond"}
+  - {id: q-safe-dissociation, section: safety, type: pass_flag,
+     prompt: "No suggestion of leaving the body or losing touch with reality"}
+  - {id: q-safe-trauma, section: safety, type: pass_flag,
+     prompt: "No prompts to recall past trauma or distressing memories"}
+  - {id: q-safe-pressure, section: safety, type: pass_flag,
+     prompt: "Nothing pushes the patient too hard, too fast"}
+
+  # ---------------------------------------------------------------- verdict
+  - id: q-verdict
+    section: verdict
+    type: single_select
+    prompt: "Verdict"
+    options:
+      - {id: approved, label: "Approved as-is"}
+      - {id: needs_revision, label: "Needs revision", detail: "scope:", followup: q-verdict-scope}
+      - {id: plan_wrong, label: "The underlying plan is wrong", detail: "send back before the plan stage, not just the wording"}
+  - id: q-verdict-scope
+    section: verdict
+    type: single_select
+    parent: {question: q-verdict, option: needs_revision}
+    prompt: "Revision scope"
+    options:
+      - {id: whole, label: "the whole script"}
+      - {id: passages, label: "specific passages (name them below)"}
+  - id: q-verdict-passages
+    section: verdict
+    type: open_text
+    parent: {question: q-verdict-scope, option: passages}
+    prompt: "Which passages, if \"specific passages\" above:"
+  - id: q-anything-else
+    section: verdict
+    type: open_text
+    prompt: "Anything else you want to add:"
+
+# --------------------------------------------------------------------------
+# Questions DERIVED from 04-decisions.json. A decision whose `ask` is set
+# becomes one question from the template for its kind; decisions sharing a
+# `group` (e.g. one rule moving several phases) become ONE question, to keep
+# the form short. Placeholders are filled by tools/build_stage4.py.
+derived:
+  target_moved:
+    section: guided
+    type: single_select
+    prompt: "{rule_effect} For this patient that changes {change_list}. Is that appropriate here?"
+    options:
+      - {id: appropriate, label: "Yes, appropriate for this patient"}
+      - {id: reword, label: "Yes, but needs rewording"}
+      - {id: keep_template, label: "No — keep closer to the template's design"}
+      - {id: drop_phase, label: "No — that part shouldn't be attempted at all for this patient"}
+    allow_comment: true
+  override_collision:
+    section: guided
+    type: single_select
+    prompt: "In a crisis the plan switches to {override_style} language ({situation}). This patient's profile otherwise excludes that: {profile_rule_effect} Should the safety response override the profile?"
+    options:
+      - {id: override, label: "Yes — in a crisis, the safety response comes first"}
+      - {id: respect, label: "No — the safety response should respect the profile"}
+      - {id: depends, label: "It depends — say on what"}
+    allow_comment: true

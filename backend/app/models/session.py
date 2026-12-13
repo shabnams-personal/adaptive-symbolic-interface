@@ -25,12 +25,8 @@ class RitualSession(Base):
     current_phase: Mapped[str | None] = mapped_column(
         Enum("before", "during", "after", name="session_phase_enum"), nullable=True
     )
-    script_before: Mapped[str | None] = mapped_column(Text, nullable=True)
-    script_during: Mapped[str | None] = mapped_column(Text, nullable=True)
-    script_after: Mapped[str | None] = mapped_column(Text, nullable=True)
-    audio_before_path: Mapped[str | None] = mapped_column(String, nullable=True)
-    audio_during_path: Mapped[str | None] = mapped_column(String, nullable=True)
-    audio_after_path: Mapped[str | None] = mapped_column(String, nullable=True)
+    script_text: Mapped[str | None] = mapped_column(Text, nullable=True)
+    audio_path: Mapped[str | None] = mapped_column(String, nullable=True)
     intervention_type: Mapped[str] = mapped_column(
         Enum("cognitive_reframing", "interoceptive_attention", name="intervention_type_session_enum"),
         nullable=False,

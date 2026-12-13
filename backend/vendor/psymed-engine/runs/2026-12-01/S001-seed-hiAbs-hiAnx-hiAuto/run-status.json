@@ -1,0 +1,26 @@
+{
+  "status": "done",
+  "step": "standard",
+  "message": "written in standard mode (code assembly, one smoothing pass, safety check; not reviewed by the critic)",
+  "updated": "2026-12-02T02:48:01+00:00",
+  "outputs": {
+    "script": "script.md",
+    "script_data": "script.json",
+    "plan": "script-plan.md",
+    "personalization": "02-personalization.json",
+    "checks": "guard-report.json",
+    "standard_log": "standard-log.json"
+  },
+  "checks_passed": true,
+  "mode": "standard",
+  "source": "standard",
+  "seconds": 8.6,
+  "timings": {
+    "assemble_s": 0.09,
+    "smooth_s": 0.01,
+    "finish_s": 0.28,
+    "bridges": "none in the library yet",
+    "safety_s": 7.7,
+    "total_s": 8.16
+  }
+}

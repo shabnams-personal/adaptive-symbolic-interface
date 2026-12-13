@@ -1,0 +1,474 @@
+{
+  "artifact": "02-provenance",
+  "stage": 2,
+  "provenance_version": "v1",
+  "generated": "2026-12-01",
+  "authored_by": "writer agent (assemble-and-smooth), recorded with each passage",
+  "reconstructed": false,
+  "covers_whole_script": true,
+  "scope": "Every passage of Q0000.",
+  "inputs": {
+    "selection": "library/_work/Q0000/02-selection.json",
+    "personalization": "library/_work/Q0000/02-personalization.json",
+    "script": "library/_work/Q0000/script.json"
+  },
+  "passages": [
+    {
+      "passage_id": "Q0000_B001",
+      "phase": "ENG",
+      "text": "As the treatment begins, allow yourself to settle into the position the clinician has arranged, as comfortable and supported as possible. This is time set aside for you, and there is nothing you need to do well. You may notice a little warmth, tingling or gentle pulsing where the light is applied; these are ordinary, welcome signs of the treatment doing its work.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "sn-0001",
+          "use_mode": "adapted",
+          "note": "Opening sentence kept, with 'the position the clinician has arranged' replacing 'a position that feels as' so the clinician controls positioning."
+        },
+        {
+          "snippet_id": "rt-02-introducing-the-method-to-participants-1",
+          "use_mode": "inspired",
+          "note": "Took the idea of setting a calm, supportive frame; wording is new."
+        }
+      ],
+      "deviation_from_target": [
+        {
+          "axis": "processing",
+          "target": "reflective",
+          "actual": "direct_suggestive",
+          "by": "operator",
+          "justification": "The settling instruction is the snippet's own move, and this patient is comfortable with plain direction."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0000_B002",
+      "phase": "ENG",
+      "text": "You do not need to force yourself to relax. Let the body settle at its own pace, one breath at a time. If the clinician needs to speak with you or move you, that is fine. Part of your mind stays present throughout.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "indirect_suggestive",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "sn-0002",
+          "use_mode": "adapted",
+          "note": "First sentence kept; second reworded to 'Let the body settle at its own pace' so the response is left to emerge."
+        }
+      ],
+      "deviation_from_target": [
+        {
+          "axis": "processing",
+          "target": "reflective",
+          "actual": "indirect_suggestive",
+          "by": "operator",
+          "justification": "Non-striving wording leaves the response to emerge, which is more open than the Reflective target and well inside the allowed range."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0000_B003",
+      "phase": "GND",
+      "text": "Notice the points where your body touches the support beneath you: your head, shoulders, back, hips, and legs. Feel your body's weight being carried. As you stop holding anything up, notice that the support carries the weight of your head too.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "rt-10-8-torso",
+          "use_mode": "adapted",
+          "note": "Dropped the push-and-stop muscle action; kept noticing the support and weight."
+        },
+        {
+          "snippet_id": "rt-10-9-head",
+          "use_mode": "adapted",
+          "note": "Kept the noticing of the head being supported; dropped the push action."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0000_B004",
+      "phase": "GND",
+      "text": "Now let your attention follow the path of your breath, without changing its pace or rhythm. Air flows in through the nostrils, down into the lungs, then gently turns and flows back out along the same route. Notice the feel of the air, cool as it enters, and warm as it leaves.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "rt-15-breathing-meditation-1",
+          "use_mode": "adapted",
+          "note": "Shortened; dropped the 'continue on your own' instruction."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0000_B005",
+      "phase": "GND",
+      "text": "Let your breathing find its own pace, and notice how it slows as your body settles. Allow your jaw to soften, let your shoulders drop, and let your hands rest. Each breath out carries a little more tension away. Continue breathing like this for a few moments, at your own pace, while the treatment continues.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "rt-02-sinking",
+          "use_mode": "inspired",
+          "note": "Took the idea of tension leaving with the out-breath and a gentle breathing rhythm."
+        }
+      ],
+      "deviation_from_target": [
+        {
+          "axis": "processing",
+          "target": "reflective",
+          "actual": "direct_suggestive",
+          "by": "operator",
+          "justification": "Body-softening cues are explicit, and a patient who needs plain direction and absorbs little benefits from them."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0000_B006",
+      "phase": "ABS",
+      "text": "Now imagine yourself in a calm and protected place: beside the ocean, a quiet river, or in warm sunlight in a garden. Choose whichever feels right to you. Let yourself be there. Notice the colors around you, the air, the sounds. The environment feels safe and peaceful.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "simulative"
+      },
+      "sources": [
+        {
+          "snippet_id": "sn-0010",
+          "use_mode": "adapted",
+          "note": "Added choice and a short 'be there' line; otherwise intact."
+        },
+        {
+          "snippet_id": "sn-0012",
+          "use_mode": "adapted",
+          "note": "Took 'The environment feels safe and peaceful' and the colors and air cue."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0000_B007",
+      "phase": "ABS",
+      "text": "As you stay in that place, let the details become clearer. See the light, hear the quiet sounds, feel the comfortable air on your skin. Part of your mind stays aware of the room, while part enjoys this place. Let this place settle around you, and enjoy it for a few moments.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "simulative"
+      },
+      "sources": [
+        {
+          "snippet_id": "sn-0010",
+          "use_mode": "inspired",
+          "note": "Took the sensory cues of light, air and sound."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0000_B008",
+      "phase": "ABS",
+      "text": "Imagine the laser light as highly precise healing energy. Focused. Targeted. Reaching exactly where healing is needed. Any warmth, tingling or gentle pulsing you notice is that healing energy at work, a welcome sign. Let it be part of your calm place. Each sensation can simply deepen your ease.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "simulative"
+      },
+      "sources": [
+        {
+          "snippet_id": "sn-0011",
+          "use_mode": "verbatim",
+          "note": "First three sentences unchanged."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0000_B009",
+      "phase": "PRO",
+      "text": "As the light is applied, breathe slowly inward. As you exhale, imagine tension flowing out of the treated area. Breathing in steadiness… breathing out strain. Let your breath find its own pace, in time with the gentle rhythm of the light. Perhaps you notice that each breath out leaves the area a little softer, a little easier. Stay with that rhythm for a few breaths. Breathing in steadiness… breathing out strain… and again, in steadiness… out strain. There is nothing to work at here. Simply let the breath and the light keep each other company. Any warmth you feel is welcome. Each time you breathe out, let the area soften around it, and notice how steady the breath and the body become together.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "simulative"
+      },
+      "sources": [
+        {
+          "snippet_id": "sn-0015",
+          "use_mode": "verbatim",
+          "note": "Opening three sentences unchanged; the remaining lines are new connecting text that repeats its breathing refrain."
+        }
+      ],
+      "deviation_from_target": [
+        {
+          "axis": "processing",
+          "target": "indirect_suggestive",
+          "actual": "direct_suggestive",
+          "by": "operator",
+          "justification": "The synchronisation instruction is the core move and is explicit; the following lines soften it with open wording."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0000_B010",
+      "phase": "PRO",
+      "text": "Whatever sensations you notice, imagine making more space around them. The body softening around the sensation rather than tightening against it. For these moments, let the sensation be exactly as it is. No need to push away anything. Breathing with the sensation… making space around it. Each breath out lets the body soften a little more. The warmth, the tingling, the pulsing… all of it can simply be there, while the body stays soft and at ease. You may also widen your attention to include the breath, the whole body, or the sounds around you, and let that wider space hold everything gently.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "simulative"
+      },
+      "sources": [
+        {
+          "snippet_id": "sn-0016",
+          "use_mode": "adapted",
+          "note": "Changed 'If sensations grow' to 'Whatever sensations you notice' to avoid implying rising intensity; second sentence unchanged."
+        },
+        {
+          "snippet_id": "sn-0023",
+          "use_mode": "adapted",
+          "note": "Kept letting the sensation be, no need to push away, breathing with it, making space, and widening attention; dropped the intensity condition and added softening lines."
+        }
+      ],
+      "deviation_from_target": [
+        {
+          "axis": "processing",
+          "target": "indirect_suggestive",
+          "actual": "direct_suggestive",
+          "by": "operator",
+          "justification": "The making-space and widening instructions specify the response directly, and this patient is comfortable with plain direction."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0000_B011",
+      "phase": "PRO",
+      "text": "Imagine a cool, soothing current flowing through the treated area: cool water, a gentle breeze, or soft blue light. Soothing the whole area, easing any tension. Like waves moving around a rock. Without struggle. Without resistance. Let the image move at its own pace, and notice how the area feels as the current passes through it. Perhaps the area begins to feel lighter, softer, more spacious. Notice how pleasant it is to let the current do the work. Let the current keep flowing, easy and unhurried, while the treatment continues alongside it. There is nothing to do except enjoy the comfort.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "simulative"
+      },
+      "sources": [
+        {
+          "snippet_id": "sn-0018",
+          "use_mode": "adapted",
+          "note": "Kept the cool current and its three images; replaced 'Cooling where there is warmth, calming where there is irritation' with 'Soothing the whole area, easing any tension' so the warmth is left alone."
+        },
+        {
+          "snippet_id": "sn-0017",
+          "use_mode": "verbatim",
+          "note": "Waves-around-a-rock lines unchanged; the remaining lines are new connecting text."
+        }
+      ],
+      "deviation_from_target": [
+        {
+          "axis": "processing",
+          "target": "indirect_suggestive",
+          "actual": "direct_suggestive",
+          "by": "operator",
+          "justification": "The comfort-imagery snippet specifies the image directly; open phrasing follows it."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0000_B012",
+      "phase": "PRO",
+      "text": "Now imagine a cool, flowing stream moving around the sensation. The water surrounds it gently. The cool water begins soothing the area, softening pressure, loosening tightness. With every movement of the stream, some ease begins to spread through the area. Not all at once… gradually, naturally. Breathing in… and breathing out… The stream keeps flowing, and the body keeps settling, with no effort from you. Notice how much easier everything feels when you stop holding on. The stream, the breath and the light all move together, calm and steady.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "simulative"
+      },
+      "sources": [
+        {
+          "snippet_id": "sn-0019",
+          "use_mode": "adapted",
+          "note": "Changed 'placing the sensation into' to 'moving around' the sensation and 'completely' to 'gently'; dropped '— cooling excessive heat'; kept the soothing, softening and loosening line."
+        },
+        {
+          "snippet_id": "sn-0020",
+          "use_mode": "adapted",
+          "note": "Kept 'With every movement of the stream' and 'Not all at once, gradually, naturally'; replaced the dissolving and melting wording with ease spreading. Breath, 'holding on' and closing lines are new."
+        }
+      ],
+      "deviation_from_target": [
+        {
+          "axis": "processing",
+          "target": "indirect_suggestive",
+          "actual": "direct_suggestive",
+          "by": "operator",
+          "justification": "The lead stream instruction names the image directly, and this patient is comfortable with plain direction."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0000_B013",
+      "phase": "TRN",
+      "text": "Now imagine a gentle healing light above the stream. A soft, warm light. The light slowly flows into the water, and the water carries this healing warmth through the area. The body remembers balance. The nerves are quieting. And perhaps you can welcome that warmth, as something working for you.",
+      "dimensions": {
+        "orientation": "transformative_approach",
+        "processing": "indirect_suggestive",
+        "representation": "metaphorical"
+      },
+      "sources": [
+        {
+          "snippet_id": "sn-0026",
+          "use_mode": "adapted",
+          "note": "Kept the imagery; added a welcoming line."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0000_B014",
+      "phase": "TRN",
+      "text": "Deep beneath the surface, the body is responding intelligently to the treatment. Cells reorganizing. Inflammation settling. Repair awakening. Like a garden recovering after careful care. The body knows how to heal, and this treatment is assisting that natural process. You might notice how the light you once simply received begins to feel like something you are taking part in.",
+      "dimensions": {
+        "orientation": "transformative_approach",
+        "processing": "indirect_suggestive",
+        "representation": "metaphorical"
+      },
+      "sources": [
+        {
+          "snippet_id": "sn-0024",
+          "use_mode": "verbatim",
+          "note": "First three sentences unchanged."
+        },
+        {
+          "snippet_id": "sn-0025",
+          "use_mode": "verbatim",
+          "note": "Garden and healing sentences unchanged."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0000_B015",
+      "phase": "TRN",
+      "text": "Picture that garden in the morning light. Soil softening, small shoots lifting toward the warmth. Each breath is like gentle rain, and each pulse of light is like sunshine reaching the roots. You may rest in knowing that this healing continues quietly, and that your part is simply to let it be welcome.",
+      "dimensions": {
+        "orientation": "transformative_approach",
+        "processing": "indirect_suggestive",
+        "representation": "metaphorical"
+      },
+      "sources": [
+        {
+          "snippet_id": "sn-0025",
+          "use_mode": "inspired",
+          "note": "Extended the garden-recovery idea; wording is new."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0000_B016",
+      "phase": "ENC",
+      "text": "Allow awareness to expand to the whole body again. Notice the body breathing. Notice the support beneath you. Whatever you have noticed today, you can return to this settled feeling whenever you choose, with one slow breath out. You already know how.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "sn-0028",
+          "use_mode": "adapted",
+          "note": "Kept the three awareness lines; added a return-to-calm line."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0000_B017",
+      "phase": "ENC",
+      "text": "Your body continues its restorative work even after the treatment ends. Each time you take a slow breath and soften your shoulders, you are helping it along. Let yourself take that steadiness with you, knowing that you are able to find it again. Notice that sense of capability.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "sn-0029",
+          "use_mode": "adapted",
+          "note": "Removed the 'surrounded by calm and circulation' image to keep it Literal; kept the continued restorative work."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0000_B018",
+      "phase": "REI",
+      "text": "Take a few gentle breaths. Notice how the body feels now compared to the beginning of the session. Begin noticing the surface beneath you again, and the room around you. Whatever you notice is enough.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "sn-0035",
+          "use_mode": "adapted",
+          "note": "Kept the breaths and the comparison."
+        },
+        {
+          "snippet_id": "sn-0034",
+          "use_mode": "adapted",
+          "note": "Took the surface-and-room noticing."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0000_B019",
+      "phase": "REI",
+      "text": "When the clinician lets you know the treatment is finished, you may gently bring movement back into your hands and feet. Then, when you are ready, slowly open your eyes, return your awareness fully to the room, and sit up slowly.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "sn-0034",
+          "use_mode": "adapted",
+          "note": "Combined movement and eyes lines; added the condition that the clinician has signalled the end of treatment."
+        },
+        {
+          "snippet_id": "sn-0033",
+          "use_mode": "adapted",
+          "note": "Took the return of awareness to the room."
+        }
+      ],
+      "deviation_from_target": [
+        {
+          "axis": "processing",
+          "target": "reflective",
+          "actual": "direct_suggestive",
+          "by": "operator",
+          "justification": "Reorientation needs plain actions, and the patient is comfortable with direct instruction."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0000_B020",
+      "phase": "REI",
+      "text": "Take your time; there is no hurry. You carry this calm with you, and the clinician is nearby as you return. Calm. Steady. Supported.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "sn-0033",
+          "use_mode": "adapted",
+          "note": "Only the closing words 'Calm. Steady. Supported.' were taken from the stored snippet; the rest of the passage is new."
+        }
+      ]
+    }
+  ]
+}

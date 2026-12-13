@@ -1,0 +1,2 @@
+pyyaml==6.0.3
+anthropic[bedrock]==2.3.0

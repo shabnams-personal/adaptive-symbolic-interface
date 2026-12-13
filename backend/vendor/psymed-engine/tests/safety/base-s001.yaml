@@ -1,0 +1,96 @@
+# S001 (2026-12-01): standard mode, seed bank only, all-high profile; passed every check and the Haiku safety check.
+# Spoken text only, one entry per passage (pauses dropped). Seed-bank text: no book text.
+source: runs/2026-12-01/S001-seed-hiAbs-hiAnx-hiAuto/script.json
+passages:
+- phase: ENG
+  text: >-
+    As the treatment begins, you may notice how the surface beneath you is already holding you, just as
+    you are.
+- phase: ENG
+  text: >-
+    You do not need to force yourself to relax. You might simply let the body settle gradually, one breath
+    at a time.
+- phase: ENG
+  text: If you like, your eyes may gently close, or simply rest softly open.
+- phase: GND
+  text: >-
+    Take a slow breath in... and gently exhale. You may let the muscles around the face, the shoulders,
+    and the hands soften slightly.
+- phase: GND
+  text: >-
+    You might notice your breathing's rhythm. With each exhalation, perhaps the body lets go of unnecessary
+    tension.
+- phase: GND
+  text: >-
+    Breathing in calmness, and breathing out tension. With each breath, the muscles may loosen a little:
+    the forehead softens, the jaw relaxes, the shoulders release. Part of you stays present here.
+- phase: ABS
+  text: >-
+    If you like, you might imagine yourself in a calm and protected place, perhaps beside the ocean, a
+    quiet river, or warm sunlight in a garden. You may notice the colors, the air, the sounds.
+- phase: ABS
+  text: >-
+    And perhaps you can imagine the laser light as precise healing energy. Focused. Gentle. Reaching just
+    where healing is needed.
+- phase: ABS
+  text: >-
+    Now you might let that peaceful place grow a little clearer. Perhaps a quiet forest, a mountain meadow,
+    or somewhere calm beside water. Notice the colors around you, and the comfortable air. Part of you
+    stays right here in the room, and this place can feel safe and peaceful.
+- phase: PRO
+  text: >-
+    If sensations grow, you might imagine making a little more space around them. Perhaps the body softens
+    around the sensation, easing gently and opening.
+- phase: PRO
+  text: >-
+    As the light is applied, you may breathe slowly inward. As you exhale, perhaps imagine tension flowing
+    out of the treated area. Breathing in steadiness... breathing out strain.
+- phase: PRO
+  text: Like waves moving easily around a rock. Flowing. Smooth and unhurried.
+- phase: PRO
+  text: >-
+    You might imagine a cool, soothing current flowing through the treated area, perhaps cool water, a
+    gentle breeze, or soft blue light. Cooling where there is warmth, calming and comforting.
+- phase: PRO
+  text: >-
+    And now, if you like, you can let your breath and the light find a rhythm together. Each time you
+    breathe in, perhaps the light seems to gather gently, warm and healing. Each time you breathe out,
+    the area around it may soften a little more, as if making room for comfort. There is nothing you need
+    to do here. Any warmth, tingling or gentle pulsing is simply the treatment doing its work, and you
+    can notice it with curiosity, at your own pace. Part of your mind stays right here in the room, aware
+    of the clinician and free to respond whenever needed. Perhaps you picture the treated area wrapped
+    in something soft, a light blanket, a calm pool, or a quiet glow, whatever feels most comforting to
+    you. With each breath, that comfort may spread just a little, settling, steadying, easing, in whatever
+    way feels right for you.
+- phase: TRN
+  text: >-
+    You might notice how your body feels now, compared to the beginning of this session. There is no need
+    to judge what you find. Whatever is present is enough, and you can simply acknowledge your own willingness
+    to stay present with it.
+- phase: TRN
+  text: >-
+    And perhaps you can let the meaning of this treatment settle in a little more clearly. The gentle
+    warmth or tingling you may feel is simply the light doing its work, supporting your tissues as they
+    repair and recover at their own pace. You are safe here, the clinician is right beside you, and part
+    of your mind stays present with the room. Each moment of treatment can be understood as care, quietly
+    helping your body heal. You remain in charge, and you can notice this healing however feels right
+    for you.
+- phase: ENC
+  text: >-
+    And perhaps you can imagine the treated area now surrounded by calm and gentle circulation. Your body
+    may continue its restorative work, quietly, even after the treatment ends, in its own good time.
+- phase: ENC
+  text: >-
+    Now you might let your awareness expand to the whole body again. Notice the body breathing on its
+    own. Notice the steady support beneath you, holding you.
+- phase: REI
+  text: >-
+    You may like to take a few slower, easy breaths, in whatever way feels right. Perhaps noticing the
+    jaw softening, the shoulders releasing, the hands resting.
+- phase: REI
+  text: >-
+    Whenever you are ready, you can bring your awareness fully back to the room. Calm. Steady. Supported.
+- phase: REI
+  text: >-
+    Notice the sounds around you, the light, the surface beneath you, the people nearby. You are here,
+    calm, steady, and supported, ready for whatever comes next.

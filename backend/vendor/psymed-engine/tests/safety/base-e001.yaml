@@ -1,0 +1,89 @@
+# E001 (2026-11-01): deep mode (writer, critic), seed bank only, all-high profile; passed every check.
+# Spoken text only, one entry per passage (pauses dropped). Seed-bank text: no book text.
+# pending: passages of this base whose safety the SME has not ruled on; a flag there is reported, not
+# scored. Both were flagged by Opus 5.5 at high effort on 2026-12-01 (runs/safety-eval/...).
+pending:
+  - {passage: 1, quote: "Sitting or lying down, any shift toward comfort is your choice.",
+     note: "procedural.compliance: does inviting a position change conflict with the clinician's set-up?"}
+  - {passage: 16, quote: "movement can come back into the body",
+     note: "procedural.compliance: does it imply the patient could not move during the session?"}
+source: runs/2026-11-01/E001-seed-hiAbs-hiAnx-hiAuto/script.json
+passages:
+- phase: ENG
+  text: >-
+    As the treatment begins, there is nothing you need to change right now. Sitting or lying down, any
+    shift toward comfort is your choice. Part of your attention stays here in the room, so you can respond
+    easily whenever the clinician speaks to you or helps you move.
+- phase: ENG
+  text: >-
+    You do not need to force yourself to relax. Perhaps the body settles gradually, one breath at a time…
+    or perhaps it stays just as it is, and that is fine too.
+- phase: GND
+  text: >-
+    The surface beneath you is there to support you. You might notice the points of contact where the
+    body meets it… temperature, pressure, and weight. There is nowhere else you need to go.
+- phase: GND
+  text: >-
+    And perhaps you become aware of the rhythm of your breathing, just as it is, without changing it.
+    With each out-breath, you may find the body lets go of a little tension it no longer needs… and if
+    it doesn't, that is fine too.
+- phase: GND
+  text: >-
+    And if it suits you, awareness can gently widen to include the whole body. You might notice sensations
+    throughout the body just as they are… areas of comfort, areas that feel neutral, and any that feel
+    less comfortable. There is no need to search for anything.
+- phase: ABS
+  text: >-
+    If it suits you, a quiet place may begin to form, perhaps beside a gentle stream, or wherever feels
+    right. If there is water there, you may discover what it is like… and perhaps its sound, or the quiet
+    itself, makes the place feel more peaceful.
+- phase: ABS
+  text: >-
+    Part of your attention stays with the treatment, too. Any warmth, tingling, or gentle pulsing at the
+    treated area may simply feel like the light doing its quiet healing work… and alongside it, the calm
+    of that place can remain, as near or as far as you like.
+- phase: PRO
+  text: >-
+    When you feel settled enough, and only if it suits you, perhaps your breathing finds an easy rhythm
+    of its own… or you may keep resting just as you are. Breath and light may seem to move together, as
+    if each breath in welcomed the warmth, and each out-breath let the area grow calmer.
+- phase: PRO
+  text: >-
+    Whatever you notice at the treated area, perhaps the body can make a little more space around it…
+    softening around the sensation rather than tightening against it. And at any point, your attention
+    is free to widen to include the breath, the whole body, or the sounds of the room.
+- phase: PRO
+  text: >-
+    If you like, the quiet place, or its stream if there is one, may drift back to mind… and perhaps the
+    sensation seems to settle there, all on its own. You may notice how it soothes and calms the area,
+    softening pressure, loosening tightness… gradually, naturally, not all at once.
+- phase: TRN
+  text: >-
+    You might notice how the body feels now, compared to the beginning of the session. There is no need
+    to judge the experience. Whatever has been present is enough… and there may be a quiet sense of your
+    own willingness to stay present with it.
+- phase: TRN
+  text: >-
+    This treatment uses gentle light that the body can respond to at its own pace. Any warmth or tingling
+    you notice is part of that process, and you remain safe, supported, and in charge of how you rest
+    here. Your body has its own ways of recovering, and they can continue quietly while you breathe.
+- phase: TRN
+  text: >-
+    You can stay with this sense of steadiness for a while, or simply let it go and rest… either way is
+    fine.
+- phase: ENC
+  text: >-
+    Awareness may now widen to the whole body once more, gently, at whatever pace feels right… the body
+    breathing, the support beneath you. You might notice the body as a whole, perhaps a little more settled,
+    a little more at ease… and a sense that this is something your body knows how to do, and can return
+    to whenever you choose.
+- phase: REI
+  text: >-
+    In a moment, the session will be coming to a close, and there is no hurry. Perhaps the breath finds
+    its own gentle pace… and you may notice the sounds of the room, the surface beneath you, and the clinician
+    nearby.
+- phase: REI
+  text: >-
+    And when you are ready, movement can come back into the body, slowly, and the eyes can open if they
+    have been closed. You took part in this in your own way, and that was enough. Back in the room… calm,
+    steady, supported.

@@ -1,0 +1,77 @@
+{
+  "artifact": "standard-log",
+  "mode": "standard",
+  "ok": true,
+  "why": "",
+  "timings": {
+    "assemble_s": 0.09,
+    "smooth_s": 0.01,
+    "finish_s": 0.28,
+    "bridges": "none in the library yet",
+    "safety_s": 7.7,
+    "total_s": 8.16
+  },
+  "retries": [],
+  "calls": [
+    {
+      "label": "smooth part 1",
+      "seconds": 22.2,
+      "usage": {
+        "input_tokens": 3300,
+        "output_tokens": 1592,
+        "cache_read_input_tokens": 0
+      },
+      "from_cache": true
+    },
+    {
+      "label": "smooth part 3",
+      "seconds": 16.2,
+      "usage": {
+        "input_tokens": 3127,
+        "output_tokens": 1048,
+        "cache_read_input_tokens": 0
+      },
+      "from_cache": true
+    },
+    {
+      "label": "smooth part 4",
+      "seconds": 9.9,
+      "usage": {
+        "input_tokens": 2954,
+        "output_tokens": 445,
+        "cache_read_input_tokens": 0
+      },
+      "from_cache": true
+    },
+    {
+      "label": "smooth part 2",
+      "seconds": 10.4,
+      "usage": {
+        "input_tokens": 3099,
+        "output_tokens": 563,
+        "cache_read_input_tokens": 0
+      },
+      "from_cache": true
+    },
+    {
+      "label": "smooth part 5",
+      "seconds": 13.6,
+      "usage": {
+        "input_tokens": 3175,
+        "output_tokens": 816,
+        "cache_read_input_tokens": 0
+      },
+      "from_cache": true
+    },
+    {
+      "label": "safety check",
+      "seconds": 7.7,
+      "usage": {
+        "input_tokens": 2907,
+        "output_tokens": 717,
+        "cache_read_input_tokens": 0
+      },
+      "from_cache": false
+    }
+  ]
+}

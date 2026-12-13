@@ -1,0 +1,15 @@
+# Procedure Facts — Low-Level Laser Therapy (LLLT)
+# Status: PROVISIONAL per INPUTS #4 — assumed values; adjust in revisions.
+
+procedure_id: lllt
+name: "Low-level laser therapy for musculoskeletal pain"
+duration_min: 20                 # INPUTS #4 (assumed)
+sensations: ["mild warmth", "mild pain", "irritation", "tingling", "pulsing"]  # framed neutrally/positively in script
+patient_must_stay_responsive: true
+interruptions_expected: false    # INPUTS #4 (assumed; interruption/emergency case deferred, INPUTS #8)
+delivery: audio                  # TTS; between-session adaptation only in v1
+audio_target_min: 18              # session audio length Stage 2 resolves against (2-min buffer)
+audio_budget_note: "Target spoken duration a little under the procedure window (~18 min for a 20-min procedure) to leave buffer."
+open_questions:
+  - "Real session duration and typical sensation profile (confirm with clinic)."
+  - "Whether the clinician speaks during the procedure; headphone use."

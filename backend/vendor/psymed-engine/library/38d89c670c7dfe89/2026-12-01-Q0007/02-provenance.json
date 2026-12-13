@@ -1,0 +1,465 @@
+{
+  "artifact": "02-provenance",
+  "stage": 2,
+  "provenance_version": "v1",
+  "generated": "2026-12-01",
+  "authored_by": "writer agent (assemble-and-smooth), recorded with each passage",
+  "reconstructed": false,
+  "covers_whole_script": true,
+  "scope": "Every passage of Q0007.",
+  "inputs": {
+    "selection": "library/_work/Q0007/02-selection.json",
+    "personalization": "library/_work/Q0007/02-personalization.json",
+    "script": "library/_work/Q0007/script.json"
+  },
+  "passages": [
+    {
+      "passage_id": "Q0007_B001",
+      "phase": "ENG",
+      "text": "As the treatment begins, you may like to notice how the chair or couch is supporting you, just as you are now.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "sn-0001",
+          "use_mode": "inspired",
+          "note": "32% of the drafted passage kept"
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0007_B002",
+      "phase": "ENG",
+      "text": "Treatment and recovery can bring some stress, and that is very understandable. Stress takes energy, and the body uses energy well when it is calm. When the body and mind are at ease, more of that energy is free for healing. Relaxation can help with this, and you stay in charge the whole time. Part of your mind stays here in the room, able to hear the clinician and respond whenever needed.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "sources": [],
+      "use_mode": "original",
+      "original_reason": "written in the smoothing pass (a gap, or the drafted passage replaced)"
+    },
+    {
+      "passage_id": "Q0007_B003",
+      "phase": "ENG",
+      "text": "If you would like, you can let your eyes gently close, or simply rest them.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "sn-0003",
+          "use_mode": "inspired",
+          "note": "31% of the drafted passage kept"
+        }
+      ],
+      "deviation_from_target": [
+        {
+          "axis": "processing",
+          "target": "reflective",
+          "actual": "direct_suggestive",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0007_B004",
+      "phase": "GND",
+      "text": "You might let your attention follow your breath, without changing its pace or its rhythm. Notice the air coming in through your nostrils and down into your chest, and then gently turning and flowing back out the same way. Then it turns again as the next breath comes in. You may notice how the air feels, slightly cool as it enters, slightly warm as it leaves. You can stay with this simple noticing for a little while, at your own pace, aware of the room around you and the sounds of the clinic.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "rt-15-breathing-meditation-1",
+          "use_mode": "inspired",
+          "note": "36% of the drafted passage kept"
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0007_B005",
+      "phase": "GND",
+      "text": "When you are ready, perhaps let a breath be a little slower, and breathe out gently. The muscles of your face, shoulders and hands may soften slightly.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "sn-0005",
+          "use_mode": "inspired",
+          "note": "45% of the drafted passage kept"
+        }
+      ],
+      "deviation_from_target": [
+        {
+          "axis": "processing",
+          "target": "reflective",
+          "actual": "direct_suggestive",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0007_B006",
+      "phase": "GND",
+      "text": "You can notice the rhythm of your breathing. With each breath out, you may let go of a little tension.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "sn-0006",
+          "use_mode": "inspired",
+          "note": "47% of the drafted passage kept"
+        }
+      ],
+      "deviation_from_target": [
+        {
+          "axis": "processing",
+          "target": "reflective",
+          "actual": "direct_suggestive",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0007_B007",
+      "phase": "ABS",
+      "text": "With your eyes closed, or resting softly open if you prefer, you might notice the small muscles around your eyes. Perhaps you can sense whether they feel busy or still, and you can stay aware of the room around you, and of the clinician's voice, the whole time. You may notice how your eyes rest behind the lids, without needing to look at anything at all. If there is any effort there, you might let it ease a little, in your own time, the way a hand loosens its grip on something it no longer needs to hold. You can notice the forehead and the area between the eyebrows, and perhaps let them soften too. There is nothing you need to do here, only notice what is already there, and allow whatever ease is available to you right now, while you stay settled and safe.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "sources": [],
+      "use_mode": "original",
+      "original_reason": "written in the smoothing pass (a gap, or the drafted passage replaced)"
+    },
+    {
+      "passage_id": "Q0007_B008",
+      "phase": "ABS",
+      "text": "You might notice your breathing rhythm, without trying to change it. Perhaps you can feel your upper abdomen rise as you breathe in and fall as you breathe out.",
+      "dimensions": {
+        "orientation": "exploratory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "rt-15-breathing-pouch",
+          "use_mode": "adapted",
+          "note": "60% of the drafted passage kept"
+        }
+      ],
+      "deviation_from_target": [
+        {
+          "axis": "orientation",
+          "target": "regulatory",
+          "actual": "exploratory",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        },
+        {
+          "axis": "processing",
+          "target": "direct_suggestive",
+          "actual": "reflective",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0007_B009",
+      "phase": "ABS",
+      "text": "You can stay just as you are, resting on the couch. Let yourself be as comfortable as is easy for you.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "sources": [],
+      "use_mode": "original",
+      "original_reason": "written in the smoothing pass (a gap, or the drafted passage replaced)"
+    },
+    {
+      "passage_id": "Q0007_B010",
+      "phase": "PRO",
+      "text": "You may like to bring your attention to your abdomen now, just as it is, resting where it rests.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "sources": [],
+      "use_mode": "original",
+      "original_reason": "written in the smoothing pass (a gap, or the drafted passage replaced)",
+      "deviation_from_target": [
+        {
+          "axis": "processing",
+          "target": "reflective",
+          "actual": "direct_suggestive",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0007_B011",
+      "phase": "PRO",
+      "text": "You might notice the area under your ribs, over the middle of your body, and around the back of your pelvis.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "sources": [],
+      "use_mode": "original",
+      "original_reason": "written in the smoothing pass (a gap, or the drafted passage replaced)",
+      "deviation_from_target": [
+        {
+          "axis": "processing",
+          "target": "reflective",
+          "actual": "direct_suggestive",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0007_B012",
+      "phase": "PRO",
+      "text": "There is nothing you need to do with these muscles. If you like, you can simply let them soften a little, and notice how it feels as they spread and settle. Perhaps that ease grows a little as the moments pass, while part of your mind stays here in the room with the clinician.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "sources": [],
+      "use_mode": "original",
+      "original_reason": "written in the smoothing pass (a gap, or the drafted passage replaced)",
+      "deviation_from_target": [
+        {
+          "axis": "processing",
+          "target": "reflective",
+          "actual": "direct_suggestive",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0007_B013",
+      "phase": "PRO",
+      "text": "Please stay as comfortable as you are, just as you are positioned now. You may let your breathing settle and observe its natural rhythm. After a little while, if you wish, you can follow a natural breath out, making it a little bit longer than usual, then let the air in, gently filling your lungs. And breathe out slowly, letting some tension leave with the air. Then you can let your breathing take care of itself, with no need to repeat that longer breath. You can hear my voice and the room around you, and you can always respond or move if the clinician asks.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "rt-06-breathing-1",
+          "use_mode": "inspired",
+          "note": "52% of the drafted passage kept"
+        }
+      ],
+      "deviation_from_target": [
+        {
+          "axis": "processing",
+          "target": "reflective",
+          "actual": "direct_suggestive",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0007_B014",
+      "phase": "PRO",
+      "text": "You might turn your attention to your breathing again and notice its rhythm. Without placing your hands anywhere, you may notice the gentle rise and fall of your upper abdomen. There is no need to alter the rhythm. Just let the breathing take care of itself.",
+      "dimensions": {
+        "orientation": "exploratory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "rt-06-breathing-2",
+          "use_mode": "inspired",
+          "note": "52% of the drafted passage kept"
+        }
+      ],
+      "deviation_from_target": [
+        {
+          "axis": "orientation",
+          "target": "regulatory",
+          "actual": "exploratory",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0007_B015",
+      "phase": "PRO",
+      "text": "Now we come to the eyes, resting closed or open, whichever feels right for you. You may notice any sensation around them, the eyelids, the small muscles at the corners. Spend a moment simply registering what is there. If you like, you can let those muscles loosen, notice the feeling as they do, and perhaps feel the skin of your forehead smoothing out.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "rt-06-eyes-1",
+          "use_mode": "inspired",
+          "note": "37% of the drafted passage kept"
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0007_B016",
+      "phase": "TRN",
+      "text": "If you like, you may bring your attention to your right arm, resting just as it is, with no need to move it. Notice where it is supported, by the chair or the table beneath it. You may notice the weight of the arm, the temperature of the skin, and the feel of clothing against it. If there is any tightness there, you might let the muscles soften a little, at your own pace, only as far as feels comfortable. Some people notice mild warmth, tingling or a gentle pulsing at the treated area. This is an ordinary part of the treatment, and it is fine to simply observe it. The clinician is right here with you, and part of your mind stays present to the room, the sounds, and their voice. You can speak, ask a question, or open your eyes at any time. You may notice that the arm can rest a little more easily now, steady and supported, and that the rest of your body can rest along with it.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "sources": [],
+      "use_mode": "original",
+      "original_reason": "written in the smoothing pass (a gap, or the drafted passage replaced)",
+      "deviation_from_target": [
+        {
+          "axis": "processing",
+          "target": "reflective",
+          "actual": "direct_suggestive",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0007_B017",
+      "phase": "TRN",
+      "text": "If your eyes are closed, you may notice how your breathing is moving now … slow and regular … easy and even. Perhaps you feel a little more settled than you were before.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "rt-07-procedure-for-trainees-who-are-lying-dow-1",
+          "use_mode": "inspired",
+          "note": "56% of the drafted passage kept"
+        }
+      ],
+      "deviation_from_target": [
+        {
+          "axis": "processing",
+          "target": "reflective",
+          "actual": "direct_suggestive",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0007_B018",
+      "phase": "ENC",
+      "text": "If you like, you may keep your eyes closed for a few moments, or let them rest wherever feels comfortable, while part of your mind stays aware of the room and the clinician beside you. You might simply let your muscles soften a little, with no need to move. When you are ready, you could turn your attention to your breathing and notice its rhythm, letting it find its own pace. Just before you breathe in, you may think the word 'inhale'. Just before you breathe out, you may think the word 'relax'.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "rt-08-cue-controlled-or-conditioned-relaxation",
+          "use_mode": "inspired",
+          "note": "41% of the drafted passage kept"
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0007_B019",
+      "phase": "ENC",
+      "text": "Relax.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "rt-23-using-words-as-cues-3",
+          "use_mode": "verbatim",
+          "note": "100% of the drafted passage kept"
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0007_B020",
+      "phase": "REI",
+      "text": "When you are ready, you may bring your awareness fully back to the room around you. Calm. Steady. Supported.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "sn-0033",
+          "use_mode": "adapted",
+          "note": "80% of the drafted passage kept"
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0007_B021",
+      "phase": "REI",
+      "text": "Perhaps take a few slower, easy breaths. You might notice the jaw softening, the shoulders resting, the hands still and easy.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "sn-0032",
+          "use_mode": "inspired",
+          "note": "58% of the drafted passage kept"
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0007_B022",
+      "phase": "REI",
+      "text": "In a moment, I will count slowly from one to five, and you may notice yourself becoming more alert with each number, staying comfortable and still for the clinician. One. Two. Three, you may open your eyes if they are closed. Four, noticing the sounds and light of the room. Five, clear, present and calm, ready to follow the clinician whenever they speak to you.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "sources": [],
+      "use_mode": "original",
+      "original_reason": "written in the smoothing pass (a gap, or the drafted passage replaced)"
+    }
+  ]
+}

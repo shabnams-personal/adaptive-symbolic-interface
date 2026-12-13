@@ -1,0 +1,7 @@
+case_id: S001
+label: "Standard-mode reference: all high, seed bank"
+mode: standard
+feedback: false
+banks: [bank/snippets.yaml]
+agents:
+  writer: {id: global.anthropic.claude-opus-5-5, effort: low}     # pinned: the cached smoothing responses were made with Opus 5.5

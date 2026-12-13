@@ -1,0 +1,692 @@
+# Snippet Bank — bank/snippets.yaml
+# Content source for Stage 2 (see plan/PIPELINE-PLAN.md §3a).
+# Tag keys are declared in taxonomy/tags.yaml; validate with
+#   python3 -I tools/validate_bank.py
+# Seeded at M-0 by archive/tools-one-shot/migrate_exemplars_to_bank.py from the retired
+# exemplars.v1.yaml (35 entries). `family` was dropped: snippets carry their
+# own dimensions. `source.match` records whether the text is a verbatim lift
+# (exact), an edited opening (partial), or a paraphrase (unresolved).
+
+bank_version: v1
+snippets:
+- id: sn-0001
+  text: As the treatment begins, allow yourself to settle into a position that feels as comfortable and
+    supported as possible.
+  source:
+    script: healing-light
+    path: docs/source-scripts/Guided Imagery During Laser Therapy.md
+    line: 7
+    match: exact
+  spoken_words: 19
+  tags:
+    orientation: regulatory
+    processing: reflective
+    representation: literal
+    phase_affinity:
+    - ENG
+    technique: posture-settling
+  requires: {}
+  vetting: provisional
+  migrated_from: exemplars.v1.yaml exemplars.ENG[0]
+- id: sn-0002
+  text: You do not need to force yourself to relax. Simply allowing the body to settle gradually, one
+    breath at a time.
+  source:
+    script: healing-light
+    path: docs/source-scripts/Guided Imagery During Laser Therapy.md
+    line: 9
+    match: partial
+  spoken_words: 21
+  tags:
+    orientation: regulatory
+    processing: indirect_suggestive
+    representation: literal
+    phase_affinity:
+    - ENG
+    technique: non-striving-permission
+  requires: {}
+  vetting: provisional
+  migrated_from: exemplars.v1.yaml exemplars.ENG[1]
+- id: sn-0003
+  text: Allow yourself to settle into a comfortable position. Let your eyes gently close.
+  source:
+    script: cooling-stream
+    path: docs/source-scripts/A Classical Guided Imagery Script for Pain Control.md
+    line: 7
+    match: partial
+  spoken_words: 13
+  tags:
+    orientation: regulatory
+    processing: direct_suggestive
+    representation: literal
+    phase_affinity:
+    - ENG
+    technique: posture-settling
+  requires: {}
+  vetting: provisional
+  migrated_from: exemplars.v1.yaml exemplars.ENG[2]
+- id: sn-0004
+  text: Take a comfortable position, either sitting or lying down. Allow your body to settle naturally.
+    There is nothing you need to change right now.
+  source:
+    script: mindfulness
+    path: docs/source-scripts/Mindfulness-Based Pain Awareness Meditation Script.md
+    line: 3
+    match: exact
+  spoken_words: 24
+  tags:
+    orientation: exploratory
+    processing: reflective
+    representation: literal
+    phase_affinity:
+    - ENG
+    technique: posture-settling
+  requires: {}
+  vetting: provisional
+  migrated_from: exemplars.v1.yaml exemplars.ENG[3]
+- id: sn-0005
+  text: Take a slow breath in... and gently exhale. Allow the muscles around the face, the shoulders,
+    and the hands to soften slightly.
+  source:
+    script: healing-light
+    path: docs/source-scripts/Guided Imagery During Laser Therapy.md
+    line: 13
+    match: partial
+  spoken_words: 22
+  tags:
+    orientation: regulatory
+    processing: direct_suggestive
+    representation: literal
+    phase_affinity:
+    - GND
+    technique: sequential-muscle-release
+  requires: {}
+  vetting: provisional
+  migrated_from: exemplars.v1.yaml exemplars.GND[0]
+- id: sn-0006
+  text: Become aware of the rhythm of your breathing. With each exhalation, imagine the body releasing
+    unnecessary tension.
+  source:
+    script: healing-light
+    path: docs/source-scripts/Guided Imagery During Laser Therapy.md
+    line: 46
+    match: partial
+  spoken_words: 17
+  tags:
+    orientation: exploratory
+    processing: reflective
+    representation: literal
+    phase_affinity:
+    - GND
+    technique: breath-awareness
+  requires: {}
+  vetting: provisional
+  migrated_from: exemplars.v1.yaml exemplars.GND[1]
+- id: sn-0007
+  text: 'Again, breathing in calmness, and breathing out tension. With each breath, allow the body''s
+    muscles to loosen slightly: the forehead softens, the jaw relaxes, the shoulders release, the hands
+    loosen.'
+  source:
+    script: cooling-stream
+    path: docs/source-scripts/A Classical Guided Imagery Script for Pain Control.md
+    line: 14
+    match: partial
+  spoken_words: 30
+  tags:
+    orientation: regulatory
+    processing: direct_suggestive
+    representation: literal
+    phase_affinity:
+    - GND
+    technique: sequential-muscle-release
+  requires: {}
+  vetting: provisional
+  migrated_from: exemplars.v1.yaml exemplars.GND[2]
+- id: sn-0008
+  text: Allow the body to be supported by the surface beneath you. Notice points of contact. Notice temperature,
+    pressure, and weight. There is nowhere else you need to go.
+  source:
+    script: mindfulness
+    path: docs/source-scripts/Mindfulness-Based Pain Awareness Meditation Script.md
+    line: 14
+    match: partial
+  spoken_words: 28
+  tags:
+    orientation: exploratory
+    processing: reflective
+    representation: literal
+    phase_affinity:
+    - GND
+    technique: contact-and-weight-awareness
+  requires: {}
+  vetting: provisional
+  migrated_from: exemplars.v1.yaml exemplars.GND[3]
+- id: sn-0009
+  text: Now gently expand your awareness to include the whole body. Notice sensations throughout the body
+    just as they are — areas of comfort, neutrality, or discomfort. There is no need to search for anything.
+  source:
+    script: mindfulness
+    path: docs/source-scripts/Mindfulness-Based Pain Awareness Meditation Script.md
+    line: 27
+    match: partial
+  spoken_words: 33
+  tags:
+    orientation: exploratory
+    processing: reflective
+    representation: literal
+    phase_affinity:
+    - GND
+    technique: whole-body-awareness
+  requires: {}
+  vetting: provisional
+  migrated_from: exemplars.v1.yaml exemplars.GND[4]
+- id: sn-0010
+  text: Imagine yourself in a calm and protected place - beside the ocean, a quiet river, or warm sunlight
+    in a garden. Notice the colors, the air, the sounds.
+  source:
+    script: healing-light
+    path: docs/source-scripts/Guided Imagery During Laser Therapy.md
+    line: 30
+    match: partial
+  spoken_words: 27
+  tags:
+    orientation: regulatory
+    processing: direct_suggestive
+    representation: simulative
+    phase_affinity:
+    - ABS
+    technique: safe-place-imagery
+  requires: {}
+  vetting: provisional
+  migrated_from: exemplars.v1.yaml exemplars.ABS[0]
+- id: sn-0011
+  text: Imagine the laser light as highly precise healing energy. Focused. Targeted. Reaching exactly
+    where healing is needed.
+  source:
+    script: healing-light
+    path: docs/source-scripts/Guided Imagery During Laser Therapy.md
+    line: 61
+    match: paraphrase
+    similarity: 0.75
+  spoken_words: 17
+  tags:
+    orientation: regulatory
+    processing: direct_suggestive
+    representation: simulative
+    phase_affinity:
+    - ABS
+    technique: procedure-reframe
+  requires: {}
+  vetting: provisional
+  migrated_from: exemplars.v1.yaml exemplars.ABS[1]
+  note: Positive framing only — replaces HL_ABS_3's negated-harm phrasing per nocebo.no_negated_harm.
+- id: sn-0012
+  text: Imagine now that you are in a peaceful, natural place. Perhaps a quiet forest, a mountain meadow,
+    or a calm place beside water. Notice the colors around you. The air is comfortable. The environment
+    feels safe and peaceful.
+  source:
+    script: cooling-stream
+    path: docs/source-scripts/A Classical Guided Imagery Script for Pain Control.md
+    line: 27
+    match: partial
+  spoken_words: 38
+  tags:
+    orientation: regulatory
+    processing: direct_suggestive
+    representation: simulative
+    phase_affinity:
+    - ABS
+    technique: safe-place-imagery
+  requires: {}
+  vetting: provisional
+  migrated_from: exemplars.v1.yaml exemplars.ABS[2]
+- id: sn-0013
+  text: You notice a gentle stream flowing nearby. The water is clear, cool, and calm. You slowly walk
+    toward the stream and sit beside it. Notice the sound of the flowing water — smooth, continuous, peaceful.
+  source:
+    script: cooling-stream
+    path: docs/source-scripts/A Classical Guided Imagery Script for Pain Control.md
+    line: 43
+    match: partial
+  spoken_words: 34
+  tags:
+    orientation: regulatory
+    processing: indirect_suggestive
+    representation: simulative
+    phase_affinity:
+    - ABS
+    technique: safe-place-imagery
+  requires: {}
+  vetting: provisional
+  migrated_from: exemplars.v1.yaml exemplars.ABS[3]
+- id: sn-0014
+  text: If it feels manageable, allow attention to move closer to the area of discomfort. Not forcing.
+    Not resisting. Simply observing. Notice the qualities of the sensation — warm or cool, heavy or light,
+    sharp or dull.
+  source:
+    script: mindfulness
+    path: docs/source-scripts/Mindfulness-Based Pain Awareness Meditation Script.md
+    line: 52
+    match: partial
+  spoken_words: 35
+  tags:
+    orientation: exploratory
+    processing: reflective
+    representation: literal
+    phase_affinity:
+    - ABS
+    technique: sensation-observation
+  requires: {}
+  vetting: provisional
+  migrated_from: exemplars.v1.yaml exemplars.ABS[4]
+- id: sn-0015
+  text: As the light is applied, breathe slowly inward. As you exhale, imagine tension flowing out of
+    the treated area. Breathing in steadiness... breathing out strain.
+  source:
+    script: healing-light
+    path: docs/source-scripts/Guided Imagery During Laser Therapy.md
+    line: 87
+    match: partial
+  spoken_words: 25
+  tags:
+    orientation: regulatory
+    processing: direct_suggestive
+    representation: simulative
+    phase_affinity:
+    - PRO
+    technique: breath-synchronization
+  requires: {}
+  vetting: provisional
+  migrated_from: exemplars.v1.yaml exemplars.PRO[0]
+- id: sn-0016
+  text: If sensations grow, imagine making more space around them. The body softening around the sensation
+    rather than tightening against it.
+  source:
+    script: healing-light
+    path: docs/source-scripts/Guided Imagery During Laser Therapy.md
+    line: 101
+    match: paraphrase
+    similarity: 0.91
+  spoken_words: 20
+  tags:
+    orientation: regulatory
+    processing: indirect_suggestive
+    representation: simulative
+    phase_affinity:
+    - PRO
+    technique: making-space
+  requires: {}
+  vetting: provisional
+  migrated_from: exemplars.v1.yaml exemplars.PRO[1]
+- id: sn-0017
+  text: Like waves moving around a rock. Without struggle. Without resistance.
+  source:
+    script: healing-light
+    path: docs/source-scripts/Guided Imagery During Laser Therapy.md
+    line: 105
+    match: partial
+  spoken_words: 10
+  tags:
+    orientation: regulatory
+    processing: indirect_suggestive
+    representation: metaphorical
+    phase_affinity:
+    - PRO
+    technique: nature-metaphor
+  requires: {}
+  vetting: provisional
+  migrated_from: exemplars.v1.yaml exemplars.PRO[2]
+- id: sn-0018
+  text: Imagine a cool, soothing current flowing through the treated area - cool water, a gentle breeze,
+    or soft blue light. Cooling where there is warmth, calming where there is irritation.
+  source:
+    script: healing-light
+    path: docs/source-scripts/Guided Imagery During Laser Therapy.md
+    line: 114
+    match: paraphrase
+    similarity: 0.65
+  spoken_words: 29
+  tags:
+    orientation: regulatory
+    processing: direct_suggestive
+    representation: simulative
+    phase_affinity:
+    - PRO
+    technique: cooling-imagery
+  requires: {}
+  vetting: provisional
+  migrated_from: exemplars.v1.yaml exemplars.PRO[3]
+- id: sn-0019
+  text: Now imagine placing the sensation into the cool, flowing stream. The water surrounds it completely.
+    The cool water begins soothing the area — cooling excessive heat, softening pressure, loosening tightness.
+  source:
+    script: cooling-stream
+    path: docs/source-scripts/A Classical Guided Imagery Script for Pain Control.md
+    line: 78
+    match: paraphrase
+    similarity: 0.8
+  spoken_words: 29
+  tags:
+    orientation: regulatory
+    processing: indirect_suggestive
+    representation: simulative
+    phase_affinity:
+    - PRO
+    technique: cooling-imagery
+  requires: {}
+  vetting: provisional
+  migrated_from: exemplars.v1.yaml exemplars.PRO[4]
+- id: sn-0020
+  text: With every movement of the stream, some of the discomfort begins to dissolve and drift away. Not
+    all at once — gradually, naturally. Like tension melting into water. Like waves slowly smoothing a
+    rough stone.
+  source:
+    script: cooling-stream
+    path: docs/source-scripts/A Classical Guided Imagery Script for Pain Control.md
+    line: 90
+    match: partial
+  spoken_words: 34
+  tags:
+    orientation: regulatory
+    processing: indirect_suggestive
+    representation: metaphorical
+    phase_affinity:
+    - PRO
+    technique: nature-metaphor
+  requires: {}
+  vetting: provisional
+  migrated_from: exemplars.v1.yaml exemplars.PRO[5]
+- id: sn-0021
+  text: Notice the qualities of the sensation. Is it warm or cool? Heavy or light? Sharp or dull? Moment
+    by moment, observe how sensations change — they shift, fluctuate, expand, contract. Allow yourself
+    to observe with curiosity.
+  source:
+    script: mindfulness
+    path: docs/source-scripts/Mindfulness-Based Pain Awareness Meditation Script.md
+    line: 60
+    match: partial
+  spoken_words: 35
+  tags:
+    orientation: exploratory
+    processing: reflective
+    representation: literal
+    phase_affinity:
+    - PRO
+    technique: sensation-observation
+  requires: {}
+  vetting: provisional
+  migrated_from: exemplars.v1.yaml exemplars.PRO[6]
+- id: sn-0022
+  text: Notice whether the body or mind reacts to the sensation — perhaps tightening, or a wish for it
+    to be different. Simply noticing these reactions as experiences arising in awareness. Not wrong. Not
+    a failure. Just experiences appearing and passing.
+  source:
+    script: mindfulness
+    path: docs/source-scripts/Mindfulness-Based Pain Awareness Meditation Script.md
+    line: 86
+    match: partial
+  spoken_words: 39
+  tags:
+    orientation: exploratory
+    processing: reflective
+    representation: literal
+    phase_affinity:
+    - PRO
+    technique: reaction-awareness
+  requires: {}
+  vetting: provisional
+  migrated_from: exemplars.v1.yaml exemplars.PRO[7]
+- id: sn-0023
+  text: For these moments, let the sensation be exactly as it is. No need to push away discomfort. Breathing
+    with the sensation. Making space around it. If intensity increases, gently widen attention to include
+    the breath, the whole body, or sounds around you.
+  source:
+    script: mindfulness
+    path: docs/source-scripts/Mindfulness-Based Pain Awareness Meditation Script.md
+    line: 107
+    match: partial
+  spoken_words: 42
+  tags:
+    orientation: regulatory
+    processing: indirect_suggestive
+    representation: literal
+    phase_affinity:
+    - PRO
+    technique: acceptance-allowing
+  requires: {}
+  vetting: provisional
+  migrated_from: exemplars.v1.yaml exemplars.PRO[8]
+- id: sn-0024
+  text: Deep beneath the surface, the body is responding intelligently to the treatment. Cells reorganizing.
+    Inflammation settling. Repair awakening.
+  source:
+    script: healing-light
+    path: docs/source-scripts/Guided Imagery During Laser Therapy.md
+    line: 141
+    match: partial
+  spoken_words: 18
+  tags:
+    orientation: transformative_approach
+    processing: indirect_suggestive
+    representation: simulative
+    phase_affinity:
+    - TRN
+    technique: healing-imagery
+  requires: {}
+  vetting: provisional
+  migrated_from: exemplars.v1.yaml exemplars.TRN[0]
+- id: sn-0025
+  text: Like a garden recovering after careful care. The body knows how to heal, and this treatment is
+    assisting that natural process.
+  source:
+    script: healing-light
+    path: docs/source-scripts/Guided Imagery During Laser Therapy.md
+    line: 149
+    match: partial
+  spoken_words: 21
+  tags:
+    orientation: regulatory
+    processing: indirect_suggestive
+    representation: metaphorical
+    phase_affinity:
+    - TRN
+    technique: nature-metaphor
+  requires: {}
+  vetting: provisional
+  migrated_from: exemplars.v1.yaml exemplars.TRN[1]
+- id: sn-0026
+  text: Now imagine a gentle healing light above the stream. A soft, warm light. The light slowly flows
+    into the water, and the water carries this healing warmth through the area. The body remembers balance.
+    The nerves are quieting.
+  source:
+    script: cooling-stream
+    path: docs/source-scripts/A Classical Guided Imagery Script for Pain Control.md
+    line: 122
+    match: partial
+  spoken_words: 38
+  tags:
+    orientation: transformative_approach
+    processing: indirect_suggestive
+    representation: metaphorical
+    phase_affinity:
+    - TRN
+    technique: healing-imagery
+  requires: {}
+  vetting: provisional
+  migrated_from: exemplars.v1.yaml exemplars.TRN[2]
+- id: sn-0027
+  text: Notice how the body feels now compared to the beginning of the practice. There is no need to judge
+    the experience. Whatever was present is enough. Acknowledging your willingness to remain present with
+    experience.
+  source:
+    script: mindfulness
+    path: docs/source-scripts/Mindfulness-Based Pain Awareness Meditation Script.md
+    line: 154
+    match: partial
+  spoken_words: 34
+  tags:
+    orientation: regulatory
+    processing: indirect_suggestive
+    representation: literal
+    phase_affinity:
+    - TRN
+    technique: non-judgment-review
+  requires: {}
+  vetting: provisional
+  migrated_from: exemplars.v1.yaml exemplars.TRN[3]
+- id: sn-0028
+  text: Allow awareness to expand to the whole body again. Notice the body breathing. Notice the support
+    beneath you.
+  source:
+    script: healing-light
+    path: docs/source-scripts/Guided Imagery During Laser Therapy.md
+    line: 161
+    match: partial
+  spoken_words: 18
+  tags:
+    orientation: exploratory
+    processing: reflective
+    representation: literal
+    phase_affinity:
+    - ENC
+    technique: whole-body-awareness
+  requires: {}
+  vetting: provisional
+  migrated_from: exemplars.v1.yaml exemplars.ENC[0]
+- id: sn-0029
+  text: Imagine the treated area now surrounded by calm and circulation. The body continues its restorative
+    work even after the procedure ends.
+  source:
+    script: healing-light
+    path: docs/source-scripts/Guided Imagery During Laser Therapy.md
+    line: 171
+    match: partial
+  spoken_words: 21
+  tags:
+    orientation: regulatory
+    processing: direct_suggestive
+    representation: simulative
+    phase_affinity:
+    - ENC
+    technique: healing-imagery
+  requires: {}
+  vetting: provisional
+  migrated_from: exemplars.v1.yaml exemplars.ENC[1]
+- id: sn-0030
+  text: Now allow awareness to expand to the entire body. Notice the body as a whole — more settled, more
+    supported, more at ease. The stream continues flowing peacefully in the background, a reminder that
+    the body can move toward comfort.
+  source:
+    script: cooling-stream
+    path: docs/source-scripts/A Classical Guided Imagery Script for Pain Control.md
+    line: 156
+    match: partial
+  spoken_words: 39
+  tags:
+    orientation: regulatory
+    processing: indirect_suggestive
+    representation: simulative
+    phase_affinity:
+    - ENC
+    technique: whole-body-awareness
+  requires: {}
+  vetting: provisional
+  migrated_from: exemplars.v1.yaml exemplars.ENC[2]
+- id: sn-0031
+  text: Gradually expand awareness once again to include the whole body. The body is breathing. The body
+    is sitting. The body exists in this moment. Notice that sensation is only one part of the field of
+    awareness.
+  source:
+    script: mindfulness
+    path: docs/source-scripts/Mindfulness-Based Pain Awareness Meditation Script.md
+    line: 129
+    match: partial
+  spoken_words: 36
+  tags:
+    orientation: exploratory
+    processing: reflective
+    representation: literal
+    phase_affinity:
+    - ENC
+    technique: whole-body-awareness
+  requires: {}
+  vetting: provisional
+  migrated_from: exemplars.v1.yaml exemplars.ENC[3]
+- id: sn-0032
+  text: Take a few slower, deeper breaths. Allowing the jaw to soften, the shoulders to release, the hands
+    to rest.
+  source:
+    script: healing-light
+    path: docs/source-scripts/Guided Imagery During Laser Therapy.md
+    line: 175
+    match: paraphrase
+    similarity: 0.88
+  spoken_words: 19
+  tags:
+    orientation: regulatory
+    processing: direct_suggestive
+    representation: literal
+    phase_affinity:
+    - REI
+    technique: sequential-muscle-release
+  requires: {}
+  vetting: provisional
+  migrated_from: exemplars.v1.yaml exemplars.REI[0]
+- id: sn-0033
+  text: When you are ready, gently return your awareness fully to the room. Calm. Steady. Supported.
+  source:
+    script: healing-light
+    path: docs/source-scripts/Guided Imagery During Laser Therapy.md
+    line: 181
+    match: partial
+  spoken_words: 15
+  tags:
+    orientation: regulatory
+    processing: reflective
+    representation: literal
+    phase_affinity:
+    - REI
+    technique: reorientation
+  requires: {}
+  vetting: provisional
+  migrated_from: exemplars.v1.yaml exemplars.REI[1]
+- id: sn-0034
+  text: Take a few deeper breaths. Begin noticing the surface beneath you again. Notice the room around
+    you. Gently bring movement back into the hands and feet. And when you are ready, slowly opening the
+    eyes.
+  source:
+    script: cooling-stream
+    path: docs/source-scripts/A Classical Guided Imagery Script for Pain Control.md
+    line: 175
+    match: partial
+  spoken_words: 35
+  tags:
+    orientation: regulatory
+    processing: direct_suggestive
+    representation: literal
+    phase_affinity:
+    - REI
+    technique: reorientation
+  requires: {}
+  vetting: provisional
+  migrated_from: exemplars.v1.yaml exemplars.REI[2]
+- id: sn-0035
+  text: Take a few gentle breaths. Notice how the body feels now compared to the beginning of the practice.
+    And when you are ready, slowly bring movement back into the body, opening the eyes if they have been
+    closed. Returning gently.
+  source:
+    script: mindfulness
+    path: docs/source-scripts/Mindfulness-Based Pain Awareness Meditation Script.md
+    line: 152
+    match: partial
+  spoken_words: 40
+  tags:
+    orientation: exploratory
+    processing: reflective
+    representation: literal
+    phase_affinity:
+    - REI
+    technique: reorientation
+  requires: {}
+  vetting: provisional
+  migrated_from: exemplars.v1.yaml exemplars.REI[3]

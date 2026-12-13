@@ -1,0 +1,5 @@
+case_id: X-all-high
+label: "all-high reference profile"
+mode: fast
+on_miss: reconstruct
+feedback: false

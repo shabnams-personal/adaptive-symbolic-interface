@@ -1,0 +1,234 @@
+{
+  "artifact": "run",
+  "manifest_version": "v1",
+  "generated": "2026-12-02",
+  "run": "runs/2026-12-01/S001-seed-hiAbs-hiAnx-hiAuto",
+  "artifacts": [
+    {
+      "file": "00-context.yaml",
+      "stage": 1,
+      "role": "input",
+      "format": "yaml",
+      "produced_by": "intake",
+      "derived_from": [],
+      "twin_of": null
+    },
+    {
+      "file": "01-template-selection.json",
+      "stage": 1,
+      "role": "output",
+      "format": "json",
+      "produced_by": "tools/select_template.py",
+      "derived_from": [
+        "00-context.yaml"
+      ],
+      "twin_of": null
+    },
+    {
+      "file": "01-template-selection.md",
+      "stage": 1,
+      "role": "view",
+      "format": "md",
+      "produced_by": "tools/select_template.py",
+      "derived_from": [
+        "01-template-selection.json"
+      ],
+      "twin_of": "01-template-selection.json"
+    },
+    {
+      "file": "00-profile.yaml",
+      "stage": 2,
+      "role": "input",
+      "format": "yaml",
+      "produced_by": "intake",
+      "derived_from": [],
+      "twin_of": null
+    },
+    {
+      "file": "02-personalization.json",
+      "stage": 2,
+      "role": "output",
+      "format": "json",
+      "produced_by": "tools/plan_stage2.py",
+      "derived_from": [
+        "00-profile.yaml",
+        "01-template-selection.json"
+      ],
+      "twin_of": null
+    },
+    {
+      "file": "02-provenance.json",
+      "stage": 2,
+      "role": "output",
+      "format": "json",
+      "produced_by": "generator (hand at M-C)",
+      "derived_from": [
+        "02-selection.json",
+        "02-personalization.json"
+      ],
+      "twin_of": null
+    },
+    {
+      "file": "02-selection.json",
+      "stage": 2,
+      "role": "output",
+      "format": "json",
+      "produced_by": "tools/plan_stage2.py",
+      "derived_from": [
+        "00-profile.yaml",
+        "01-template-selection.json"
+      ],
+      "twin_of": null
+    },
+    {
+      "file": "script.json",
+      "stage": 2,
+      "role": "output",
+      "format": "json",
+      "produced_by": "generator (hand at M-F)",
+      "derived_from": [
+        "02-personalization.json",
+        "02-selection.json",
+        "03-adaptation-rules.json"
+      ],
+      "twin_of": null
+    },
+    {
+      "file": "02-personalization.md",
+      "stage": 2,
+      "role": "view",
+      "format": "md",
+      "produced_by": "tools/plan_stage2.py",
+      "derived_from": [
+        "02-personalization.json"
+      ],
+      "twin_of": "02-personalization.json"
+    },
+    {
+      "file": "02-provenance.md",
+      "stage": 2,
+      "role": "view",
+      "format": "md",
+      "produced_by": "tools/validate_provenance.py",
+      "derived_from": [
+        "02-provenance.json"
+      ],
+      "twin_of": "02-provenance.json"
+    },
+    {
+      "file": "02-selection.md",
+      "stage": 2,
+      "role": "view",
+      "format": "md",
+      "produced_by": "tools/plan_stage2.py",
+      "derived_from": [
+        "02-selection.json"
+      ],
+      "twin_of": "02-selection.json"
+    },
+    {
+      "file": "script.md",
+      "stage": 2,
+      "role": "view",
+      "format": "md",
+      "produced_by": "tools/render_script.py",
+      "derived_from": [
+        "script.json"
+      ],
+      "twin_of": "script.json"
+    },
+    {
+      "file": "03-adaptation-rules.json",
+      "stage": 3,
+      "role": "output",
+      "format": "json",
+      "produced_by": "tools/plan_stage3.py",
+      "derived_from": [
+        "01-template-selection.json",
+        "02-personalization.json",
+        "02-selection.json"
+      ],
+      "twin_of": null
+    },
+    {
+      "file": "guard-report.json",
+      "stage": 3,
+      "role": "output",
+      "format": "json",
+      "produced_by": "tools/check_run.py",
+      "derived_from": [
+        "02-personalization.json",
+        "02-selection.json",
+        "02-provenance.json",
+        "script.json",
+        "script.md"
+      ],
+      "twin_of": null
+    },
+    {
+      "file": "03-adaptation-rules.md",
+      "stage": 3,
+      "role": "view",
+      "format": "md",
+      "produced_by": "tools/plan_stage3.py",
+      "derived_from": [
+        "03-adaptation-rules.json"
+      ],
+      "twin_of": "03-adaptation-rules.json"
+    },
+    {
+      "file": "guard-report.md",
+      "stage": 3,
+      "role": "view",
+      "format": "md",
+      "produced_by": "tools/render_artifact.py",
+      "derived_from": [
+        "guard-report.json"
+      ],
+      "twin_of": "guard-report.json"
+    },
+    {
+      "file": "script-plan.md",
+      "stage": 3,
+      "role": "view",
+      "format": "md",
+      "produced_by": "tools/plan_stage3.py",
+      "derived_from": [
+        "01-template-selection.json",
+        "02-personalization.json",
+        "02-selection.json",
+        "03-adaptation-rules.json"
+      ],
+      "twin_of": null
+    },
+    {
+      "file": "00-run.yaml",
+      "stage": null,
+      "role": "input",
+      "format": "yaml",
+      "produced_by": "app (run options)",
+      "derived_from": [],
+      "twin_of": null
+    },
+    {
+      "file": "run-status.json",
+      "stage": null,
+      "role": "status",
+      "format": "json",
+      "produced_by": "tools/run_case.py",
+      "derived_from": [],
+      "twin_of": null
+    },
+    {
+      "file": "standard-log.json",
+      "stage": null,
+      "role": "status",
+      "format": "json",
+      "produced_by": "tools/run_case.py (standard mode)",
+      "derived_from": [],
+      "twin_of": null
+    }
+  ],
+  "missing_sources": [],
+  "unregistered": []
+}

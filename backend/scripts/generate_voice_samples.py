@@ -1,13 +1,13 @@
 """
-Run once to generate 6 voice preview MP3 files for the onboarding screen.
+Generate the six voice preview MP3s for the onboarding screen.
 
 Usage:
     cd backend
-    venv\\Scripts\\activate
+    source venv/bin/activate
     python scripts/generate_voice_samples.py
 
 Output: ../frontend/public/voice-samples/{voice}.mp3
-Requires: OPENAI_API_KEY in .env
+Requires: GOOGLE_TTS_API_KEY in .env
 """
 
 import os
@@ -16,37 +16,32 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from dotenv import load_dotenv
-load_dotenv(os.path.join(os.path.dirname(__file__), '..', '.env'))
+load_dotenv(os.path.join(os.path.dirname(__file__), "..", ".env"))
 
-import openai
+from app.config import get_settings
+from app.services.tts_service import VOICES, _synthesize
 
-SAMPLE_TEXT = (
-    "Hello. This is a preview of how your sessions will sound. "
-    "I'm here to support you through your treatment today."
+SAMPLE = (
+    "<speak>Hello. This is a preview of how your sessions will sound. "
+    "I'm here to support you through your treatment today.<break time=\"1s\"/> "
+    "Take a moment.</speak>"
 )
 
-VOICES = ["alloy", "echo", "fable", "onyx", "nova", "shimmer"]
-
 output_dir = os.path.join(
-    os.path.dirname(__file__), '..', '..', 'frontend', 'public', 'voice-samples'
+    os.path.dirname(__file__), "..", "..", "frontend", "public", "voice-samples"
 )
 os.makedirs(output_dir, exist_ok=True)
 
-client = openai.OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+api_key = get_settings().google_tts_api_key
+if not api_key:
+    raise SystemExit("GOOGLE_TTS_API_KEY is not set in backend/.env")
 
-for voice in VOICES:
-    out_path = os.path.join(output_dir, f"{voice}.mp3")
-    if os.path.exists(out_path):
-        print(f"  Skipping {voice}.mp3 (already exists)")
-        continue
-    print(f"  Generating {voice}.mp3...")
-    response = client.audio.speech.create(
-        model="tts-1",
-        voice=voice,  # type: ignore[arg-type]
-        input=SAMPLE_TEXT,
-    )
+for voice_id, voice_name in VOICES.items():
+    out_path = os.path.join(output_dir, f"{voice_id}.mp3")
+    print(f"  Generating {voice_id}.mp3 ({voice_name})...")
+    audio = _synthesize(SAMPLE, voice_name, api_key)
     with open(out_path, "wb") as f:
-        f.write(response.content)
-    print(f"  Saved {voice}.mp3")
+        f.write(audio)
+    print(f"  Saved {voice_id}.mp3")
 
 print("Done! Voice samples are in frontend/public/voice-samples/")

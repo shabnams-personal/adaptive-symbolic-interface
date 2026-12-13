@@ -1,0 +1,9 @@
+# Opposite corner: absorbs readily, anxious, needs to feel in control.
+psychology:
+  absorption: high
+  anxiety: high
+  autonomy: high
+  dissociation: low
+prior_sessions: []
+client:
+  first_name: Ana     # optional: the patient's first name (contract section 2)

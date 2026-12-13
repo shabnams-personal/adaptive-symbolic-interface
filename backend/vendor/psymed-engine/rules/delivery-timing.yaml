@@ -1,0 +1,100 @@
+# Delivery Timing — calibrated speech-rate parameters
+# Status: CALIBRATED against a real TTS measurement (see provenance below).
+# This file is the single source of truth for every duration figure in a plan,
+# script, or guard report. Change it here and recompute; never hand-wave a
+# duration in a script.
+
+timing_version: v1
+calibrated: 2026-10-18
+
+# ---------------------------------------------------------------------------
+# THE RULE
+# ---------------------------------------------------------------------------
+# For one passage:
+#     spoken_seconds  = word_count x seconds_per_word
+#     passage_seconds = spoken_seconds + sum(its [PAUSE for N seconds] markers)
+# For a session:
+#     session_seconds = sum(passage_seconds)
+#
+# `word_count` counts SPOKEN words only - pause markers and metadata excluded.
+# Hyphenated compounds and contractions count as one word (that is how the
+# calibration sample was counted, so the rate already absorbs the convention).
+# ---------------------------------------------------------------------------
+
+speech_rate:
+  words_per_minute: 126
+  seconds_per_word: 0.476        # 60 / 126, rounded to 3dp
+  what_it_includes: |
+    This is an EFFECTIVE rate measured on rendered audio, so it already
+    absorbs the micro-pauses the TTS engine inserts for commas, full stops,
+    and ellipses. Do not add a separate allowance for punctuation. Only
+    explicit [PAUSE for N seconds] markers are added on top.
+
+calibration_provenance:
+  measured_by: "Sina, 2026-10-18"
+  method: "Rendered passage 1 of R011 through TTS at 0.75x playback speed - the speed judged to sound right for this intervention - and timed the spoken audio."
+  sample: "runs/2026-10-18/R011-lllt-loAbs-loAnx-loAuto, passage 1"
+  sample_word_count: 63
+  measured_spoken_seconds: 30
+  derived_rate_wpm: 126          # 63 words / 30 s x 60
+  note: |
+    SUPERSEDES an earlier uncalibrated guess of 80 wpm, which overestimated
+    spoken time by a factor of ~1.58 and made every duration in the first
+    R011 draft wrong (claimed 17.8 min; actually 15.6 min under the measured
+    rate). The lesson recorded here: never ship a duration derived from an
+    assumed speech rate - calibrate against rendered audio first.
+
+recalibration:
+  when_required:
+    - "TTS engine or voice changes"
+    - "playback speed multiplier changes away from 0.75x"
+    - "a materially different register is adopted (e.g. much denser or sparser punctuation)"
+  how: |
+    Render one representative passage, time the spoken audio, and recompute
+    words_per_minute = word_count / spoken_seconds x 60. One passage is
+    sufficient. Update this file, bump timing_version, then re-run
+    tools/check_script_timing.py over every affected script - it will report
+    any script whose stated durations no longer reconcile.
+
+# ---------------------------------------------------------------------------
+# WORD BUDGETING - how to hit a target duration when writing
+# ---------------------------------------------------------------------------
+# Going the other way (target duration -> how much text to write):
+#     spoken_seconds = speech_fraction x target_seconds
+#     word_budget    = spoken_seconds / 0.476
+#     pause_budget   = target_seconds - spoken_seconds
+#
+# Worked example, 18-minute session (1080 s) at speech_fraction 0.30:
+#     spoken  = 324 s  -> word_budget = 681 words
+#     pause   = 756 s
+# ---------------------------------------------------------------------------
+
+speech_fraction:
+  default: 0.30
+  acceptable_range: [0.25, 0.45]
+  rationale: |
+    The proportion of the session that is voice rather than silence. This is a
+    DESIGN CHOICE, not a measurement, and it is the main lever for how much
+    continuous presence the patient gets.
+
+    0.30 is the current default: enough silence for the work to land, enough
+    voice that an awake patient mid-procedure is not left alone for long
+    stretches. A pure meditation script would sit lower (more silence); a
+    procedural companion for an anxious patient should sit higher.
+  open_question: |
+    UNRESOLVED - under active SME review. A 20-minute laser session with an
+    awake patient in mild discomfort may warrant more voice presence than a
+    seated meditation would. The pacing question in every script's feedback
+    form asks exactly this. Expect this number to move.
+
+pause_limits:
+  max_single_pause_seconds: 45
+  rationale: "Beyond ~45 s of unbroken silence an awake patient mid-procedure may reasonably wonder whether the audio has stopped. Prefer two shorter pauses with a brief anchor line between them."
+  in_passage_pause_seconds: [3, 12]    # pacing pauses inside a passage
+  end_of_passage_pause_seconds: [15, 45]  # processing pauses between passages
+
+# Passage granularity (process/23 "Blob granularity"). Bands, not limits:
+# outside them is a guard WARNING, never a failure.
+passage_bands:
+  per_phase: [1, 3]
+  spoken_words: [20, 60]

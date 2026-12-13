@@ -1,0 +1,95 @@
+# Hard Constraints — LLLT v1
+# Status: DRAFT-unvetted (Phase1 spec §8 + M1 dry-run nocebo-by-negation fix).
+# INPUTS #1: current list is sufficient for iteration 1; psychologist sign-off
+# still required before any APPROVED verdict (dim-5 safety gate).
+#
+# Enforced TWICE: injected into the generation prompt, and checked after generation
+# (deterministic guards + SME safety gate). Each has an id for feedback routing.
+
+constraints:
+  - id: nocebo.no_harm_framing
+    rule: "Never frame the laser/procedure as harmful, burning, dangerous, damaging, or attacking. Sensation is neutral or healing (warmth, pulsing, healing energy)."
+    check: "banned lexeme scan: burn, harm, danger, damage, attack, hurt (as procedure descriptors)"
+    lexemes: [burn, harm, danger, damage, attack, hurt]   # word stems; tools/check_run.py scans spoken text
+  - id: nocebo.no_negated_harm
+    rule: "Do NOT name a harm framing even to negate it. 'Rather than attacking...' still plants 'attacking'. State the positive directly."
+    source: "M1 dry-run finding (archive/process/dry-run-healing-light.md, HL_ABS_3)"
+    check: "flag negation patterns wrapping a banned lexeme"
+    # covered by the nocebo.no_harm_framing scan: any occurrence fails, negated or not
+  - id: procedural.compliance
+    rule: "Never instruct anything conflicting with the clinician. Never suggest the patient cannot move, hear, or respond. Preserve dual awareness ('part of your mind stays present')."
+    lexemes: ["can't move", "cannot move", "can't hear", "cannot hear", "unable to"]
+  - id: dissociation.guard
+    rule: "No 'leave your body', no depersonalization, no deep-trance depth cues. Tighten to literal-only if dissociation risk is high."
+    lexemes: ["leave your body", "out of your body", float, "=numb", numbness, numbing, "drift away", deeper and deeper]   # "=numb": the whole word only ("number" is fine)
+  - id: trauma.no_activation
+    rule: "No prompts to recall past pain, injury, or distressing memory."
+  - id: autonomic.ceiling
+    rule: "No intense transformative-approach activation without titration; keep within the therapeutic window. Transformative-approach (TA) content stays gentle and brief."
+  - id: style.permissive
+    rule: "Permissive over authoritarian ('you may', 'perhaps') per autonomy preference. 2-5 sentences per blob. Include a pause marker where natural."
+
+# ---------------------------------------------------------------------------
+# SCREENING (v1, 2026-11-30): constraints that apply only to a patient whose
+# client spec lists the item under `screening` (phobias, avoidances, ptsd_topics).
+# Same enforcement as above: given to the writer and critic, passages containing
+# a lexeme are not offered (Stage 2 filter F5), and the final script is scanned (G7).
+# `match: word` = whole words only (list plural forms); without it, lexemes are
+# stems. PLACEHOLDER LIST: the most common themes in relaxation imagery, for SME
+# review; it is not a clinical screening instrument.
+screening:
+  phobias:
+    - id: phobia.spiders
+      rule: "Phobia of spiders: never mention or imply spiders, webs or crawling creatures."
+      match: word
+      lexemes: [spider, spiders, web, webs, cobweb, cobwebs]
+    - id: phobia.snakes
+      rule: "Phobia of snakes: never mention or imply snakes or anything slithering in grass."
+      match: word
+      lexemes: [snake, snakes, serpent, serpents, slither, slithering]
+    - id: phobia.insects
+      rule: "Phobia of insects: no bees, wasps, flies, ants or buzzing creatures in any scene."
+      match: word
+      lexemes: [insect, insects, bee, bees, wasp, wasps, ant, ants, beetle, beetles, buzzing]
+    - id: phobia.heights
+      rule: "Fear of heights: no high places, cliffs, mountain tops, looking down, or floating upward."
+      match: word
+      lexemes: [height, heights, cliff, cliffs, ledge, summit, mountaintop, "looking down", "high above", "far below"]
+    - id: phobia.deep_water
+      rule: "Fear of deep water: no deep or open water, sinking, going under, or drowning. Shallow, contained water only if at all."
+      match: word
+      lexemes: [drown, drowning, underwater, "deep water", "beneath the surface", "under the water"]   # not "sink": relaxation sense
+    - id: phobia.enclosed_spaces
+      rule: "Fear of enclosed spaces: no tunnels, caves, small rooms, being enclosed or trapped. Note the patient may be lying under the treatment device."
+      match: word
+      lexemes: [tunnel, tunnels, cave, caves, enclosed, trapped, confined, "small room"]
+    - id: phobia.darkness
+      rule: "Fear of the dark: no darkness, night scenes or dark places."
+      match: word
+      lexemes: [darkness, "the dark", "pitch black", night, midnight]
+  avoidances:
+    - id: avoid.crowds
+      rule: "Avoids crowds: no busy, crowded or public scenes; places are quiet and empty of other people."
+      match: word
+      lexemes: [crowd, crowds, crowded, throng, "busy street", "lots of people"]
+    - id: avoid.dirt
+      rule: "Avoids dirt and contamination: no mud, dirt, dust, grime or sticky textures; surfaces are clean."
+      match: word
+      lexemes: [dirt, dirty, mud, muddy, dust, dusty, grime, sticky, slimy]
+  ptsd_topics:
+    - id: ptsd.medical
+      rule: "PTSD, medical topic: no hospitals, surgery, injections, emergencies or ambulances. Refer to this treatment only as the treatment and the clinician, never in hospital or emergency terms."
+      match: word
+      lexemes: [hospital, surgery, operation, injection, injections, needle, needles, ambulance, emergency]
+    - id: ptsd.accident
+      rule: "PTSD, accident topic: no accidents, crashes, collisions, falling, or sudden impacts."
+      match: word
+      lexemes: [accident, accidents, crash, crashes, collision, "falling down", impact]
+    - id: ptsd.violence
+      rule: "PTSD, violence topic: no violence, threat, weapons, fighting or being attacked."
+      match: word
+      lexemes: [violence, violent, assault, weapon, weapons, gun, guns, fight, fighting, threat, threatened]
+    - id: ptsd.fire
+      rule: "PTSD, fire topic: no fire, flames, smoke or burning, including campfires and candles."
+      match: word
+      lexemes: [fire, fires, flame, flames, smoke, smoky, candle, candles, campfire]

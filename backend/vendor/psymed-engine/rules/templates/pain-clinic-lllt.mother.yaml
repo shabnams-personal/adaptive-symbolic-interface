@@ -1,0 +1,87 @@
+# Mother Template — Pain Clinic, Low-Level Laser Therapy (LLLT)
+# Status: PROVISIONAL (derived from Framework §17.3; pending SME sign-off).
+#
+# M-A (2026-10-18): durations converted from MINUTES to PERCENT of the session.
+# The old minute defaults summed to 24 min — more than the 20-min procedure they
+# were written for, so every plan silently rescaled them. Percentages make the
+# template length-independent. Conversion: default_pct = default_min / 24,
+# rounded by largest remainder so the column sums to exactly 100; flex bounds
+# floor(min/24) .. ceil(max/24). Pre-conversion minutes are kept under
+# `legacy_minutes` per phase for traceability.
+#
+# Stage 1 selects this template by matching `applies_to` against context.yaml.
+# Stage 2 resolves percent -> seconds against the procedure's audio budget, then
+# personalization may move phases anywhere inside their `flex_pct`.
+
+template_id: pain-clinic-lllt
+template_version: v2          # v1 = minute-based (pre-M-A)
+taxonomy_version: v2
+modality_class: "guided imagery with relaxation induction"
+authored_by: "SME (derived from Framework §17.3)"
+
+applies_to:                   # Stage 1 matches every key; all must hold
+  clinical_settings: [pain-clinic]
+  delivery_contexts: [clinic]
+  procedures: [lllt]
+  duration_buckets: [standard]
+  requires_tools: [audio]
+  objectives:                 # informs the rationale; not a hard filter
+    - "Reduce procedural anxiety and pain during treatment"
+guarantees:                   # top requirements this template can honour (rules/context-vocabulary.yaml)
+  - patient-stays-responsive
+  - no-deep-dissociation
+  - interruptible-by-clinician
+not_for:
+  - "non-procedural / home practice sessions (different pacing, longer phases)"
+  - "procedures requiring deep dissociation or where the patient need not stay responsive"
+  - "trauma-processing or exposure work"
+untested:
+  - "duration bucket `short` — flex minimums sum to 56% of a 15-min session (~8.4 min), so it may fit, but no case has run there"
+
+phases:
+  - code: ENG
+    dimensions: {orientation: regulatory, processing: reflective, representation: literal}
+    duration_pct: 8
+    flex_pct: [4, 13]
+    intent: "Establish safety and therapeutic field; settle; remove pressure."
+    legacy_minutes: {default: 2.0, min: 1.0, max: 3.0}
+  - code: GND
+    dimensions: {orientation: regulatory, processing: reflective, representation: literal}
+    duration_pct: 13
+    flex_pct: [8, 21]
+    intent: "Stabilize psychophysiological state; paced breath; body settling."
+    legacy_minutes: {default: 3.0, min: 2.0, max: 5.0}
+  - code: ABS
+    dimensions: {orientation: regulatory, processing: direct_suggestive, representation: simulative}
+    duration_pct: 13
+    flex_pct: [8, 21]
+    intent: "Shift to experiential mode; establish the safe place; reframe laser sensations as neutral/healing."
+    legacy_minutes: {default: 3.0, min: 2.0, max: 5.0}
+  - code: PRO
+    dimensions: {orientation: regulatory, processing: indirect_suggestive, representation: simulative}
+    duration_pct: 33
+    flex_pct: [20, 63]
+    intent: "Core work: breath-light synchronization, softening around sensation, comfort imagery."
+    legacy_minutes: {default: 8.0, min: 5.0, max: 15.0}
+  - code: TRN
+    dimensions: {orientation: transformative_approach, processing: indirect_suggestive, representation: metaphorical}
+    duration_pct: 17
+    flex_pct: [8, 25]
+    intent: "Transform meaning of the treatment (healing/repair); symbolic reframing."
+    legacy_minutes: {default: 4.0, min: 2.0, max: 6.0}
+  - code: ENC
+    dimensions: {orientation: regulatory, processing: direct_suggestive, representation: literal}
+    duration_pct: 8
+    flex_pct: [4, 13]
+    intent: "Encode continued healing; whole-body awareness; self-efficacy."
+    legacy_minutes: {default: 2.0, min: 1.0, max: 3.0}
+  - code: REI
+    dimensions: {orientation: regulatory, processing: reflective, representation: literal}
+    duration_pct: 8
+    flex_pct: [4, 13]
+    intent: "Reorient to the room; calm, steady, supported close."
+    legacy_minutes: {default: 2.0, min: 1.0, max: 3.0}
+
+# Adaptation and safety rules moved to rules/adaptation.yaml at M-D
+# (2026-10-18). They are written against phase codes rather than this
+# template, so Stage 3 applies each rule only where its phases exist.

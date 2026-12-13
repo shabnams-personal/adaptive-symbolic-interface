@@ -18,7 +18,6 @@ logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api/sessions", tags=["Sessions"])
 
-VALID_PHASES = {"before", "during", "after"}
 VALID_STATUSES = {"scheduled", "generating", "ready", "in_progress", "completed", "skipped", "failed"}
 
 
@@ -68,26 +67,23 @@ def _run_generation(session_id: str, database_url: str) -> None:
                 .all()
             )
 
-        scripts = generate_session_scripts(
+        script, timeline = generate_session_scripts(
             profile=profile,
             session_number=session.session_number,
             intervention_type=session.intervention_type,
             valence_dial=session.valence_dial,
             previous_feedback=prev_feedback,
+            session=session,
         )
 
-        audio_paths = generate_session_audio(
+        audio_path = generate_session_audio(
             session_id=session_id,
-            scripts=scripts,
+            timeline=timeline,
             voice=profile.voice_preference,
         )
 
-        session.script_before = scripts.get("before_script")
-        session.script_during = scripts.get("during_script")
-        session.script_after = scripts.get("after_script")
-        session.audio_before_path = audio_paths.get("before")
-        session.audio_during_path = audio_paths.get("during")
-        session.audio_after_path = audio_paths.get("after")
+        session.script_text = script
+        session.audio_path = audio_path
         session.status = "ready"
         db.commit()
         logger.info(f"Session {session_id} generation complete")
@@ -242,16 +238,12 @@ def update_session(
     return session
 
 
-@router.get("/{session_id}/audio/{phase}")
+@router.get("/{session_id}/audio")
 def get_audio(
     session_id: str,
-    phase: str,
     current_user: User = Depends(require_patient),
     db: DBSession = Depends(get_db),
 ):
-    if phase not in VALID_PHASES:
-        raise HTTPException(400, f"Phase must be one of: {VALID_PHASES}")
-
     profile = _get_patient_profile(current_user, db)
     session = db.query(RitualSession).filter(
         RitualSession.id == session_id,
@@ -260,17 +252,12 @@ def get_audio(
     if not session:
         raise HTTPException(404, "Session not found")
 
-    path_map = {
-        "before": session.audio_before_path,
-        "during": session.audio_during_path,
-        "after": session.audio_after_path,
-    }
-    audio_path = path_map.get(phase)
+    audio_path = session.audio_path
     if not audio_path or not os.path.exists(audio_path):
-        raise HTTPException(404, f"Audio file for phase '{phase}' not found")
+        raise HTTPException(404, "Audio file for this session not found")
 
     return FileResponse(
         path=audio_path,
         media_type="audio/mpeg",
-        filename=f"{session_id}_{phase}.mp3",
+        filename=f"{session_id}.mp3",
     )

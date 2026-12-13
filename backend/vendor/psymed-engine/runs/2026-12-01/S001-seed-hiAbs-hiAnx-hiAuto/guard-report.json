@@ -1,0 +1,106 @@
+{
+  "artifact": "guard-report",
+  "stage": 3,
+  "generated": "2026-12-02",
+  "title": "Guard report — does the run reconcile?",
+  "run": "runs/2026-12-01/S001-seed-hiAbs-hiAnx-hiAuto",
+  "draft": null,
+  "note": "Guards annotate, never fix. Operator artifact; not part of the SME packet.",
+  "summary": {
+    "pass": 12,
+    "warn": 3,
+    "fail": 0
+  },
+  "checks": [
+    {
+      "check_id": "G1",
+      "check": "phases present, in order",
+      "status": "pass",
+      "detail": "all 7 phases, in template order"
+    },
+    {
+      "check_id": "G2",
+      "check": "durations match the plan",
+      "status": "pass",
+      "detail": "every phase within 5 s of plan; session 1080 s vs plan 1080 s"
+    },
+    {
+      "check_id": "G3",
+      "check": "dimensions inside allowed values",
+      "status": "pass",
+      "detail": "every passage inside its phase's allowed values"
+    },
+    {
+      "check_id": "G4",
+      "check": "departures from target declared",
+      "status": "pass",
+      "detail": "12 departure(s), all declared: S001_B002 processing, S001_B003 processing, S001_B004 processing, S001_B005 processing, S001_B006 processing, S001_B007 processing, S001_B008 representation, S001_B012 representation, S001_B015 orientation, S001_B015 processing, S001_B017 processing, S001_B017 representation"
+    },
+    {
+      "check_id": "G5",
+      "check": "provenance valid and complete",
+      "status": "pass",
+      "detail": "PASS — 21 passages, 16 sources; every source was eligible for its phase (twin: 02-provenance.md) · sources by use mode (an original passage counts once): {'original': 5, 'adapted': 14, 'inspired': 2}"
+    },
+    {
+      "check_id": "G6",
+      "check": "pauses",
+      "status": "warn",
+      "detail": "none over 45 s (longest 39 s). outside the usual ranges: S001_B021 end 14 s"
+    },
+    {
+      "check_id": "G7",
+      "check": "hard-constraint lexemes",
+      "status": "pass",
+      "detail": "none of 19 lexemes in the spoken text"
+    },
+    {
+      "check_id": "G8",
+      "check": "wording a generation note asks to minimize",
+      "status": "pass",
+      "detail": "no generation note names phrases"
+    },
+    {
+      "check_id": "G9",
+      "check": "passage bands",
+      "status": "warn",
+      "detail": "passages per phase outside [1, 3]: {'PRO': 5}. words outside [20, 60]: {'S001_B003': 13, 'S001_B005': 17, 'S001_B012': 11, 'S001_B014': 150, 'S001_B016': 92, 'S001_B020': 17}"
+    },
+    {
+      "check_id": "G10",
+      "check": "speech fraction",
+      "status": "pass",
+      "detail": "32% (default 30%, acceptable 25%–45%); 736 words against a budget of 717"
+    },
+    {
+      "check_id": "G11",
+      "check": "rationale on every passage",
+      "status": "pass",
+      "detail": "all 21 passages"
+    },
+    {
+      "check_id": "G12",
+      "check": "no codes in the SME file",
+      "status": "pass",
+      "detail": "no phase or dimension codes in script.md"
+    },
+    {
+      "check_id": "G13",
+      "check": "script.md is freshly rendered",
+      "status": "pass",
+      "detail": "matches script.json in the delivery layout exactly"
+    },
+    {
+      "check_id": "G14",
+      "check": "timing checker on script.md",
+      "status": "pass",
+      "detail": "PASS - every passage and the session total reconcile."
+    },
+    {
+      "check_id": "G15",
+      "check": "assembly (assemble-and-smooth)",
+      "status": "warn",
+      "detail": "14 of 21 passages built from verbatim or adapted snippets (67%; minimum 70%) · verbatim 0, adapted 14, inspired 2, original 5"
+    }
+  ]
+}

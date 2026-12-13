@@ -1,0 +1,467 @@
+{
+  "artifact": "02-provenance",
+  "stage": 2,
+  "provenance_version": "v1",
+  "generated": "2026-12-01",
+  "authored_by": "writer agent (assemble-and-smooth), recorded with each passage",
+  "reconstructed": false,
+  "covers_whole_script": true,
+  "scope": "Every passage of Q0006.",
+  "inputs": {
+    "selection": "library/_work/Q0006/02-selection.json",
+    "personalization": "library/_work/Q0006/02-personalization.json",
+    "script": "library/_work/Q0006/script.json"
+  },
+  "passages": [
+    {
+      "passage_id": "Q0006_B001",
+      "phase": "ENG",
+      "text": "As the treatment begins, you may find a way of resting that feels as comfortable and supported as possible, just as you are.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "indirect_suggestive",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "sn-0001",
+          "use_mode": "adapted",
+          "note": "63% of the drafted passage kept"
+        }
+      ],
+      "deviation_from_target": [
+        {
+          "axis": "processing",
+          "target": "reflective",
+          "actual": "indirect_suggestive",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0006_B002",
+      "phase": "ENG",
+      "text": "Injury and illness can bring stress, and stress is uncomfortable. It can also draw energy away from the body's own healing, keeping it on high alert. A calmer body and mind can support that healing. Gentle relaxation may help with this, at whatever pace suits you, and part of your mind can stay present with the room and the clinician throughout.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "sources": [],
+      "use_mode": "original",
+      "original_reason": "written in the smoothing pass (a gap, or the drafted passage replaced)"
+    },
+    {
+      "passage_id": "Q0006_B003",
+      "phase": "ENG",
+      "text": "If you like, you might let your eyes gently close, or simply rest them.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "indirect_suggestive",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "sn-0003",
+          "use_mode": "inspired",
+          "note": "31% of the drafted passage kept"
+        }
+      ],
+      "deviation_from_target": [
+        {
+          "axis": "processing",
+          "target": "reflective",
+          "actual": "indirect_suggestive",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0006_B004",
+      "phase": "GND",
+      "text": "You may let your mind follow the path of the breath, without needing to change its pace or its rhythm. Perhaps notice the air flowing in through your nostrils, along your nasal passages, down your windpipe and into your lungs. Then, gently and smoothly turning, it is carried out along the same route, turning again as the air is drawn back in. You might notice the feel of the air, cool as it enters and warm as it leaves. You can continue with this for a little while, in your own way, while I stay here with you.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "rt-15-breathing-meditation-1",
+          "use_mode": "adapted",
+          "note": "72% of the drafted passage kept"
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0006_B005",
+      "phase": "GND",
+      "text": "When you are ready, you might take a slow breath in, and gently breathe out. Perhaps the muscles around your face, your shoulders and your hands soften slightly.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "indirect_suggestive",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "sn-0005",
+          "use_mode": "adapted",
+          "note": "64% of the drafted passage kept"
+        }
+      ],
+      "deviation_from_target": [
+        {
+          "axis": "processing",
+          "target": "reflective",
+          "actual": "indirect_suggestive",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0006_B006",
+      "phase": "GND",
+      "text": "You may become aware of the rhythm of your breathing. With each breath out, perhaps a little unneeded tension eases.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "indirect_suggestive",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "sn-0006",
+          "use_mode": "inspired",
+          "note": "59% of the drafted passage kept"
+        }
+      ],
+      "deviation_from_target": [
+        {
+          "axis": "processing",
+          "target": "reflective",
+          "actual": "indirect_suggestive",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0006_B007",
+      "phase": "ABS",
+      "text": "If you like, you might imagine yourself in a calm and protected place, perhaps beside the ocean, a quiet river, or warm sunlight in a garden. You may notice the colors, the air, the sounds.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "simulative"
+      },
+      "sources": [
+        {
+          "snippet_id": "sn-0010",
+          "use_mode": "adapted",
+          "note": "93% of the drafted passage kept"
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0006_B008",
+      "phase": "ABS",
+      "text": "And you might imagine the laser light as highly precise healing energy. Focused. Targeted. Reaching exactly where healing is needed.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "metaphorical"
+      },
+      "sources": [
+        {
+          "snippet_id": "sn-0011",
+          "use_mode": "adapted",
+          "note": "100% of the drafted passage kept"
+        }
+      ],
+      "deviation_from_target": [
+        {
+          "axis": "representation",
+          "target": "simulative",
+          "actual": "metaphorical",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0006_B009",
+      "phase": "ABS",
+      "text": "Or perhaps your place is a peaceful, natural one. A quiet forest, a mountain meadow, or a calm spot beside water. You may notice the colors around you. The air is comfortable. The place feels safe and peaceful.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "simulative"
+      },
+      "sources": [
+        {
+          "snippet_id": "sn-0012",
+          "use_mode": "adapted",
+          "note": "74% of the drafted passage kept"
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0006_B010",
+      "phase": "ABS",
+      "text": "Whichever place you choose, you can let it be simple, just a sense of somewhere calm, as clear or as faint as feels right for you. Part of your mind stays right here in the room, hearing my voice and the clinician, free to respond whenever needed. If you notice mild warmth, tingling, or a gentle pulsing where the light is working, you might let it be like sunlight in your calm place, a sign of healing simply doing its work, quietly and steadily.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "indirect_suggestive",
+        "representation": "simulative"
+      },
+      "sources": [],
+      "use_mode": "original",
+      "original_reason": "written in the smoothing pass (a gap, or the drafted passage replaced)",
+      "deviation_from_target": [
+        {
+          "axis": "processing",
+          "target": "direct_suggestive",
+          "actual": "indirect_suggestive",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0006_B011",
+      "phase": "PRO",
+      "text": "If sensations grow at any point, you might imagine making a little more space around them. Perhaps the body can soften around the sensation, easing gently.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "indirect_suggestive",
+        "representation": "simulative"
+      },
+      "sources": [
+        {
+          "snippet_id": "sn-0016",
+          "use_mode": "adapted",
+          "note": "60% of the drafted passage kept"
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0006_B012",
+      "phase": "PRO",
+      "text": "As the light is applied, you may like to breathe slowly inward. As you exhale, perhaps imagine tension flowing out of the treated area. Breathing in steadiness... breathing out strain.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "indirect_suggestive",
+        "representation": "simulative"
+      },
+      "sources": [
+        {
+          "snippet_id": "sn-0015",
+          "use_mode": "adapted",
+          "note": "100% of the drafted passage kept"
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0006_B013",
+      "phase": "PRO",
+      "text": "Like waves moving easily around a rock. Smooth. Unhurried.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "indirect_suggestive",
+        "representation": "metaphorical"
+      },
+      "sources": [
+        {
+          "snippet_id": "sn-0017",
+          "use_mode": "adapted",
+          "note": "60% of the drafted passage kept"
+        }
+      ],
+      "deviation_from_target": [
+        {
+          "axis": "representation",
+          "target": "simulative",
+          "actual": "metaphorical",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0006_B014",
+      "phase": "PRO",
+      "text": "If you like, imagine a soothing current flowing through the treated area, perhaps cool water, a gentle breeze, or soft blue light. Soothing where there is warmth, calming where there is tingling.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "indirect_suggestive",
+        "representation": "simulative"
+      },
+      "sources": [
+        {
+          "snippet_id": "sn-0018",
+          "use_mode": "adapted",
+          "note": "83% of the drafted passage kept"
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0006_B015",
+      "phase": "PRO",
+      "text": "You are in a safe, calm room, and the clinician is right here with you, taking care of each step. Part of your mind can stay present the whole time, aware of the room, aware of their voice, and free to respond whenever you wish. Everything that happens here is gentle and helpful. You stay in charge of your own experience, choosing what feels right for you. Now, if it suits you, you might let your breath find an easy rhythm alongside the treatment. You don't need to change anything. Perhaps simply notice the breath coming in, and the breath going out. Some people like to imagine that each inhale gathers a little steadiness, and each exhale lets a little more ease spread through the area being treated. The light and the breath working together, quietly, in their own time. You may notice mild warmth, a slight tingling, or a soft pulsing where the light is. These are ordinary signs of the treatment doing its work, supporting the body's natural healing. If you notice them, you can let them simply be there, the way you might notice the warmth of sunlight on your skin. Perhaps the muscles nearby can soften a little, the shoulders easing, the jaw loosening, the hands resting just as they are. If it helps, you might choose a comfort image of your own. It could be the feeling of a warm blanket, a cool cloth, or simply a pleasant colour. Or you might prefer to stay with the plain, real feeling of the chair supporting you and the steady rhythm of your breathing. Either way is perfectly fine. With each breath out, comfort may settle a little more, in whatever way feels natural. And if the clinician speaks to you or asks you to move, you can respond easily, and then return to this comfortable rhythm whenever you like.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "indirect_suggestive",
+        "representation": "simulative"
+      },
+      "sources": [],
+      "use_mode": "original",
+      "original_reason": "written in the smoothing pass (a gap, or the drafted passage replaced)"
+    },
+    {
+      "passage_id": "Q0006_B016",
+      "phase": "TRN",
+      "text": "You might notice how your body feels now, compared to the beginning of this session. There is no need to judge the experience. Whatever is present is enough, and you may simply acknowledge your willingness to stay present with it.",
+      "dimensions": {
+        "orientation": "exploratory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "sn-0027",
+          "use_mode": "adapted",
+          "note": "74% of the drafted passage kept"
+        }
+      ],
+      "deviation_from_target": [
+        {
+          "axis": "orientation",
+          "target": "regulatory",
+          "actual": "exploratory",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        },
+        {
+          "axis": "processing",
+          "target": "indirect_suggestive",
+          "actual": "reflective",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0006_B017",
+      "phase": "TRN",
+      "text": "You can stay just as you are, resting comfortably, while the clinician continues their work. Part of your mind stays present here, and you can hear and respond whenever you need to. Perhaps you might bring your attention gently to your right arm, simply noticing it as it rests, without changing anything at all. You may notice the fingertips first, and then the hand, the forearm, and the upper arm. Some muscles may already feel soft, and some may hold a little effort, and both are fine. If you like, you might let the arm feel a little heavier where it is supported, the muscles easing on their own, at their own pace. Perhaps you notice a pleasant tingling or a sense of warmth, which can be a natural part of this treatment and a sign of the body's own healing. You may let the arm go on softening, a little more with each breath, any remaining effort perhaps flowing gently out through the fingertips. And you might notice how the arm feels when it is resting easily, safe and supported, while you stay aware and in charge of your own experience.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "indirect_suggestive",
+        "representation": "literal"
+      },
+      "sources": [],
+      "use_mode": "original",
+      "original_reason": "written in the smoothing pass (a gap, or the drafted passage replaced)"
+    },
+    {
+      "passage_id": "Q0006_B018",
+      "phase": "ENC",
+      "text": "You may spend a few moments with your eyes closed, or softly resting, whichever feels right, and let the release-only routine run through you in its own way, nothing to tense, just letting go. When you are ready, perhaps turn your attention to your breathing, tuning in to its rhythm and letting it keep its own pace, with no need to alter it. Just before you breathe in, you might think the word inhale, and just before you breathe out, the word relax.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "rt-08-cue-controlled-or-conditioned-relaxation",
+          "use_mode": "inspired",
+          "note": "42% of the drafted passage kept"
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0006_B019",
+      "phase": "ENC",
+      "text": "Relax.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "rt-23-using-words-as-cues-3",
+          "use_mode": "verbatim",
+          "note": "100% of the drafted passage kept"
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0006_B020",
+      "phase": "ENC",
+      "text": "Just as you are, resting comfortably here.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "sources": [],
+      "use_mode": "original",
+      "original_reason": "written in the smoothing pass (a gap, or the drafted passage replaced)"
+    },
+    {
+      "passage_id": "Q0006_B021",
+      "phase": "REI",
+      "text": "When you are ready, you may gently bring your awareness fully back to the room. Calm. Steady. Supported.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "sn-0033",
+          "use_mode": "adapted",
+          "note": "93% of the drafted passage kept"
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0006_B022",
+      "phase": "REI",
+      "text": "Perhaps take a few slower, fuller breaths, noticing the jaw softening, the shoulders easing, the hands resting.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "sn-0032",
+          "use_mode": "inspired",
+          "note": "53% of the drafted passage kept"
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0006_B023",
+      "phase": "REI",
+      "text": "Slowly, you can begin to prepare to end this relaxation, staying still for now while the treatment finishes. To help you become more alert, I will count slowly from one to five. One, two, three, opening your eyes if you wish, four, five, feeling awake and clear. You may notice what feels different now, and follow the clinician's guidance when it is time to move.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "rt-09-arousal",
+          "use_mode": "inspired",
+          "note": "35% of the drafted passage kept"
+        }
+      ]
+    }
+  ]
+}

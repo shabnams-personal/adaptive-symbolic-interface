@@ -1,0 +1,818 @@
+{
+  "artifact": "script",
+  "stage": 2,
+  "script_version": "v1",
+  "generated": "2026-12-01",
+  "generated_by": "standard mode: code assembly, one smoothing pass, safety check; not reviewed by the critic",
+  "case": {
+    "case_id": "Q0012",
+    "display_id": "Q0012",
+    "label": "library fill"
+  },
+  "profile": {
+    "absorption": "high",
+    "anxiety": "high",
+    "autonomy": "low",
+    "dissociation": "low"
+  },
+  "procedure_min": 25,
+  "target_s": 1380,
+  "inputs": {
+    "personalization": "library/_work/Q0012/02-personalization.json",
+    "selection": "library/_work/Q0012/02-selection.json",
+    "banks": [
+      "bank/snippets.yaml",
+      "bank/sources/relaxation-techniques.yaml"
+    ]
+  },
+  "generation_policy": "Assemble and smooth: each passage is built from the phase's eligible snippets, verbatim where they fit and minimally adapted otherwise; new text only where none fits. Passages follow each phase's target dimensions; departures are declared in provenance.",
+  "formats": {
+    "header_rows.value": "markdown",
+    "notes": "markdown",
+    "rationale": "markdown",
+    "alternative_reading": "markdown",
+    "subjects": "plain",
+    "segments.say": "plain"
+  },
+  "header_rows": [
+    {
+      "label": "Patient profile",
+      "computed": "profile"
+    },
+    {
+      "label": "In plain terms",
+      "value": "Readily absorbed in imagery, is anxious about the procedure, is comfortable being told plainly what to do"
+    },
+    {
+      "label": "Procedure",
+      "value": "Low-level laser therapy, 25 minutes; mild warmth, tingling, pulsing"
+    },
+    {
+      "label": "Length",
+      "computed": "length"
+    },
+    {
+      "label": "Delivery rate",
+      "computed": "delivery_rate"
+    },
+    {
+      "label": "Generated",
+      "value": "2026-12-01 · writer and critic agents, assemble-and-smooth · not yet reviewed"
+    },
+    {
+      "label": "Taxonomy / rules",
+      "value": "Taxonomy v2 · Personalization rules v3.1 · Timing v1 · Template pain-clinic-lllt v2"
+    }
+  ],
+  "notes": {
+    "before_script": "**How this script was made:** assembled from stored passages wherever possible. 11 of 21 passages use stored passages word for word or lightly adapted, 6 take only the idea, and 4 were written new where nothing suitable was stored. 3 passages draw on Payne, *Relaxation Techniques* (2005); the classification of those stored passages is itself out for your review.",
+    "after_totals": null
+  },
+  "passages": [
+    {
+      "passage_id": "Q0012_B001",
+      "order": 1,
+      "phase": "ENG",
+      "segments": [
+        {
+          "say": "As the treatment begins, simply rest in the position you are in, letting the chair or table support you as fully as it can."
+        },
+        {
+          "pause_s": 18
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "highlight": [
+        "processing"
+      ],
+      "subjects": "",
+      "generated_by": "Writer agent (assemble-and-smooth), global.anthropic.claude-sonnet-5-5",
+      "rationale": "Standard mode: labels from the smoothing pass; source sn-0001, 37% of the drafted passage kept.",
+      "alternative_reading": null,
+      "reviewer_prompt": null,
+      "reviewer_comments": null,
+      "review_status": "not_reviewed"
+    },
+    {
+      "passage_id": "Q0012_B002",
+      "order": 2,
+      "phase": "ENG",
+      "segments": [
+        {
+          "say": "Discomfort and worry can create stress, and stress is uncomfortable. It also takes energy away from the body's natural healing, because the body stays on high alert."
+        },
+        {
+          "pause_s": 10
+        },
+        {
+          "say": "To ease that alert state, we can encourage a calm body and a calm mind. Relaxation can help with this, while part of your mind stays present with the room and the clinician."
+        },
+        {
+          "pause_s": 18
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "highlight": [],
+      "subjects": "",
+      "generated_by": "Writer agent (assemble-and-smooth), global.anthropic.claude-sonnet-5-5",
+      "rationale": "Standard mode: labels from the smoothing pass; source rt-02-introducing-the-method-to-participants-1, 43% of the drafted passage kept.",
+      "alternative_reading": null,
+      "reviewer_prompt": null,
+      "reviewer_comments": null,
+      "review_status": "not_reviewed"
+    },
+    {
+      "passage_id": "Q0012_B003",
+      "order": 3,
+      "phase": "ENG",
+      "segments": [
+        {
+          "say": "Let yourself settle where you are. If it feels right, let your eyes gently close."
+        },
+        {
+          "pause_s": 18
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "highlight": [
+        "processing"
+      ],
+      "subjects": "",
+      "generated_by": "Writer agent (assemble-and-smooth), global.anthropic.claude-sonnet-5-5",
+      "rationale": "Standard mode: labels from the smoothing pass; source sn-0003, 54% of the drafted passage kept.",
+      "alternative_reading": null,
+      "reviewer_prompt": null,
+      "reviewer_comments": null,
+      "review_status": "not_reviewed"
+    },
+    {
+      "passage_id": "Q0012_B004",
+      "order": 4,
+      "phase": "GND",
+      "segments": [
+        {
+          "say": "Let your mind follow the path of the breath, without changing its pace or its rhythm."
+        },
+        {
+          "pause_s": 10
+        },
+        {
+          "say": "Think of the air flowing in through your nostrils, along your nasal passages, down your windpipe and into your lungs, then gently and smoothly turning, and being carried out along the same route."
+        },
+        {
+          "pause_s": 10
+        },
+        {
+          "say": "Turning again as the air is drawn back in. Notice the feel of the air, cool as it enters, and warm as it leaves. Keep following this gentle path as I continue speaking with you."
+        },
+        {
+          "pause_s": 33
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "highlight": [],
+      "subjects": "",
+      "generated_by": "Writer agent (assemble-and-smooth), global.anthropic.claude-sonnet-5-5",
+      "rationale": "Standard mode: labels from the smoothing pass; source rt-15-breathing-meditation-1, 66% of the drafted passage kept.",
+      "alternative_reading": null,
+      "reviewer_prompt": null,
+      "reviewer_comments": null,
+      "review_status": "not_reviewed"
+    },
+    {
+      "passage_id": "Q0012_B005",
+      "order": 5,
+      "phase": "GND",
+      "segments": [
+        {
+          "say": "Take a slow breath in, and gently breathe out. Let the muscles around your face, your shoulders, and your hands soften slightly."
+        },
+        {
+          "pause_s": 33
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "highlight": [
+        "processing"
+      ],
+      "subjects": "",
+      "generated_by": "Writer agent (assemble-and-smooth), global.anthropic.claude-sonnet-5-5",
+      "rationale": "Standard mode: labels from the smoothing pass; source sn-0005, 68% of the drafted passage kept.",
+      "alternative_reading": null,
+      "reviewer_prompt": null,
+      "reviewer_comments": null,
+      "review_status": "not_reviewed"
+    },
+    {
+      "passage_id": "Q0012_B006",
+      "order": 6,
+      "phase": "GND",
+      "segments": [
+        {
+          "say": "Become aware of the rhythm of your breathing. With each breath out, let the body release a little unnecessary tension."
+        },
+        {
+          "pause_s": 33
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "highlight": [
+        "processing"
+      ],
+      "subjects": "",
+      "generated_by": "Writer agent (assemble-and-smooth), global.anthropic.claude-sonnet-5-5",
+      "rationale": "Standard mode: labels from the smoothing pass; source sn-0006, 82% of the drafted passage kept.",
+      "alternative_reading": null,
+      "reviewer_prompt": null,
+      "reviewer_comments": null,
+      "review_status": "not_reviewed"
+    },
+    {
+      "passage_id": "Q0012_B007",
+      "order": 7,
+      "phase": "ABS",
+      "segments": [
+        {
+          "say": "Now imagine yourself in a calm and protected place - beside the ocean, a quiet river, or warm sunlight in a garden."
+        },
+        {
+          "pause_s": 10
+        },
+        {
+          "say": "Notice the colors, the air, the sounds."
+        },
+        {
+          "pause_s": 18
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "simulative"
+      },
+      "highlight": [],
+      "subjects": "",
+      "generated_by": "Writer agent (assemble-and-smooth), global.anthropic.claude-sonnet-5-5",
+      "rationale": "Standard mode: labels from the smoothing pass; source sn-0010, 100% of the drafted passage kept.",
+      "alternative_reading": null,
+      "reviewer_prompt": null,
+      "reviewer_comments": null,
+      "review_status": "not_reviewed"
+    },
+    {
+      "passage_id": "Q0012_B008",
+      "order": 8,
+      "phase": "ABS",
+      "segments": [
+        {
+          "say": "And imagine the laser light as highly precise healing energy. Focused. Targeted. Reaching exactly where healing is needed."
+        },
+        {
+          "pause_s": 17
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "metaphorical"
+      },
+      "highlight": [
+        "representation"
+      ],
+      "subjects": "",
+      "generated_by": "Writer agent (assemble-and-smooth), global.anthropic.claude-sonnet-5-5",
+      "rationale": "Standard mode: labels from the smoothing pass; source sn-0011, 100% of the drafted passage kept.",
+      "alternative_reading": null,
+      "reviewer_prompt": null,
+      "reviewer_comments": null,
+      "review_status": "not_reviewed"
+    },
+    {
+      "passage_id": "Q0012_B009",
+      "order": 9,
+      "phase": "ABS",
+      "segments": [
+        {
+          "say": "Let that place become clearer now. Perhaps a quiet forest, a mountain meadow, or a calm place beside water."
+        },
+        {
+          "pause_s": 10
+        },
+        {
+          "say": "Notice the colors around you. The air is comfortable. The environment feels safe and peaceful."
+        },
+        {
+          "pause_s": 17
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "simulative"
+      },
+      "highlight": [],
+      "subjects": "",
+      "generated_by": "Writer agent (assemble-and-smooth), global.anthropic.claude-sonnet-5-5",
+      "rationale": "Standard mode: labels from the smoothing pass; source sn-0012, 76% of the drafted passage kept.",
+      "alternative_reading": null,
+      "reviewer_prompt": null,
+      "reviewer_comments": null,
+      "review_status": "not_reviewed"
+    },
+    {
+      "passage_id": "Q0012_B010",
+      "order": 10,
+      "phase": "ABS",
+      "segments": [
+        {
+          "say": "Step a little further into this place now, letting yourself feel it as if you are really there. Feel the ground beneath you, steady and supportive. This is your safe place, and you can stay here as long as you like."
+        },
+        {
+          "pause_s": 10
+        },
+        {
+          "say": "If you notice warmth, tingling or gentle pulsing where the clinician is working, let it be like soft sunlight on your skin, a calm sign of healing. Part of your mind stays right here in the room, easily hearing the clinician, while the rest enjoys this peaceful place."
+        },
+        {
+          "pause_s": 17
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "simulative"
+      },
+      "highlight": [],
+      "subjects": "",
+      "generated_by": "Writer agent (assemble-and-smooth), global.anthropic.claude-sonnet-5-5",
+      "rationale": "Standard mode: written in the smoothing pass; labels from that pass.",
+      "alternative_reading": null,
+      "reviewer_prompt": null,
+      "reviewer_comments": null,
+      "review_status": "not_reviewed"
+    },
+    {
+      "passage_id": "Q0012_B011",
+      "order": 11,
+      "phase": "PRO",
+      "segments": [
+        {
+          "say": "As the light is applied, breathe slowly inward."
+        },
+        {
+          "pause_s": 9
+        },
+        {
+          "say": "As you exhale, imagine tension flowing gently out of the treated area."
+        },
+        {
+          "pause_s": 9
+        },
+        {
+          "say": "Breathing in steadiness..."
+        },
+        {
+          "pause_s": 9
+        },
+        {
+          "say": "breathing out strain."
+        },
+        {
+          "pause_s": 35
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "simulative"
+      },
+      "highlight": [
+        "processing"
+      ],
+      "subjects": "",
+      "generated_by": "Writer agent (assemble-and-smooth), global.anthropic.claude-sonnet-5-5",
+      "rationale": "Standard mode: labels from the smoothing pass; source sn-0015, 100% of the drafted passage kept.",
+      "alternative_reading": null,
+      "reviewer_prompt": null,
+      "reviewer_comments": null,
+      "review_status": "not_reviewed"
+    },
+    {
+      "passage_id": "Q0012_B012",
+      "order": 12,
+      "phase": "PRO",
+      "segments": [
+        {
+          "say": "If sensations grow, imagine making more space around them."
+        },
+        {
+          "pause_s": 9
+        },
+        {
+          "say": "The body softening around the sensation, easing and opening."
+        },
+        {
+          "pause_s": 9
+        },
+        {
+          "pause_s": 35
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "indirect_suggestive",
+        "representation": "simulative"
+      },
+      "highlight": [],
+      "subjects": "",
+      "generated_by": "Writer agent (assemble-and-smooth), global.anthropic.claude-sonnet-5-5",
+      "rationale": "Standard mode: labels from the smoothing pass; source sn-0016, 70% of the drafted passage kept.",
+      "alternative_reading": null,
+      "reviewer_prompt": null,
+      "reviewer_comments": null,
+      "review_status": "not_reviewed"
+    },
+    {
+      "passage_id": "Q0012_B013",
+      "order": 13,
+      "phase": "PRO",
+      "segments": [
+        {
+          "say": "Like waves moving around a rock."
+        },
+        {
+          "pause_s": 9
+        },
+        {
+          "say": "Easily."
+        },
+        {
+          "pause_s": 8
+        },
+        {
+          "say": "Smoothly. Flowing on."
+        },
+        {
+          "pause_s": 35
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "indirect_suggestive",
+        "representation": "metaphorical"
+      },
+      "highlight": [
+        "representation"
+      ],
+      "subjects": "",
+      "generated_by": "Writer agent (assemble-and-smooth), global.anthropic.claude-sonnet-5-5",
+      "rationale": "Standard mode: labels from the smoothing pass; source sn-0017, 60% of the drafted passage kept.",
+      "alternative_reading": null,
+      "reviewer_prompt": null,
+      "reviewer_comments": null,
+      "review_status": "not_reviewed"
+    },
+    {
+      "passage_id": "Q0012_B014",
+      "order": 14,
+      "phase": "PRO",
+      "segments": [
+        {
+          "say": "Imagine a cool, soothing current flowing through the treated area - cool water, a gentle breeze, or soft blue light."
+        },
+        {
+          "pause_s": 8
+        },
+        {
+          "say": "Cooling where there is warmth, calming and settling wherever it flows."
+        },
+        {
+          "pause_s": 35
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "simulative"
+      },
+      "highlight": [
+        "processing"
+      ],
+      "subjects": "",
+      "generated_by": "Writer agent (assemble-and-smooth), global.anthropic.claude-sonnet-5-5",
+      "rationale": "Standard mode: labels from the smoothing pass; source sn-0018, 87% of the drafted passage kept.",
+      "alternative_reading": null,
+      "reviewer_prompt": null,
+      "reviewer_comments": null,
+      "review_status": "not_reviewed"
+    },
+    {
+      "passage_id": "Q0012_B015",
+      "order": 15,
+      "phase": "PRO",
+      "segments": [
+        {
+          "say": "Now let your breath and the light find a gentle rhythm together. Breathe in slowly, and picture the light at the treated area glowing a little brighter, soft and warm and kind. Breathe out, and let that glow spread outward, loosening the muscles around it, smoothing the skin, easing everything nearby. The clinician is right here, and part of your mind stays present with the room, ready to hear any word or follow any simple request."
+        },
+        {
+          "pause_s": 8
+        },
+        {
+          "say": "Whatever you feel there, mild warmth, a tingling, a light pulsing, can simply be the light doing its healing work. You may notice the area beginning to feel more open, as if the body is making room, welcoming the treatment in. Breathe in, the light gathers. Breathe out, the body softens around it. Each breath can be a little slower, a little easier than the one before."
+        },
+        {
+          "pause_s": 8
+        },
+        {
+          "say": "Perhaps you picture the treated area resting in a pool of comfortable light, the way a warm afternoon sun rests on a quiet garden. The light settles gently, and the garden takes what it needs, growing calmer and steadier. Notice your shoulders, your jaw, your hands, and let them rest too, heavy and supported by whatever is beneath you. You are safe here. The treatment is gentle, and it is going just as it should."
+        },
+        {
+          "pause_s": 8
+        },
+        {
+          "say": "Keep breathing with the light. In, a soft glow of comfort. Out, a little more ease spreading through the area and beyond. If a sensation changes, you can let your breath meet it, slow and steady, and let the space around it widen. The cool current is still there whenever you want it, flowing alongside the warmth, keeping everything balanced and comfortable. My voice stays with you the whole time, steady and close, as your body softens and the light continues its quiet, healing work, breath by breath, moment by moment."
+        },
+        {
+          "pause_s": 35
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "indirect_suggestive",
+        "representation": "simulative"
+      },
+      "highlight": [],
+      "subjects": "",
+      "generated_by": "Writer agent (assemble-and-smooth), global.anthropic.claude-sonnet-5-5",
+      "rationale": "Standard mode: written in the smoothing pass; labels from that pass.",
+      "alternative_reading": null,
+      "reviewer_prompt": null,
+      "reviewer_comments": null,
+      "review_status": "not_reviewed"
+    },
+    {
+      "passage_id": "Q0012_B016",
+      "order": 16,
+      "phase": "TRN",
+      "segments": [
+        {
+          "say": "Notice how your body feels now compared to the beginning of this session."
+        },
+        {
+          "pause_s": 9
+        },
+        {
+          "say": "There is no need to judge the experience."
+        },
+        {
+          "pause_s": 8
+        },
+        {
+          "say": "Whatever is present is enough, and you can acknowledge your willingness to stay present with it."
+        },
+        {
+          "pause_s": 38
+        }
+      ],
+      "dimensions": {
+        "orientation": "exploratory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "highlight": [
+        "orientation",
+        "processing"
+      ],
+      "subjects": "",
+      "generated_by": "Writer agent (assemble-and-smooth), global.anthropic.claude-sonnet-5-5",
+      "rationale": "Standard mode: labels from the smoothing pass; source sn-0027, 76% of the drafted passage kept.",
+      "alternative_reading": null,
+      "reviewer_prompt": null,
+      "reviewer_comments": null,
+      "review_status": "not_reviewed"
+    },
+    {
+      "passage_id": "Q0012_B017",
+      "order": 17,
+      "phase": "TRN",
+      "segments": [
+        {
+          "say": "You are safe here, and the clinician is right beside you, taking care of everything."
+        },
+        {
+          "pause_s": 8
+        },
+        {
+          "say": "Simply stay as you are, resting comfortably, and bring your attention to your right arm, wherever it is resting now."
+        },
+        {
+          "pause_s": 8
+        },
+        {
+          "say": "There is nothing to do with it and nothing to change."
+        },
+        {
+          "pause_s": 8
+        },
+        {
+          "say": "Notice the fingertips first, the gentle contact of the skin with whatever they touch, the small sensations of warmth or stillness there."
+        },
+        {
+          "pause_s": 8
+        },
+        {
+          "say": "Let your attention travel slowly up through the hand, the wrist, the forearm, and the upper arm. As you notice each part, the muscles may begin to soften on their own, a little more with each breath out. You might feel a pleasant tingling, or a sense of warmth, or a comfortable heaviness, as the arm goes on relaxing, and relaxing a bit more."
+        },
+        {
+          "pause_s": 8
+        },
+        {
+          "say": "Any last remnant of tension can simply flow out through your fingertips, easily and naturally. Part of your mind stays present with the room and the clinician's voice, while the rest of you notices how the arm feels when it is fully at ease."
+        },
+        {
+          "pause_s": 38
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "indirect_suggestive",
+        "representation": "literal"
+      },
+      "highlight": [],
+      "subjects": "",
+      "generated_by": "Writer agent (assemble-and-smooth), global.anthropic.claude-sonnet-5-5",
+      "rationale": "Standard mode: labels from the smoothing pass; source rt-06-rod-like-arm, 16% of the drafted passage kept.",
+      "alternative_reading": null,
+      "reviewer_prompt": null,
+      "reviewer_comments": null,
+      "review_status": "not_reviewed"
+    },
+    {
+      "passage_id": "Q0012_B018",
+      "order": 18,
+      "phase": "ENC",
+      "segments": [
+        {
+          "say": "Now spend a few moments with your eyes closed, and let that release-only feeling spread through you, just as it already has, with no effort at all."
+        },
+        {
+          "pause_s": 7
+        },
+        {
+          "say": "Turn your attention now to your breathing."
+        },
+        {
+          "pause_s": 6
+        },
+        {
+          "say": "Tune in to its rhythm and let it keep its own pace, without changing it."
+        },
+        {
+          "pause_s": 6
+        },
+        {
+          "say": "Just before you breathe in, think the word inhale."
+        },
+        {
+          "pause_s": 6
+        },
+        {
+          "say": "Just before you breathe out, think the word relax. Inhale, and relax. Each time you think relax, let your body soften a little more, while part of your mind stays here with the gentle warmth of the treatment and my voice."
+        },
+        {
+          "pause_s": 38
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "highlight": [],
+      "subjects": "",
+      "generated_by": "Writer agent (assemble-and-smooth), global.anthropic.claude-sonnet-5-5",
+      "rationale": "Standard mode: labels from the smoothing pass; source rt-08-cue-controlled-or-conditioned-relaxation, 45% of the drafted passage kept.",
+      "alternative_reading": null,
+      "reviewer_prompt": null,
+      "reviewer_comments": null,
+      "review_status": "not_reviewed"
+    },
+    {
+      "passage_id": "Q0012_B019",
+      "order": 19,
+      "phase": "REI",
+      "segments": [
+        {
+          "say": "Take a few slower, deeper breaths now. Notice the jaw softening, the shoulders releasing, the hands resting where they are."
+        },
+        {
+          "pause_s": 10
+        },
+        {
+          "say": "Notice how calm and steady your body feels right now."
+        },
+        {
+          "pause_s": 13
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "highlight": [],
+      "subjects": "",
+      "generated_by": "Writer agent (assemble-and-smooth), global.anthropic.claude-sonnet-5-5",
+      "rationale": "Standard mode: labels from the smoothing pass; source sn-0032, 58% of the drafted passage kept.",
+      "alternative_reading": null,
+      "reviewer_prompt": null,
+      "reviewer_comments": null,
+      "review_status": "not_reviewed"
+    },
+    {
+      "passage_id": "Q0012_B020",
+      "order": 20,
+      "phase": "REI",
+      "segments": [
+        {
+          "say": "Remember that the word relax is yours now, ready whenever you need it. Slowly, begin to bring your attention back to the room. I will count from one to five, and with each number you can feel a little more alert: one, two, three, four, five."
+        },
+        {
+          "pause_s": 10
+        },
+        {
+          "say": "Stay just as you are for now, resting comfortably, and the clinician will let you know when the treatment is finished."
+        },
+        {
+          "pause_s": 13
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "highlight": [
+        "processing"
+      ],
+      "subjects": "",
+      "generated_by": "Writer agent (assemble-and-smooth), global.anthropic.claude-sonnet-5-5",
+      "rationale": "Standard mode: labels from the smoothing pass; source rt-09-arousal, 14% of the drafted passage kept.",
+      "alternative_reading": null,
+      "reviewer_prompt": null,
+      "reviewer_comments": null,
+      "review_status": "not_reviewed"
+    },
+    {
+      "passage_id": "Q0012_B021",
+      "order": 21,
+      "phase": "REI",
+      "segments": [
+        {
+          "say": "Your awareness is fully here in the room. Calm. Steady. Supported."
+        },
+        {
+          "pause_s": 13
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "highlight": [],
+      "subjects": "",
+      "generated_by": "Writer agent (assemble-and-smooth), global.anthropic.claude-sonnet-5-5",
+      "rationale": "Standard mode: labels from the smoothing pass; source sn-0033, 53% of the drafted passage kept.",
+      "alternative_reading": null,
+      "reviewer_prompt": null,
+      "reviewer_comments": null,
+      "review_status": "not_reviewed"
+    }
+  ],
+  "bridges": []
+}

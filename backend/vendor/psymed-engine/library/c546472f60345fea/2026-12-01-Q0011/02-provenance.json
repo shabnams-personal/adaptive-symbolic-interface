@@ -1,0 +1,441 @@
+{
+  "artifact": "02-provenance",
+  "stage": 2,
+  "provenance_version": "v1",
+  "generated": "2026-12-01",
+  "authored_by": "writer agent (assemble-and-smooth), recorded with each passage",
+  "reconstructed": false,
+  "covers_whole_script": true,
+  "scope": "Every passage of Q0011.",
+  "inputs": {
+    "selection": "library/_work/Q0011/02-selection.json",
+    "personalization": "library/_work/Q0011/02-personalization.json",
+    "script": "library/_work/Q0011/script.json"
+  },
+  "passages": [
+    {
+      "passage_id": "Q0011_B001",
+      "phase": "ENG",
+      "text": "As the treatment begins, you may settle into a position that already feels comfortable and supported, just as you are. Perhaps let your eyes gently close, or keep them softly open, whichever you prefer.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "sn-0001",
+          "use_mode": "adapted",
+          "note": "68% of the drafted passage kept"
+        }
+      ],
+      "deviation_from_target": [
+        {
+          "axis": "processing",
+          "target": "reflective",
+          "actual": "direct_suggestive",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0011_B002",
+      "phase": "ENG",
+      "text": "Part of your mind stays here in the room, aware of the clinician and free to respond at any time. You may simply notice whatever you feel, perhaps mild warmth or tingling.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "sources": [],
+      "use_mode": "original",
+      "original_reason": "written in the smoothing pass (a gap, or the drafted passage replaced)"
+    },
+    {
+      "passage_id": "Q0011_B003",
+      "phase": "GND",
+      "text": "If you like, let your attention follow the path of the breath, without needing to change its pace or its rhythm.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "sources": [],
+      "use_mode": "original",
+      "original_reason": "written in the smoothing pass (a gap, or the drafted passage replaced)"
+    },
+    {
+      "passage_id": "Q0011_B004",
+      "phase": "GND",
+      "text": "You might notice the air flowing in through your nostrils, along your nasal passages, down your windpipe and into your lungs.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "sources": [],
+      "use_mode": "original",
+      "original_reason": "written in the smoothing pass (a gap, or the drafted passage replaced)"
+    },
+    {
+      "passage_id": "Q0011_B005",
+      "phase": "GND",
+      "text": "Then, gently and smoothly turning, it travels out along the same route, and turns again as the next breath comes in. You may notice the feel of the air, cool as it enters and warm as it leaves. Continue on your own with this for a little while, as you are able, while you stay aware of the room around you.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "rt-15-breathing-meditation-1",
+          "use_mode": "inspired",
+          "note": "33% of the drafted passage kept"
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0011_B006",
+      "phase": "ABS",
+      "text": "With your eyes closed, or resting softly, you may simply notice the muscles around your eyes as they are right now. Perhaps you can notice whether there is any slight effort there, around the brows or the lids, and then let that effort ease a little, at your own pace. You might notice the eyes resting still and comfortable, the lids light, the face loosening. Part of your mind stays here in the room, hearing my voice and the clinician, able to respond whenever you need to.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "sources": [],
+      "use_mode": "original",
+      "original_reason": "written in the smoothing pass (a gap, or the drafted passage replaced)"
+    },
+    {
+      "passage_id": "Q0011_B007",
+      "phase": "ABS",
+      "text": "Stay just as you are, comfortable where you are lying. You may let your eyelids rest, closed or open, whatever suits you.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "sources": [],
+      "use_mode": "original",
+      "original_reason": "written in the smoothing pass (a gap, or the drafted passage replaced)"
+    },
+    {
+      "passage_id": "Q0011_B008",
+      "phase": "PRO",
+      "text": "Perhaps you might bring your attention next to your abdomen, simply noticing it just as it is, without changing anything.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "sources": [],
+      "use_mode": "original",
+      "original_reason": "written in the smoothing pass (a gap, or the drafted passage replaced)",
+      "deviation_from_target": [
+        {
+          "axis": "processing",
+          "target": "reflective",
+          "actual": "direct_suggestive",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0011_B009",
+      "phase": "PRO",
+      "text": "You may notice the area under your ribs, the front of your belly, and around the back of your pelvis, resting where you are.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "sources": [],
+      "use_mode": "original",
+      "original_reason": "written in the smoothing pass (a gap, or the drafted passage replaced)",
+      "deviation_from_target": [
+        {
+          "axis": "processing",
+          "target": "reflective",
+          "actual": "direct_suggestive",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0011_B010",
+      "phase": "PRO",
+      "text": "If you like, you can let the muscles there soften a little on their own, settling and spreading.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "sources": [],
+      "use_mode": "original",
+      "original_reason": "written in the smoothing pass (a gap, or the drafted passage replaced)",
+      "deviation_from_target": [
+        {
+          "axis": "processing",
+          "target": "reflective",
+          "actual": "direct_suggestive",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0011_B011",
+      "phase": "PRO",
+      "text": "Part of your mind stays present here in the room, aware of the clinician and of the treatment.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "sources": [],
+      "use_mode": "original",
+      "original_reason": "written in the smoothing pass (a gap, or the drafted passage replaced)",
+      "deviation_from_target": [
+        {
+          "axis": "processing",
+          "target": "reflective",
+          "actual": "direct_suggestive",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0011_B012",
+      "phase": "PRO",
+      "text": "And you may let that softening continue as the moments pass.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "sources": [],
+      "use_mode": "original",
+      "original_reason": "written in the smoothing pass (a gap, or the drafted passage replaced)",
+      "deviation_from_target": [
+        {
+          "axis": "processing",
+          "target": "reflective",
+          "actual": "direct_suggestive",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0011_B013",
+      "phase": "PRO",
+      "text": "You are welcome to stay as comfortable as you are right now, just as you are positioned. You might let your breathing settle and observe its natural rhythm. When you are ready, you may follow a natural breath out, letting it be a little longer than usual, then let the air come in, gently filling your lungs, and breathe out slowly, letting some tension leave with the air. Then let your breathing take care of itself, with no need to repeat that longer breath. You remain in charge of how you breathe, and you can hear and respond to the clinician at any time.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "rt-06-breathing-1",
+          "use_mode": "inspired",
+          "note": "46% of the drafted passage kept"
+        }
+      ],
+      "deviation_from_target": [
+        {
+          "axis": "processing",
+          "target": "reflective",
+          "actual": "direct_suggestive",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0011_B014",
+      "phase": "PRO",
+      "text": "Perhaps you might turn your attention to your breathing again and notice its rhythm. You may notice the gentle rise and fall of your upper abdomen as you breathe. There is no need to alter anything; you can simply let the breathing take care of itself.",
+      "dimensions": {
+        "orientation": "exploratory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "rt-06-breathing-2",
+          "use_mode": "inspired",
+          "note": "42% of the drafted passage kept"
+        }
+      ],
+      "deviation_from_target": [
+        {
+          "axis": "orientation",
+          "target": "regulatory",
+          "actual": "exploratory",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0011_B015",
+      "phase": "TRN",
+      "text": "You may notice the area being treated now, just as it is.",
+      "dimensions": {
+        "orientation": "transformative_approach",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "sources": [],
+      "use_mode": "original",
+      "original_reason": "written in the smoothing pass (a gap, or the drafted passage replaced)"
+    },
+    {
+      "passage_id": "Q0011_B016",
+      "phase": "TRN",
+      "text": "Perhaps there is mild warmth, a tingling, or a gentle pulsing, or perhaps very little at all. Whatever is there, you might let your attention rest near it for a moment, simply noticing its size, its edges, and how it changes from one moment to the next. You stay in charge of how close you come and how long you stay. Part of your mind stays here in the room, hearing my voice and the clinician, free to respond at any time. If it feels right, you may allow the sensation to simply be there, steady and manageable, while your breathing carries on.",
+      "dimensions": {
+        "orientation": "transformative_approach",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "sources": [],
+      "use_mode": "original",
+      "original_reason": "written in the smoothing pass (a gap, or the drafted passage replaced)"
+    },
+    {
+      "passage_id": "Q0011_B017",
+      "phase": "TRN",
+      "text": "If you like, let your thoughts become quiet and bring your attention to your goal.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "rt-18-procedure-for-programmed-visualization",
+          "use_mode": "adapted",
+          "note": "86% of the drafted passage kept"
+        }
+      ],
+      "deviation_from_target": [
+        {
+          "axis": "orientation",
+          "target": "transformative_approach",
+          "actual": "regulatory",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        },
+        {
+          "axis": "processing",
+          "target": "reflective",
+          "actual": "direct_suggestive",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0011_B018",
+      "phase": "ENC",
+      "text": "For a few moments, you may keep your eyes closed or open, whichever feels right for you. You might simply notice any easing that is already here, in your shoulders, your hands, your breathing, and let it be enough.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "sources": [],
+      "use_mode": "original",
+      "original_reason": "written in the smoothing pass (a gap, or the drafted passage replaced)"
+    },
+    {
+      "passage_id": "Q0011_B019",
+      "phase": "ENC",
+      "text": "If you like, take one slow breath in, think the word relax, then breathe out. You can use this cue whenever you choose, letting the body ease a little more.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "rt-08-rapid-relaxation",
+          "use_mode": "inspired",
+          "note": "33% of the drafted passage kept"
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0011_B020",
+      "phase": "REI",
+      "text": "Perhaps take a few slower, deeper breaths now, allowing the jaw to soften, the shoulders to release, and the hands to rest.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "sn-0032",
+          "use_mode": "adapted",
+          "note": "95% of the drafted passage kept"
+        }
+      ],
+      "deviation_from_target": [
+        {
+          "axis": "processing",
+          "target": "reflective",
+          "actual": "direct_suggestive",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0011_B021",
+      "phase": "REI",
+      "text": "When you are ready, you can bring your awareness fully back to the room. Calm. Steady. Supported.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "sn-0033",
+          "use_mode": "adapted",
+          "note": "87% of the drafted passage kept"
+        }
+      ],
+      "deviation_from_target": [
+        {
+          "axis": "processing",
+          "target": "reflective",
+          "actual": "direct_suggestive",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0011_B022",
+      "phase": "REI",
+      "text": "You might notice the chair beneath you, the sounds around you, and the light in the room. You are here, calm, steady, and supported, at your own pace.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "sources": [],
+      "use_mode": "original",
+      "original_reason": "written in the smoothing pass (a gap, or the drafted passage replaced)"
+    }
+  ]
+}

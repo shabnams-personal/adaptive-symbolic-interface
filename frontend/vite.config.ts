@@ -38,7 +38,9 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: 'http://localhost:8000',
+        // 127.0.0.1 avoids macOS localhost → ::1, which can hit another
+        // process bound to IPv6 :8000 (Docker in this environment).
+        target: 'http://127.0.0.1:8000',
         changeOrigin: true,
       },
     },

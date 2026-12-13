@@ -14,8 +14,8 @@ under clinician supervision. Target demo audience: pain clinic doctors/researche
 - Frontend: React 18+ with TypeScript, Vite, Tailwind CSS, built as a PWA
 - Backend: Python 3.11+ with FastAPI
 - Database: PostgreSQL with SQLAlchemy + Alembic migrations
-- AI: OpenAI GPT-4o for session script generation
-- Audio: OpenAI TTS API for text-to-speech
+- AI: Psymedics engine (backend/vendor/psymed-engine, package 2026-12-02) for session scripts — default `mode: fast` + `on_miss: reconstruct` (library / code rebuild, no model call); Google Cloud TTS (Chirp 3 HD) for audio
+- Audio: Google Cloud Text-to-Speech API (GOOGLE_TTS_API_KEY); pauses are SSML breaks in the audio
 - Auth: JWT-based (patient vs clinician roles)
 - Environment: Windows native (no WSL/Docker)
 

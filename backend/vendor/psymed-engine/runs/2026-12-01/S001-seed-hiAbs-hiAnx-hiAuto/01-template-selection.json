@@ -1,0 +1,111 @@
+{
+  "artifact": "01-template-selection",
+  "stage": 1,
+  "selector_version": "v1",
+  "generated": "2026-12-02",
+  "input": {
+    "path": "runs/2026-12-01/S001-seed-hiAbs-hiAnx-hiAuto/00-context.yaml",
+    "sha256": "54bf3a97add8e3c3"
+  },
+  "context": {
+    "clinical_setting": "pain-clinic",
+    "delivery_context": "clinic",
+    "procedure": "lllt",
+    "objective": "Reduce procedural anxiety and pain during treatment",
+    "duration_bucket": "standard",
+    "tools_available": [
+      "audio"
+    ],
+    "top_requirements": [
+      "patient-stays-responsive",
+      "no-deep-dissociation"
+    ]
+  },
+  "warnings": [],
+  "outcome": "selected",
+  "halt": false,
+  "selected_template": "pain-clinic-lllt",
+  "new_template_needed": false,
+  "new_template_rationale": null,
+  "rationale": "pain-clinic-lllt is the only template whose declared conditions all hold — 6 of 6 checks (setting, delivery context, procedure, duration bucket, tools, requirements). It is designed for: \"Reduce procedural anxiety and pain during treatment\". Stated objective: \"Reduce procedural anxiety and pain during treatment\". Recorded for the reviewer; objective is not a selection filter.",
+  "candidates_considered": [
+    {
+      "template_id": "pain-clinic-lllt",
+      "template_version": "v2",
+      "path": "rules/templates/pain-clinic-lllt.mother.yaml",
+      "eligible": true,
+      "checks_passed": "6/6",
+      "checks": [
+        {
+          "check_id": "M1",
+          "condition": "clinical_setting",
+          "context_value": "pain-clinic",
+          "template_value": [
+            "pain-clinic"
+          ],
+          "pass": true
+        },
+        {
+          "check_id": "M2",
+          "condition": "delivery_context",
+          "context_value": "clinic",
+          "template_value": [
+            "clinic"
+          ],
+          "pass": true
+        },
+        {
+          "check_id": "M3",
+          "condition": "procedure",
+          "context_value": "lllt",
+          "template_value": [
+            "lllt"
+          ],
+          "pass": true
+        },
+        {
+          "check_id": "M4",
+          "condition": "duration_bucket",
+          "context_value": "standard",
+          "template_value": [
+            "standard"
+          ],
+          "pass": true
+        },
+        {
+          "check_id": "M5",
+          "condition": "tools_available",
+          "context_value": [
+            "audio"
+          ],
+          "template_value": [
+            "audio"
+          ],
+          "pass": true
+        },
+        {
+          "check_id": "M6",
+          "condition": "top_requirements",
+          "context_value": [
+            "patient-stays-responsive",
+            "no-deep-dissociation"
+          ],
+          "template_value": [
+            "patient-stays-responsive",
+            "no-deep-dissociation",
+            "interruptible-by-clinician"
+          ],
+          "pass": true
+        }
+      ],
+      "objectives": [
+        "Reduce procedural anxiety and pain during treatment"
+      ],
+      "untested": [
+        "duration bucket `short` — flex minimums sum to 56% of a 15-min session (~8.4 min), so it may fit, but no case has run there"
+      ],
+      "verdict": "selected"
+    }
+  ],
+  "unmet_requirements": []
+}

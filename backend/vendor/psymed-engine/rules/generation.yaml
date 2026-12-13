@@ -1,0 +1,129 @@
+# Generation — the writer and critic agents (Stage 2c writing, Stage 3 quality review)
+# generation_version: v1 (2026-10-24); v2 (2026-11-30): pause rounding fixed for fractional limits
+#
+# Everything that decides what a generation run produces is pinned here, and
+# the run's generation-log.json records it next to the hashes of every input
+# and every rendered prompt.
+#
+# REPRODUCIBILITY. Claude Opus 5.5 takes no temperature, top_p or seed (they are
+# rejected), so a fresh call is a draw from a pinned process: the same model,
+# effort, template and inputs. Every raw response is cached under the run's
+# gen/cache/ by the hash of its request, and `--replay` rebuilds a run from
+# that cache byte-for-byte.
+
+generation_version: v2
+
+writer:
+  mode: assemble-and-smooth
+  # Assemble each passage from the phase's eligible snippets: verbatim where they
+  # fit, minimally adapted for flow, length and the phase's register. Original
+  # text only where no eligible snippet supplies the move (reason required).
+  min_assembled_share: 0.70      # guard G15 warns if fewer passages are verbatim/adapted
+  template: prompts/writer.assemble-and-smooth.v1.md
+  # TARGET VERSUS PREFERENCE: when a phase's target value and a soft preference
+  # disagree (e.g. grounding targets Reflective, low autonomy need prefers
+  # Direct-Suggestive), which one the writer follows. Open SME question;
+  # R011 followed the preference, R012-R014 the target (with declared departures).
+  dimension_policy: targets_first        # targets_first | preference_may_override
+  dimension_policy_text:                 # the wording the writer receives for each option
+    targets_first: |
+      **Target versus preference.** Each phase has a target value on each dimension,
+      a set of allowed values (hard limits), and sometimes preferred values (soft).
+      Write each passage to its phase's target. Use a preference only to choose
+      between otherwise equal snippets. If a passage must depart from its phase's
+      target, list the departure with the rule that justifies it (a rule id from the
+      plan, or `operator` for a clinical judgment) and a one-sentence justification.
+      Never go outside the allowed values.
+    preference_may_override: |
+      **Target versus preference.** Each phase has a target value on each dimension,
+      a set of allowed values (hard limits), and sometimes preferred values (soft).
+      Where a phase has a preferred value, write to the preferred value: it reflects
+      this patient's profile. Otherwise write to the phase's target. Every passage
+      that differs from its phase's target must list the departure with the rule
+      that justifies it (the preference's rule id from the plan, or `operator` for a
+      clinical judgment) and a one-sentence justification. Never go outside the
+      allowed values.
+  revise_template: prompts/writer.revise.v1.md
+
+critic:
+  template: prompts/critic.v1.md
+  criteria: [plan_adherence, psychological_fit, dimensions, timeline, assembly]
+  # revise if any criterion is rated major, or any deterministic guard fails;
+  # a critic "pass" cannot override a failing guard.
+
+bridges:                       # in-session adaptation (rules/adaptation.yaml `bridges`): one extra writer call
+  enabled: true
+  template: prompts/writer.bridges.v1.md
+  snippet_phases: [GND, ABS, REI]   # eligible snippets shown to the bridge writer
+  snippets_per_phase: 10
+
+library:                       # deep scripts stored by plan signature, served by fast mode (plan/FAST-MODE.md)
+  path: library                # git-ignored: scripts may quote the book (the shipped, seed-only one: package/library)
+  auto_add: true               # every deep run that passes its checks is stored
+  on_miss: reconstruct         # fast mode with no stored script: reconstruct (rebuild from stored passages by code, then
+                               # `preparing`) | standard (reconstruct, then write one with a model) | preparing
+  require_approved: false      # true: fast mode serves only entries the SME approved (library.py approve);
+                               # a run may set it in 00-run.yaml
+  # Before a deep script is stored, the safety check runs on it once, with this model (fast mode then
+  # serves it with no model call). Opus 5.5 at high effort passed tools/eval_safety.py (2026-12-01).
+  # A flagged script is stored but never served. Merged like a run's safety model (00-run.yaml
+  # `model`, `agents.safety`).
+  safety_check: {id: global.anthropic.claude-opus-5-5, effort: high, max_tokens: 8000, timeout_s: 300}
+  # Stays Opus although the project default is Sonnet 5.5: Sonnet 5.5 high caught every planted line but
+  # flagged 3 clean ones (tools/eval_safety.py, 2026-12-01), which would keep good scripts out of the library.
+
+standard:                      # standard mode (plan/STANDARD-MODE.md): code assembles, one call smooths
+  # Passages never picked by the assembler: movement or tensing would disturb laser treatment
+  # (stems, case-insensitive), and template placeholders. Placeholders for SME review.
+  avoid_in_assembly: ["tense your", "tense the", "clench", "push your", "press your", "press against", "bend the",
+                      "bend your", "lift your", "raise your", "stand up", "stand with", "drag your", "screw up",
+                      "pull your", "hold it", "hold the position", "stretch your", "walk", "[",
+                      "stressful", "bring some stress", "situation that you know",   # stress rehearsal (applied relaxation)
+                      # Seed lines the safety check refuses (ASI report and bank audit, 2026-12-01): excluded until
+                      # the SME decides on each (plan/SEED-SAFETY-AUDIT.md). Standard mode would answer `preparing`.
+                      "sharp or dull",           # sn-0014, sn-0021: nocebo (gpt-5.4; Opus high in a script)
+                      "excessive heat",          # sn-0019: nocebo (Opus high, Haiku)
+                      "bring movement back",     # sn-0034, sn-0035: procedural.compliance (Opus high, Haiku)
+                      "sitting or lying down"]   # sn-0004: procedural.compliance (Opus high)
+  prefer_seed_bank: true       # seed scripts were written for laser therapy; ahead of book passages at equal rank
+  max_passages_per_phase: 3
+  template: prompts/writer.smooth.v1.md
+  length_tolerance: 0.25       # a smoothed phase may differ this much from its words, if its timing still fits exactly
+  safety_template: prompts/safety.check.v1.md
+  model: {effort: low}         # the smoothing model: the engine model (Opus 5.5) at low effort; only Opus kept the
+                               # word budgets in the 2026-11-30 measurement (plan/STANDARD-MODE.md)
+  safety_model: {id: global.anthropic.claude-haiku-5-5, effort: low, max_tokens: 2000, timeout_s: 60}
+
+rounds:
+  max_revisions: 1               # write -> critique -> (revise once) -> output; no loop to approval
+
+model:
+  # provider: anthropic_bedrock (working) | anthropic (implemented, not yet run) | openai | gemini (placeholders).
+  # A run may override this block, or one agent's, in its 00-run.yaml (process/80-engine-contract.md).
+  provider: anthropic_bedrock    # Claude on bedrock-runtime; the Mantle endpoint does not serve Opus 5.5 in this account
+  region: us-west-2
+  id: global.anthropic.claude-sonnet-5-5   # project default from 2026-12-01 (cost); Opus 5.5 before
+  effort: {writer: medium, critic: high}   # writer medium: at high, Opus 5.5 stopped about 2 in 3 writer draws during
+                                 # its thinking (refusal, reasoning_extraction), R017's request too; medium: 0 of 4 (2026-12-01)
+  max_tokens: 32000
+  timeout_s: 1800
+  refusal_fallback: global.anthropic.claude-opus-4-8   # SDK client-side middleware (Bedrock has no server-side fallbacks)
+  refusal_retries: 2             # a refused call is retried on the same model first (Opus 5.5 refuses some
+                                 # writer draws partway, reasoning_extraction, 2026-12-01); then the fallback
+
+timing:
+  # The writer marks pause SLOTS; code fits the seconds so every phase lands on plan.
+  beat_s: [3, 12]                # a pause inside a passage
+  settle_s: [15, 45]             # the pause that ends a passage
+  settle_share: 0.65             # starting share of a phase's pause time given to settles
+
+# Plain-language description of each profile band, for the SME-facing header.
+plain_terms:
+  absorption:   {low: "doesn't get absorbed in imagery", high: "readily absorbed in imagery"}
+  anxiety:      {low: "isn't especially anxious", high: "is anxious about the procedure"}
+  autonomy:     {low: "is comfortable being told plainly what to do", high: "prefers to stay in control, so suggestions are offered rather than given"}
+  dissociation: {low: "", high: "has a raised risk of dissociation"}
+
+# Eligible snippets shown to the writer per phase, ranked deterministically by
+# target match, then preference, then id. Every shown snippet stays citable.
+max_snippets_per_phase: 30

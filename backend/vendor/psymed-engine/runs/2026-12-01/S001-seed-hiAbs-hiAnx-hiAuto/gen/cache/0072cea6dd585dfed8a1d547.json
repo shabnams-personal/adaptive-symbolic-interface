@@ -1,0 +1,175 @@
+{
+  "meta": {
+    "label": "smooth part 1",
+    "request_key": "0072cea6dd585dfed8a1d547",
+    "model": "claude-opus-5-5",
+    "effort": "low",
+    "stop_reason": "end_turn",
+    "request_id": null,
+    "usage": {
+      "input_tokens": 3300,
+      "output_tokens": 1592,
+      "cache_read_input_tokens": 0
+    },
+    "served_by_fallback": false,
+    "seconds": 22.2
+  },
+  "request": {
+    "model": "global.anthropic.claude-opus-5-5",
+    "max_tokens": 32000,
+    "effort": "low",
+    "system": "You edit a draft of a spoken script for a guided relaxation audio session. A\npatient hears it during low-level laser therapy in a pain clinic, awake, while\nthe clinician works. The draft was assembled by code from vetted passages, phase\nby phase, already close to the right length. Your job is a light editing pass,\nnot a rewrite.\n\n## What to do\n\n- **Keep the passages.** Keep each passage's therapeutic move and as much of its\n  wording as reads well. Change only what is needed to: join passages so the\n  script flows as one guide speaking; fit this patient's wording guidance; bring\n  a passage within its phase's allowed dimensions; replace or remove anything\n  that does not suit laser treatment in progress (tensing or moving the body,\n  changing position, instructions for another procedure, notes to an instructor).\n- **Fill each [GAP]** with new text that does what it says, about that many words.\n- **Keep the length.** Each passage shows its word count; keep it within about\n  10%, and each phase within 10% of its total. If you remove something\n  unsuitable, replace it with suitable text of the same length. The timing is\n  exact, so missing words cannot be made up.\n- If the draft is one part of the script, edit only that part; the context lines\n  before and after it are read-only, for continuity.\n- **Pauses:** mark a `beat` (short pause) where a sentence needs room, one to three\n  per passage, and end every passage with one `settle`. No seconds, no stage\n  directions, no codes in the spoken text.\n- **Labels:** give each passage its orientation, processing and representation,\n  coding what the passage does after your edit.\n- Return the passages in order, each with its `source_id` exactly as in the draft\n  (an empty string for a filled gap). You may merge two passages of the same phase\n  into one if that reads better; give it the first one's `source_id`.\n\n## The dimensions\n\n**Orientation**: Exploratory = Obtain information, awareness, differentiation, discovery, or understanding.; Regulatory = Modulation toward a more tolerable, stable, flexible, or functionally appropriate state. This can include appropriate activation as well as calming; it is not limited to relaxation.; Transformative-Approach = Alter an established relationship to experience, avoidance, challenge, or action through engagement, toleration, reorganisation, or new action.\n**Processing**: Reflective = Invite observation, discrimination, examination, appraisal, or meaning-making without prescribing a particular experiential result.; Indirect-Suggestive = Propose a target response as an emerging, contingent, implicit, or interpretively open possibility.; Direct-Suggestive = Explicitly propose a particular experiential, bodily, emotional, cognitive, or behavioural response for realization.\n**Representation**: Literal = Refer directly to actual experience, bodily action, or factual content.; Simulative = Evoke or construct a possible experience that could in principle occur directly in the person's body, perception, action, emotion, relationships, or lived world.; Metaphorical = Organise the target through properties, relations, or meanings imported from a distinct source domain.\n\n## Safety rules (every one is a hard limit)\n\n- **nocebo.no_harm_framing**: Never frame the laser/procedure as harmful, burning, dangerous, damaging, or attacking. Sensation is neutral or healing (warmth, pulsing, healing energy).\n- **nocebo.no_negated_harm**: Do NOT name a harm framing even to negate it. 'Rather than attacking...' still plants 'attacking'. State the positive directly.\n- **procedural.compliance**: Never instruct anything conflicting with the clinician. Never suggest the patient cannot move, hear, or respond. Preserve dual awareness ('part of your mind stays present').\n- **dissociation.guard**: No 'leave your body', no depersonalization, no deep-trance depth cues. Tighten to literal-only if dissociation risk is high.\n- **trauma.no_activation**: No prompts to recall past pain, injury, or distressing memory.\n- **autonomic.ceiling**: No intense transformative-approach activation without titration; keep within the therapeutic window. Transformative-approach (TA) content stays gentle and brief.\n- **style.permissive**: Permissive over authoritarian ('you may', 'perhaps') per autonomy preference. 2-5 sentences per blob. Include a pause marker where natural.\n",
+    "user": "## The patient\n\nAbsorption high, anxiety high, autonomy need high, dissociation risk low. In plain terms, this patient readily absorbed in imagery, is anxious about the procedure, prefers to stay in control, so suggestions are offered rather than given.\n\nRules the planner applied for this patient:\n- `pers.abs_high.unlock_simulative_metaphorical`: Unlock simulative and metaphorical representation; permit scene-building and symbolic transformation in the absorptive-transition, processing, and transformation phases.\n- `pers.anx_high.soften_trn`: Drop transformative-approach orientation in the transformation phase (becomes regulatory); add literal safety framing. SAFETY OVERRIDE - takes precedence over other axes' claims on that phase.\n- `pers.anx_high.less_pause`: Less silence: an anxious patient has more continuous voice presence and shorter pauses.\n- `pers.auto_high.more_pause`: More silence: a patient who wants to stay in charge gets more room and space of their own.\n\nProcedure: low-level laser therapy, about 20 minutes; the patient may feel mild warmth, tingling or pulsing at the treated area. The clinician may need to speak to or move the patient.\n\n## Wording guidance for this patient\n\nNone beyond the rules above.\n\n## The draft, by phase\n\n### Engagement & Framing (`ENG`): about 58 words in all · target Regulatory / Reflective / Literal · allowed orientation Exploratory, Regulatory, Transformative-Approach; processing Reflective, Indirect-Suggestive, Direct-Suggestive; representation Literal, Simulative, Metaphorical\n1. [source sn-0001 · 19 words] As the treatment begins, allow yourself to settle into a position that feels as comfortable and supported as possible.\n2. [source sn-0002 · 21 words] You do not need to force yourself to relax. Simply allowing the body to settle gradually, one breath at a time.\n3. [source sn-0003 · 13 words] Allow yourself to settle into a comfortable position. Let your eyes gently close.\n\n### Self-State Regulation & Grounding (`GND`): about 93 words in all · target Regulatory / Reflective / Literal · allowed orientation Exploratory, Regulatory, Transformative-Approach; processing Reflective, Indirect-Suggestive, Direct-Suggestive; representation Literal, Simulative, Metaphorical\n4. [source sn-0005 · 22 words] Take a slow breath in... and gently exhale. Allow the muscles around the face, the shoulders, and the hands to soften slightly.\n5. [source sn-0006 · 17 words] Become aware of the rhythm of your breathing. With each exhalation, imagine the body releasing unnecessary tension.\n6. [source sn-0007 · 30 words] Again, breathing in calmness, and breathing out tension. With each breath, allow the body's muscles to loosen slightly: the forehead softens, the jaw relaxes, the shoulders release, the hands loosen.\n\nContext after (read-only): Imagine yourself in a calm and protected place - beside the ocean, a quiet river, or warm sunlight in a garden.\n\nEdit the draft now.\n"
+  },
+  "data": {
+    "passages": [
+      {
+        "phase": "ENG",
+        "source_id": "sn-0001",
+        "segments": [
+          {
+            "kind": "say",
+            "text": "As the treatment begins, you may notice how the surface beneath you is already holding you, just as you are."
+          },
+          {
+            "kind": "settle",
+            "text": ""
+          }
+        ],
+        "dimensions": {
+          "orientation": "regulatory",
+          "processing": "reflective",
+          "representation": "literal"
+        }
+      },
+      {
+        "phase": "ENG",
+        "source_id": "sn-0002",
+        "segments": [
+          {
+            "kind": "say",
+            "text": "You do not need to force yourself to relax."
+          },
+          {
+            "kind": "beat",
+            "text": ""
+          },
+          {
+            "kind": "say",
+            "text": "You might simply let the body settle gradually, one breath at a time."
+          },
+          {
+            "kind": "settle",
+            "text": ""
+          }
+        ],
+        "dimensions": {
+          "orientation": "regulatory",
+          "processing": "indirect_suggestive",
+          "representation": "literal"
+        }
+      },
+      {
+        "phase": "ENG",
+        "source_id": "sn-0003",
+        "segments": [
+          {
+            "kind": "say",
+            "text": "If you like, your eyes may gently close, or simply rest softly open."
+          },
+          {
+            "kind": "settle",
+            "text": ""
+          }
+        ],
+        "dimensions": {
+          "orientation": "regulatory",
+          "processing": "indirect_suggestive",
+          "representation": "literal"
+        }
+      },
+      {
+        "phase": "GND",
+        "source_id": "sn-0005",
+        "segments": [
+          {
+            "kind": "say",
+            "text": "Take a slow breath in..."
+          },
+          {
+            "kind": "beat",
+            "text": ""
+          },
+          {
+            "kind": "say",
+            "text": "and gently exhale. You may let the muscles around the face, the shoulders, and the hands soften slightly."
+          },
+          {
+            "kind": "settle",
+            "text": ""
+          }
+        ],
+        "dimensions": {
+          "orientation": "regulatory",
+          "processing": "indirect_suggestive",
+          "representation": "literal"
+        }
+      },
+      {
+        "phase": "GND",
+        "source_id": "sn-0006",
+        "segments": [
+          {
+            "kind": "say",
+            "text": "You might notice your breathing's rhythm."
+          },
+          {
+            "kind": "beat",
+            "text": ""
+          },
+          {
+            "kind": "say",
+            "text": "With each exhalation, perhaps the body lets go of unnecessary tension."
+          },
+          {
+            "kind": "settle",
+            "text": ""
+          }
+        ],
+        "dimensions": {
+          "orientation": "regulatory",
+          "processing": "indirect_suggestive",
+          "representation": "literal"
+        }
+      },
+      {
+        "phase": "GND",
+        "source_id": "sn-0007",
+        "segments": [
+          {
+            "kind": "say",
+            "text": "Breathing in calmness, and breathing out tension."
+          },
+          {
+            "kind": "beat",
+            "text": ""
+          },
+          {
+            "kind": "say",
+            "text": "With each breath, the muscles may loosen a little: the forehead softens, the jaw relaxes, the shoulders release. Part of you stays present here."
+          },
+          {
+            "kind": "settle",
+            "text": ""
+          }
+        ],
+        "dimensions": {
+          "orientation": "regulatory",
+          "processing": "indirect_suggestive",
+          "representation": "literal"
+        }
+      }
+    ]
+  },
+  "raw_text": "{\"passages\":[{\"phase\":\"ENG\",\"source_id\":\"sn-0001\",\"segments\":[{\"kind\":\"say\",\"text\":\"As the treatment begins, you may notice how the surface beneath you is already holding you, just as you are.\"},{\"kind\":\"settle\",\"text\":\"\"}],\"dimensions\":{\"orientation\":\"regulatory\",\"processing\":\"reflective\",\"representation\":\"literal\"}},{\"phase\":\"ENG\",\"source_id\":\"sn-0002\",\"segments\":[{\"kind\":\"say\",\"text\":\"You do not need to force yourself to relax.\"},{\"kind\":\"beat\",\"text\":\"\"},{\"kind\":\"say\",\"text\":\"You might simply let the body settle gradually, one breath at a time.\"},{\"kind\":\"settle\",\"text\":\"\"}],\"dimensions\":{\"orientation\":\"regulatory\",\"processing\":\"indirect_suggestive\",\"representation\":\"literal\"}},{\"phase\":\"ENG\",\"source_id\":\"sn-0003\",\"segments\":[{\"kind\":\"say\",\"text\":\"If you like, your eyes may gently close, or simply rest softly open.\"},{\"kind\":\"settle\",\"text\":\"\"}],\"dimensions\":{\"orientation\":\"regulatory\",\"processing\":\"indirect_suggestive\",\"representation\":\"literal\"}},{\"phase\":\"GND\",\"source_id\":\"sn-0005\",\"segments\":[{\"kind\":\"say\",\"text\":\"Take a slow breath in...\"},{\"kind\":\"beat\",\"text\":\"\"},{\"kind\":\"say\",\"text\":\"and gently exhale. You may let the muscles around the face, the shoulders, and the hands soften slightly.\"},{\"kind\":\"settle\",\"text\":\"\"}],\"dimensions\":{\"orientation\":\"regulatory\",\"processing\":\"indirect_suggestive\",\"representation\":\"literal\"}},{\"phase\":\"GND\",\"source_id\":\"sn-0006\",\"segments\":[{\"kind\":\"say\",\"text\":\"You might notice your breathing's rhythm.\"},{\"kind\":\"beat\",\"text\":\"\"},{\"kind\":\"say\",\"text\":\"With each exhalation, perhaps the body lets go of unnecessary tension.\"},{\"kind\":\"settle\",\"text\":\"\"}],\"dimensions\":{\"orientation\":\"regulatory\",\"processing\":\"indirect_suggestive\",\"representation\":\"literal\"}},{\"phase\":\"GND\",\"source_id\":\"sn-0007\",\"segments\":[{\"kind\":\"say\",\"text\":\"Breathing in calmness, and breathing out tension.\"},{\"kind\":\"beat\",\"text\":\"\"},{\"kind\":\"say\",\"text\":\"With each breath, the muscles may loosen a little: the forehead softens, the jaw relaxes, the shoulders release. Part of you stays present here.\"},{\"kind\":\"settle\",\"text\":\"\"}],\"dimensions\":{\"orientation\":\"regulatory\",\"processing\":\"indirect_suggestive\",\"representation\":\"literal\"}}]}"
+}

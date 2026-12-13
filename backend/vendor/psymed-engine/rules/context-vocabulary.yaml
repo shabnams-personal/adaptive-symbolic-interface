@@ -1,0 +1,34 @@
+# Context Vocabulary — legal values for Stage 1 inputs (00-context.yaml)
+# context_vocabulary_version: v1
+# Status: PROVISIONAL. Values beyond what current cases use are placeholders so
+# the selector can run negative tests; extend as real contexts appear.
+#
+# Stage 1 validates every context against this file BEFORE matching. An
+# unknown value is an input error, not a non-match — otherwise a typo
+# ("pain-clinc") would be reported as "no template exists", which is wrong and
+# would wrongly trigger new_template_needed.
+
+context_vocabulary_version: v1
+
+clinical_settings: [pain-clinic, oncology, surgery, rehabilitation, primary-care, home-practice]
+delivery_contexts: [clinic, home]
+tools: [audio, immersive-audio, vr]
+
+# Procedures are not listed here: a procedure is legal iff
+# rules/procedures/<id>.yaml exists. `procedure: null` is legal (home practice).
+
+# Duration buckets: see rules/duration-buckets.yaml.
+
+# Top requirements are a CONTROLLED list, not free text, so they can be matched.
+# A template satisfies a requirement by declaring it in `guarantees`, and each
+# guarantee must be backed by hard constraints that enforce it.
+requirements:
+  patient-stays-responsive:
+    meaning: "Patient must be able to respond to the clinician at any moment."
+    enforced_by: [procedural.compliance, dissociation.guard]
+  no-deep-dissociation:
+    meaning: "No deep-trance or depersonalization content."
+    enforced_by: [dissociation.guard]
+  interruptible-by-clinician:
+    meaning: "Clinician can interrupt at any point without breaking the session."
+    enforced_by: [procedural.compliance]

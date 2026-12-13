@@ -1,0 +1,7 @@
+clinical_setting: pain-clinic
+delivery_context: clinic
+procedure: lllt
+objective: "Reduce procedural anxiety and pain during treatment"
+duration_bucket: standard
+tools_available: [audio]
+top_requirements: [patient-stays-responsive, no-deep-dissociation]

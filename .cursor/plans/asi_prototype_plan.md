@@ -50,7 +50,7 @@ AI Content Generation: OpenAI API (GPT-4o or similar) for generating personalize
 
 
 
-Audio/TTS: OpenAI TTS API (tts-1 or tts-1-hd model) for converting session scripts to audio
+Audio/TTS: Google Cloud Text-to-Speech (Chirp 3 HD) for converting session scripts to audio
 
 
 
@@ -115,7 +115,7 @@ asi-prototype/
 │   │   │   └── clinician.py
 │   │   ├── services/          # Business logic
 │   │   │   ├── session_generator.py   # LLM script generation
-│   │   │   ├── tts_service.py         # OpenAI TTS integration
+│   │   │   ├── tts_service.py         # Google Cloud TTS (Chirp 3 HD) integration
 │   │   │   ├── adaptation_engine.py   # Rule-based adaptation
 │   │   │   └── auth_service.py
 │   │   └── utils/
@@ -197,7 +197,7 @@ tone_preference (enum: direct_informative | supportive_sustaining | balanced)
 
 
 
-voice_preference (text -- maps to OpenAI TTS voice: alloy, echo, fable, onyx, nova, shimmer)
+voice_preference (text -- maps to a Chirp 3 HD voice: leda, aoede, kore, charon, fenrir, puck)
 
 
 
@@ -520,17 +520,17 @@ before_script, during_script, after_script
 
 Input sanitization: Patient-provided text fields (pain_type, treatment_context, post_session_notes) are included in the prompt. Before insertion: strip to max 500 characters and remove any prompt-like patterns (e.g., lines starting with "System:", "You are", etc.).
 
-Text-to-Speech (OpenAI TTS API)
+Text-to-Speech (Google Cloud TTS, Chirp 3 HD)
 
 
 
 
 
-Model: tts-1-hd for quality (or tts-1 for speed during dev)
+Voices: Chirp 3 HD (en-US), chosen by the patient's voice_preference
 
 
 
-Voice: selected from patient's voice_preference (alloy, echo, fable, onyx, nova, shimmer)
+Voice: selected from patient's voice_preference (leda, aoede, kore, charon, fenrir, puck)
 
 
 
@@ -544,7 +544,7 @@ Store audio files locally in backend/media/sessions/{session_id}_before.mp3, {se
 
 Serve via FastAPI FileResponse (supports HTTP Range requests for mobile seeking)
 
-TTS character limit handling: OpenAI TTS has a 4,096-character input limit per call. Strategy:
+TTS request limit handling: Google Cloud TTS accepts up to 5,000 bytes per synthesize call. Strategy:
 
 
 
@@ -554,11 +554,11 @@ Primary: The LLM prompt constrains each phase script to ~400 words / 3,500 chara
 
 
 
-Fallback: tts_service.py checks script length before calling TTS. If a script exceeds 4,000 characters, chunk it at sentence boundaries, make multiple TTS calls, and concatenate the audio using pydub. Add pydub to requirements.txt for this.
+Fallback: tts_service.py splits a long script at segment boundaries so each SSML request stays under 4,500 bytes, makes one Google Cloud TTS call per chunk, and joins the MP3s.
 
 
 
-Hard fail: If a single sentence exceeds 4,096 characters (shouldn't happen with natural language), truncate and log a warning.
+Hard fail: If a single sentence still exceeds the byte limit, split it on word boundaries.
 
 Estimated storage: ~3-5 MB per phase x 3 phases x sessions. For 30 patients x 30 sessions = ~8-13 GB. Acceptable for a prototype; document in README that audio files accumulate and should be periodically cleaned in production.
 
@@ -568,7 +568,7 @@ Voice Previews for Onboarding
 
 
 
-Pre-generate 6 short MP3 clips (one per OpenAI TTS voice: alloy, echo, fable, onyx, nova, shimmer) with a standard sample sentence
+Pre-generate 6 short MP3 clips (one per Chirp 3 HD voice: leda, aoede, kore, charon, fenrir, puck) with a standard sample sentence
 
 
 
@@ -804,7 +804,7 @@ Store patient profiles in DB
 
 
 
-Generate voice preview samples: Create a one-time script (backend/scripts/generate_voice_samples.py) that calls OpenAI TTS for each of the 6 voices with a standard sample sentence, outputs MP3 files to frontend/public/voice-samples/. Run once, commit the MP3s. Include voice preview player in onboarding step 3.
+Generate voice preview samples: Create a one-time script (backend/scripts/generate_voice_samples.py) that calls Google Cloud TTS for each of the 6 Chirp 3 HD voices with a standard sample sentence, outputs MP3 files to frontend/public/voice-samples/. Run once, commit the MP3s. Include voice preview player in onboarding step 3.
 
 Phase 4a: Session Generation Backend (AI Integration)
 
@@ -818,7 +818,7 @@ Implement session_generator.py with OpenAI GPT-4o integration (outputs 3 scripts
 
 
 
-Implement tts_service.py with OpenAI TTS integration (generates 3 audio files per session; includes character limit chunking fallback with pydub)
+Implement tts_service.py with Google Cloud TTS (Chirp 3 HD). Pauses in the script become SSML breaks, and a long script is split under the 5,000-byte request limit, then joined into one MP3.
 
 
 
@@ -1434,7 +1434,7 @@ PWA over native app -- installable web app for prototype, native later
 
 
 
-OpenAI TTS for audio generation (dynamic, good quality, simple API)
+Google Cloud TTS (Chirp 3 HD) for audio generation, with pauses as SSML breaks
 
 
 

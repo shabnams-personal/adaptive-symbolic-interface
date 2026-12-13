@@ -11,12 +11,8 @@ class SessionResponse(BaseModel):
     status: str
     error_message: Optional[str]
     current_phase: Optional[str]
-    script_before: Optional[str]
-    script_during: Optional[str]
-    script_after: Optional[str]
-    audio_before_path: Optional[str]
-    audio_during_path: Optional[str]
-    audio_after_path: Optional[str]
+    script_text: Optional[str]
+    audio_path: Optional[str]
     intervention_type: str
     valence_dial: float
     duration_seconds: Optional[int]

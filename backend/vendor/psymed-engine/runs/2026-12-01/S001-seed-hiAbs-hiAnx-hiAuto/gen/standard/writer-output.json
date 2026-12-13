@@ -1,0 +1,868 @@
+{
+  "writer_notes": "standard mode: code assembly, one smoothing pass",
+  "passages": [
+    {
+      "phase": "ENG",
+      "segments": [
+        {
+          "kind": "say",
+          "text": "As the treatment begins, you may notice how the surface beneath you is already holding you, just as you are."
+        },
+        {
+          "kind": "settle",
+          "text": ""
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "subjects": "",
+      "rationale": "Standard mode: labels from the smoothing pass; source sn-0001, 26% of the drafted passage kept.",
+      "alternative_reading": "",
+      "reviewer_prompt": "",
+      "sources": [],
+      "original_reason": "written in the smoothing pass (a gap, or the drafted passage replaced)",
+      "departures": []
+    },
+    {
+      "phase": "ENG",
+      "segments": [
+        {
+          "kind": "say",
+          "text": "You do not need to force yourself to relax."
+        },
+        {
+          "kind": "beat",
+          "text": ""
+        },
+        {
+          "kind": "say",
+          "text": "You might simply let the body settle gradually, one breath at a time."
+        },
+        {
+          "kind": "settle",
+          "text": ""
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "indirect_suggestive",
+        "representation": "literal"
+      },
+      "subjects": "",
+      "rationale": "Standard mode: labels from the smoothing pass; source sn-0002, 90% of the drafted passage kept.",
+      "alternative_reading": "",
+      "reviewer_prompt": "",
+      "sources": [
+        {
+          "snippet_id": "sn-0002",
+          "use_mode": "adapted",
+          "note": "90% of the drafted passage kept"
+        }
+      ],
+      "original_reason": "",
+      "departures": [
+        {
+          "axis": "processing",
+          "actual": "indirect_suggestive",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "phase": "ENG",
+      "segments": [
+        {
+          "kind": "say",
+          "text": "If you like, your eyes may gently close, or simply rest softly open."
+        },
+        {
+          "kind": "settle",
+          "text": ""
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "indirect_suggestive",
+        "representation": "literal"
+      },
+      "subjects": "",
+      "rationale": "Standard mode: labels from the smoothing pass; source sn-0003, 23% of the drafted passage kept.",
+      "alternative_reading": "",
+      "reviewer_prompt": "",
+      "sources": [],
+      "original_reason": "written in the smoothing pass (a gap, or the drafted passage replaced)",
+      "departures": [
+        {
+          "axis": "processing",
+          "actual": "indirect_suggestive",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "phase": "GND",
+      "segments": [
+        {
+          "kind": "say",
+          "text": "Take a slow breath in..."
+        },
+        {
+          "kind": "beat",
+          "text": ""
+        },
+        {
+          "kind": "say",
+          "text": "and gently exhale. You may let the muscles around the face, the shoulders, and the hands soften slightly."
+        },
+        {
+          "kind": "settle",
+          "text": ""
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "indirect_suggestive",
+        "representation": "literal"
+      },
+      "subjects": "",
+      "rationale": "Standard mode: labels from the smoothing pass; source sn-0005, 91% of the drafted passage kept.",
+      "alternative_reading": "",
+      "reviewer_prompt": "",
+      "sources": [
+        {
+          "snippet_id": "sn-0005",
+          "use_mode": "adapted",
+          "note": "91% of the drafted passage kept"
+        }
+      ],
+      "original_reason": "",
+      "departures": [
+        {
+          "axis": "processing",
+          "actual": "indirect_suggestive",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "phase": "GND",
+      "segments": [
+        {
+          "kind": "say",
+          "text": "You might notice your breathing's rhythm."
+        },
+        {
+          "kind": "beat",
+          "text": ""
+        },
+        {
+          "kind": "say",
+          "text": "With each exhalation, perhaps the body lets go of unnecessary tension."
+        },
+        {
+          "kind": "settle",
+          "text": ""
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "indirect_suggestive",
+        "representation": "literal"
+      },
+      "subjects": "",
+      "rationale": "Standard mode: labels from the smoothing pass; source sn-0006, 47% of the drafted passage kept.",
+      "alternative_reading": "",
+      "reviewer_prompt": "",
+      "sources": [
+        {
+          "snippet_id": "sn-0006",
+          "use_mode": "inspired",
+          "note": "47% of the drafted passage kept"
+        }
+      ],
+      "original_reason": "",
+      "departures": [
+        {
+          "axis": "processing",
+          "actual": "indirect_suggestive",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "phase": "GND",
+      "segments": [
+        {
+          "kind": "say",
+          "text": "Breathing in calmness, and breathing out tension."
+        },
+        {
+          "kind": "beat",
+          "text": ""
+        },
+        {
+          "kind": "say",
+          "text": "With each breath, the muscles may loosen a little: the forehead softens, the jaw relaxes, the shoulders release. Part of you stays present here."
+        },
+        {
+          "kind": "settle",
+          "text": ""
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "indirect_suggestive",
+        "representation": "literal"
+      },
+      "subjects": "",
+      "rationale": "Standard mode: labels from the smoothing pass; source sn-0007, 70% of the drafted passage kept.",
+      "alternative_reading": "",
+      "reviewer_prompt": "",
+      "sources": [
+        {
+          "snippet_id": "sn-0007",
+          "use_mode": "adapted",
+          "note": "70% of the drafted passage kept"
+        }
+      ],
+      "original_reason": "",
+      "departures": [
+        {
+          "axis": "processing",
+          "actual": "indirect_suggestive",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "phase": "ABS",
+      "segments": [
+        {
+          "kind": "say",
+          "text": "If you like, you might imagine yourself in a calm and protected place, perhaps beside the ocean, a quiet river, or warm sunlight in a garden."
+        },
+        {
+          "kind": "beat",
+          "text": ""
+        },
+        {
+          "kind": "say",
+          "text": "You may notice the colors, the air, the sounds."
+        },
+        {
+          "kind": "settle",
+          "text": ""
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "indirect_suggestive",
+        "representation": "simulative"
+      },
+      "subjects": "",
+      "rationale": "Standard mode: labels from the smoothing pass; source sn-0010, 93% of the drafted passage kept.",
+      "alternative_reading": "",
+      "reviewer_prompt": "",
+      "sources": [
+        {
+          "snippet_id": "sn-0010",
+          "use_mode": "adapted",
+          "note": "93% of the drafted passage kept"
+        }
+      ],
+      "original_reason": "",
+      "departures": [
+        {
+          "axis": "processing",
+          "actual": "indirect_suggestive",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "phase": "ABS",
+      "segments": [
+        {
+          "kind": "say",
+          "text": "And perhaps you can imagine the laser light as precise healing energy. Focused. Gentle."
+        },
+        {
+          "kind": "beat",
+          "text": ""
+        },
+        {
+          "kind": "say",
+          "text": "Reaching just where healing is needed."
+        },
+        {
+          "kind": "settle",
+          "text": ""
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "metaphorical"
+      },
+      "subjects": "",
+      "rationale": "Standard mode: labels from the smoothing pass; source sn-0011, 82% of the drafted passage kept.",
+      "alternative_reading": "",
+      "reviewer_prompt": "",
+      "sources": [
+        {
+          "snippet_id": "sn-0011",
+          "use_mode": "adapted",
+          "note": "82% of the drafted passage kept"
+        }
+      ],
+      "original_reason": "",
+      "departures": [
+        {
+          "axis": "representation",
+          "actual": "metaphorical",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "phase": "ABS",
+      "segments": [
+        {
+          "kind": "say",
+          "text": "Now you might let that peaceful place grow a little clearer. Perhaps a quiet forest, a mountain meadow, or somewhere calm beside water."
+        },
+        {
+          "kind": "beat",
+          "text": ""
+        },
+        {
+          "kind": "say",
+          "text": "Notice the colors around you, and the comfortable air. Part of you stays right here in the room, and this place can feel safe and peaceful."
+        },
+        {
+          "kind": "settle",
+          "text": ""
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "simulative"
+      },
+      "subjects": "",
+      "rationale": "Standard mode: labels from the smoothing pass; source sn-0012, 61% of the drafted passage kept.",
+      "alternative_reading": "",
+      "reviewer_prompt": "",
+      "sources": [
+        {
+          "snippet_id": "sn-0012",
+          "use_mode": "adapted",
+          "note": "61% of the drafted passage kept"
+        }
+      ],
+      "original_reason": "",
+      "departures": []
+    },
+    {
+      "phase": "PRO",
+      "segments": [
+        {
+          "kind": "say",
+          "text": "If sensations grow, you might imagine making a little more space around them."
+        },
+        {
+          "kind": "beat",
+          "text": ""
+        },
+        {
+          "kind": "say",
+          "text": "Perhaps the body softens around the sensation, easing gently and opening."
+        },
+        {
+          "kind": "settle",
+          "text": ""
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "indirect_suggestive",
+        "representation": "simulative"
+      },
+      "subjects": "",
+      "rationale": "Standard mode: labels from the smoothing pass; source sn-0016, 65% of the drafted passage kept.",
+      "alternative_reading": "",
+      "reviewer_prompt": "",
+      "sources": [
+        {
+          "snippet_id": "sn-0016",
+          "use_mode": "adapted",
+          "note": "65% of the drafted passage kept"
+        }
+      ],
+      "original_reason": "",
+      "departures": []
+    },
+    {
+      "phase": "PRO",
+      "segments": [
+        {
+          "kind": "say",
+          "text": "As the light is applied, you may breathe slowly inward. As you exhale, perhaps imagine tension flowing out of the treated area."
+        },
+        {
+          "kind": "beat",
+          "text": ""
+        },
+        {
+          "kind": "say",
+          "text": "Breathing in steadiness... breathing out strain."
+        },
+        {
+          "kind": "settle",
+          "text": ""
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "indirect_suggestive",
+        "representation": "simulative"
+      },
+      "subjects": "",
+      "rationale": "Standard mode: labels from the smoothing pass; source sn-0015, 100% of the drafted passage kept.",
+      "alternative_reading": "",
+      "reviewer_prompt": "",
+      "sources": [
+        {
+          "snippet_id": "sn-0015",
+          "use_mode": "adapted",
+          "note": "100% of the drafted passage kept"
+        }
+      ],
+      "original_reason": "",
+      "departures": []
+    },
+    {
+      "phase": "PRO",
+      "segments": [
+        {
+          "kind": "say",
+          "text": "Like waves moving easily around a rock. Flowing. Smooth and unhurried."
+        },
+        {
+          "kind": "settle",
+          "text": ""
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "indirect_suggestive",
+        "representation": "metaphorical"
+      },
+      "subjects": "",
+      "rationale": "Standard mode: labels from the smoothing pass; source sn-0017, 60% of the drafted passage kept.",
+      "alternative_reading": "",
+      "reviewer_prompt": "",
+      "sources": [
+        {
+          "snippet_id": "sn-0017",
+          "use_mode": "adapted",
+          "note": "60% of the drafted passage kept"
+        }
+      ],
+      "original_reason": "",
+      "departures": [
+        {
+          "axis": "representation",
+          "actual": "metaphorical",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "phase": "PRO",
+      "segments": [
+        {
+          "kind": "say",
+          "text": "You might imagine a cool, soothing current flowing through the treated area, perhaps cool water, a gentle breeze, or soft blue light."
+        },
+        {
+          "kind": "beat",
+          "text": ""
+        },
+        {
+          "kind": "say",
+          "text": "Cooling where there is warmth, calming and comforting."
+        },
+        {
+          "kind": "settle",
+          "text": ""
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "indirect_suggestive",
+        "representation": "simulative"
+      },
+      "subjects": "",
+      "rationale": "Standard mode: labels from the smoothing pass; source sn-0018, 80% of the drafted passage kept.",
+      "alternative_reading": "",
+      "reviewer_prompt": "",
+      "sources": [
+        {
+          "snippet_id": "sn-0018",
+          "use_mode": "adapted",
+          "note": "80% of the drafted passage kept"
+        }
+      ],
+      "original_reason": "",
+      "departures": []
+    },
+    {
+      "phase": "PRO",
+      "segments": [
+        {
+          "kind": "say",
+          "text": "And now, if you like, you can let your breath and the light find a rhythm together. Each time you breathe in, perhaps the light seems to gather gently, warm and healing. Each time you breathe out, the area around it may soften a little more, as if making room for comfort."
+        },
+        {
+          "kind": "beat",
+          "text": ""
+        },
+        {
+          "kind": "say",
+          "text": "There is nothing you need to do here. Any warmth, tingling or gentle pulsing is simply the treatment doing its work, and you can notice it with curiosity, at your own pace. Part of your mind stays right here in the room, aware of the clinician and free to respond whenever needed."
+        },
+        {
+          "kind": "beat",
+          "text": ""
+        },
+        {
+          "kind": "say",
+          "text": "Perhaps you picture the treated area wrapped in something soft, a light blanket, a calm pool, or a quiet glow, whatever feels most comforting to you. With each breath, that comfort may spread just a little, settling, steadying, easing, in whatever way feels right for you."
+        },
+        {
+          "kind": "settle",
+          "text": ""
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "indirect_suggestive",
+        "representation": "simulative"
+      },
+      "subjects": "",
+      "rationale": "Standard mode: written in the smoothing pass; labels from that pass.",
+      "alternative_reading": "",
+      "reviewer_prompt": "",
+      "sources": [],
+      "original_reason": "written in the smoothing pass (a gap, or the drafted passage replaced)",
+      "departures": []
+    },
+    {
+      "phase": "TRN",
+      "segments": [
+        {
+          "kind": "say",
+          "text": "You might notice how your body feels now, compared to the beginning of this session."
+        },
+        {
+          "kind": "beat",
+          "text": ""
+        },
+        {
+          "kind": "say",
+          "text": "There is no need to judge what you find."
+        },
+        {
+          "kind": "beat",
+          "text": ""
+        },
+        {
+          "kind": "say",
+          "text": "Whatever is present is enough, and you can simply acknowledge your own willingness to stay present with it."
+        },
+        {
+          "kind": "settle",
+          "text": ""
+        }
+      ],
+      "dimensions": {
+        "orientation": "exploratory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "subjects": "",
+      "rationale": "Standard mode: labels from the smoothing pass; source sn-0027, 68% of the drafted passage kept.",
+      "alternative_reading": "",
+      "reviewer_prompt": "",
+      "sources": [
+        {
+          "snippet_id": "sn-0027",
+          "use_mode": "adapted",
+          "note": "68% of the drafted passage kept"
+        }
+      ],
+      "original_reason": "",
+      "departures": [
+        {
+          "axis": "orientation",
+          "actual": "exploratory",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        },
+        {
+          "axis": "processing",
+          "actual": "reflective",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "phase": "TRN",
+      "segments": [
+        {
+          "kind": "say",
+          "text": "And perhaps you can let the meaning of this treatment settle in a little more clearly."
+        },
+        {
+          "kind": "beat",
+          "text": ""
+        },
+        {
+          "kind": "say",
+          "text": "The gentle warmth or tingling you may feel is simply the light doing its work, supporting your tissues as they repair and recover at their own pace."
+        },
+        {
+          "kind": "beat",
+          "text": ""
+        },
+        {
+          "kind": "say",
+          "text": "You are safe here, the clinician is right beside you, and part of your mind stays present with the room. Each moment of treatment can be understood as care, quietly helping your body heal. You remain in charge, and you can notice this healing however feels right for you."
+        },
+        {
+          "kind": "settle",
+          "text": ""
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "indirect_suggestive",
+        "representation": "literal"
+      },
+      "subjects": "",
+      "rationale": "Standard mode: written in the smoothing pass; labels from that pass.",
+      "alternative_reading": "",
+      "reviewer_prompt": "",
+      "sources": [],
+      "original_reason": "written in the smoothing pass (a gap, or the drafted passage replaced)",
+      "departures": []
+    },
+    {
+      "phase": "ENC",
+      "segments": [
+        {
+          "kind": "say",
+          "text": "And perhaps you can imagine the treated area now surrounded by calm and gentle circulation."
+        },
+        {
+          "kind": "beat",
+          "text": ""
+        },
+        {
+          "kind": "say",
+          "text": "Your body may continue its restorative work, quietly, even after the treatment ends, in its own good time."
+        },
+        {
+          "kind": "settle",
+          "text": ""
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "indirect_suggestive",
+        "representation": "simulative"
+      },
+      "subjects": "",
+      "rationale": "Standard mode: labels from the smoothing pass; source sn-0029, 76% of the drafted passage kept.",
+      "alternative_reading": "",
+      "reviewer_prompt": "",
+      "sources": [
+        {
+          "snippet_id": "sn-0029",
+          "use_mode": "adapted",
+          "note": "76% of the drafted passage kept"
+        }
+      ],
+      "original_reason": "",
+      "departures": [
+        {
+          "axis": "processing",
+          "actual": "indirect_suggestive",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        },
+        {
+          "axis": "representation",
+          "actual": "simulative",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "phase": "ENC",
+      "segments": [
+        {
+          "kind": "say",
+          "text": "Now you might let your awareness expand to the whole body again."
+        },
+        {
+          "kind": "beat",
+          "text": ""
+        },
+        {
+          "kind": "say",
+          "text": "Notice the body breathing on its own. Notice the steady support beneath you, holding you."
+        },
+        {
+          "kind": "settle",
+          "text": ""
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "subjects": "",
+      "rationale": "Standard mode: labels from the smoothing pass; source sn-0028, 83% of the drafted passage kept.",
+      "alternative_reading": "",
+      "reviewer_prompt": "",
+      "sources": [
+        {
+          "snippet_id": "sn-0028",
+          "use_mode": "adapted",
+          "note": "83% of the drafted passage kept"
+        }
+      ],
+      "original_reason": "",
+      "departures": []
+    },
+    {
+      "phase": "REI",
+      "segments": [
+        {
+          "kind": "say",
+          "text": "You may like to take a few slower, easy breaths, in whatever way feels right."
+        },
+        {
+          "kind": "say",
+          "text": "Perhaps noticing the jaw softening, the shoulders releasing, the hands resting."
+        },
+        {
+          "kind": "settle",
+          "text": ""
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "subjects": "",
+      "rationale": "Standard mode: labels from the smoothing pass; source sn-0032, 53% of the drafted passage kept.",
+      "alternative_reading": "",
+      "reviewer_prompt": "",
+      "sources": [
+        {
+          "snippet_id": "sn-0032",
+          "use_mode": "inspired",
+          "note": "53% of the drafted passage kept"
+        }
+      ],
+      "original_reason": "",
+      "departures": []
+    },
+    {
+      "phase": "REI",
+      "segments": [
+        {
+          "kind": "say",
+          "text": "Whenever you are ready, you can bring your awareness fully back to the room."
+        },
+        {
+          "kind": "say",
+          "text": "Calm. Steady. Supported."
+        },
+        {
+          "kind": "settle",
+          "text": ""
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "subjects": "",
+      "rationale": "Standard mode: labels from the smoothing pass; source sn-0033, 80% of the drafted passage kept.",
+      "alternative_reading": "",
+      "reviewer_prompt": "",
+      "sources": [
+        {
+          "snippet_id": "sn-0033",
+          "use_mode": "adapted",
+          "note": "80% of the drafted passage kept"
+        }
+      ],
+      "original_reason": "",
+      "departures": []
+    },
+    {
+      "phase": "REI",
+      "segments": [
+        {
+          "kind": "say",
+          "text": "Notice the sounds around you, the light, the surface beneath you, the people nearby."
+        },
+        {
+          "kind": "beat",
+          "text": ""
+        },
+        {
+          "kind": "say",
+          "text": "You are here, calm, steady, and supported, ready for whatever comes next."
+        },
+        {
+          "kind": "settle",
+          "text": ""
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "subjects": "",
+      "rationale": "Standard mode: written in the smoothing pass; labels from that pass.",
+      "alternative_reading": "",
+      "reviewer_prompt": "",
+      "sources": [],
+      "original_reason": "written in the smoothing pass (a gap, or the drafted passage replaced)",
+      "departures": []
+    }
+  ]
+}

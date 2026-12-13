@@ -6,11 +6,13 @@ from app.models.patient_profile import PatientProfile
 from app.models.user import User
 from app.schemas.patient import PatientProfileCreate, PatientProfileResponse, TONE_TO_VALENCE
 from app.services.auth_service import require_patient
+from app.services.tts_service import LEGACY_VOICES, VOICES, resolve_voice
 
 router = APIRouter(prefix="/api/patients", tags=["Patients"])
 
 VALID_TONES = {"direct_informative", "balanced", "supportive_sustaining"}
-VALID_VOICES = {"alloy", "echo", "fable", "onyx", "nova", "shimmer"}
+VALID_VOICES = set(VOICES)
+VALID_BANDS = {"low", "high"}
 
 
 @router.post("/profile", response_model=PatientProfileResponse, status_code=201)
@@ -21,8 +23,13 @@ def create_or_update_profile(
 ):
     if payload.tone_preference not in VALID_TONES:
         raise HTTPException(400, f"tone_preference must be one of {VALID_TONES}")
-    if payload.voice_preference not in VALID_VOICES:
-        raise HTTPException(400, f"voice_preference must be one of {VALID_VOICES}")
+    submitted = payload.voice_preference.strip().lower()
+    if submitted not in VALID_VOICES and submitted not in LEGACY_VOICES:
+        raise HTTPException(400, f"voice_preference must be one of {sorted(VALID_VOICES)}")
+    voice = resolve_voice(submitted)
+    for field in ("absorption", "anxiety", "autonomy", "dissociation"):
+        if getattr(payload, field) not in VALID_BANDS:
+            raise HTTPException(400, f"{field} must be one of {VALID_BANDS}")
 
     existing = db.query(PatientProfile).filter(PatientProfile.user_id == current_user.id).first()
 
@@ -36,8 +43,12 @@ def create_or_update_profile(
         existing.pain_level_baseline = payload.pain_level_baseline
         existing.treatment_context = payload.treatment_context
         existing.tone_preference = payload.tone_preference
-        existing.voice_preference = payload.voice_preference
+        existing.voice_preference = voice
         existing.communication_style = payload.communication_style
+        existing.absorption = payload.absorption
+        existing.anxiety = payload.anxiety
+        existing.autonomy = payload.autonomy
+        existing.dissociation = payload.dissociation
         existing.current_valence_dial = valence
         db.commit()
         db.refresh(existing)
@@ -53,8 +64,12 @@ def create_or_update_profile(
         pain_level_baseline=payload.pain_level_baseline,
         treatment_context=payload.treatment_context,
         tone_preference=payload.tone_preference,
-        voice_preference=payload.voice_preference,
+        voice_preference=voice,
         communication_style=payload.communication_style,
+        absorption=payload.absorption,
+        anxiety=payload.anxiety,
+        autonomy=payload.autonomy,
+        dissociation=payload.dissociation,
         current_valence_dial=valence,
         current_intervention_type="cognitive_reframing",
     )

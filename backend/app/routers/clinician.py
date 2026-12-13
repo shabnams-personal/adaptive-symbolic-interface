@@ -8,11 +8,38 @@ from app.models.feedback import SessionFeedback
 from app.models.adaptation_log import AdaptationLog
 from app.models.user import User
 from app.services.auth_service import require_clinician
-from pydantic import BaseModel
+from app.services.session_generator import (
+    TREATMENT_DURATION_MAX,
+    TREATMENT_DURATION_MIN,
+    duration_bucket_for,
+    list_treatments,
+)
+from pydantic import BaseModel, Field
 from typing import Optional
 from datetime import datetime
 
 router = APIRouter(prefix="/api/clinician", tags=["Clinician"])
+
+
+class TreatmentSettings(BaseModel):
+    treatment_type: str
+    treatment_duration_min: int
+    duration_bucket: str
+
+
+class TreatmentSettingsUpdate(BaseModel):
+    treatment_type: Optional[str] = None
+    treatment_duration_min: Optional[int] = Field(
+        None, ge=TREATMENT_DURATION_MIN, le=TREATMENT_DURATION_MAX
+    )
+
+
+def _settings_out(profile: PatientProfile) -> TreatmentSettings:
+    return TreatmentSettings(
+        treatment_type=profile.treatment_type,
+        treatment_duration_min=profile.treatment_duration_min,
+        duration_bucket=duration_bucket_for(profile.treatment_duration_min),
+    )
 
 
 class PatientListItem(BaseModel):
@@ -104,6 +131,36 @@ def list_patients(
     return result
 
 
+@router.get("/treatments")
+def get_treatments(_: User = Depends(require_clinician)):
+    return list_treatments()
+
+
+@router.patch("/patients/{patient_id}/settings", response_model=TreatmentSettings)
+def update_patient_settings(
+    patient_id: str,
+    payload: TreatmentSettingsUpdate,
+    _: User = Depends(require_clinician),
+    db: DBSession = Depends(get_db),
+):
+    profile = db.query(PatientProfile).filter(PatientProfile.id == patient_id).first()
+    if not profile:
+        raise HTTPException(404, "Patient not found")
+
+    if payload.treatment_type is not None:
+        valid_ids = {t["id"] for t in list_treatments()}
+        if payload.treatment_type not in valid_ids:
+            raise HTTPException(400, f"treatment_type must be one of {sorted(valid_ids)}")
+        profile.treatment_type = payload.treatment_type
+
+    if payload.treatment_duration_min is not None:
+        profile.treatment_duration_min = payload.treatment_duration_min
+
+    db.commit()
+    db.refresh(profile)
+    return _settings_out(profile)
+
+
 @router.get("/patients/{patient_id}/summary")
 def get_patient_summary(
     patient_id: str,
@@ -132,6 +189,7 @@ def get_patient_summary(
         "pain_level_baseline": profile.pain_level_baseline,
         "current_valence_dial": profile.current_valence_dial,
         "current_intervention_type": profile.current_intervention_type,
+        "treatment": _settings_out(profile).model_dump(),
         "adaptation_logs": [
             {
                 "id": log.id,

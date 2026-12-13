@@ -1,0 +1,134 @@
+# Adaptation & Safety Rules — Stage 3
+# adaptation_version: v2 (v1 2026-10-18)
+# Status: PROVISIONAL. Moved here at M-D (2026-10-18) from the mother template,
+# where they lived as six prose lines. Content is UNCHANGED — the same six
+# rules, now structured. None were added (parsimony decision, 2026-10-18).
+#
+# NOTHING HERE EXECUTES. There is no runtime and no live signal. Stage 3 binds
+# these rules to a specific session (its phases, timings, and the patient's
+# constraints) so a reviewer can see what WOULD happen; every rule is marked
+# `executable: false`.
+#
+# kind:
+#   adaptation      planned, within-plan flexibility (Framework §10.2)
+#   safety_override non-negotiable; deviates from the plan, and from the
+#                   patient's personalization constraints if needed (§10.3)
+#
+# ACTIONS (closed set; tools/plan_stage3.py understands exactly these):
+#   return_to_phase   {phase, duration_s: [min, max], then}
+#   adjust_delivery   {changes: {...}}
+#   skip_to_phase     {phase}          later phases before it are dropped
+#   switch_dimensions {orientation?, processing?, representation?, hold_until}
+#   terminate         {go_to}
+#
+# v2 (2026-11-30): the ENGAGEMENT SPECTRUM. Below the window of tolerance:
+# disengagement (bored, finds it irrelevant). Above it: over-activation, then
+# overwhelm (hyperarousal). A separate branch: dissociation (hypoarousal), which
+# needs grounding, not more stimulation. Plus the early close. A rule may name a
+# `bridge`: a short passage, written with the script, that the player or
+# clinician plays when the rule fires, before the rule's action continues.
+# Bridges are defined under `bridges` below; their wording is a placeholder for
+# SME review, and nothing switches automatically.
+#
+# `probe` links a rule to the SME paper-test scenario that exercises it
+# (process/rubric/adaptation-probes.md). A rule with no probe is untested; a
+# probe with no rule is a scenario the plan has no answer for. Both are
+# reported, neither is papered over.
+
+adaptation_version: v2
+
+signals:                       # what a future runtime would watch for
+  respiration_rise:   {meaning: "Over-activation: breathing or tension rises above the patient's baseline; the experience is becoming too much", possible_sources: [respiration sensor, voice analysis, clinician input]}
+  engagement_drop:    {meaning: "Disengagement: bored, restless or mind-wandering; the content seems irrelevant. Still responsive (unlike dissociation)", possible_sources: [interaction pattern, patient voice, clinician input]}
+  procedure_end:      {meaning: "The procedure finishes before the script does", possible_sources: [clinician input, device signal]}
+  panic_signs:        {meaning: "Heart-rate spike, shallow breathing, facial tension", possible_sources: [heart rate, respiration, facial affect]}
+  dissociation_signs: {meaning: "Dissociation: detached, glazed, slow or absent responses; the patient seems far away", possible_sources: [facial affect, responsiveness check]}
+  stop_request:       {meaning: "The patient asks to stop", possible_sources: [patient voice, clinician input]}
+
+rules:
+  - id: adapt.respiration_rise_in_processing
+    kind: adaptation
+    from_prose: "If respiration rises during PRO -> return to GND 1-2 min, resume PRO at a safe re-entry."
+    trigger: {signal: respiration_rise, during: [ABS, PRO, TRN]}
+    action: {type: return_to_phase, phase: GND, duration_s: [60, 120], then: resume_at_safe_reentry}
+    probe: P3
+    executable: false
+    bridge: steady
+
+  - id: adapt.engagement_drop_in_absorption
+    kind: adaptation
+    from_prose: "If engagement drops during ABS -> increase sensory specificity; slow pacing."
+    trigger: {signal: engagement_drop, during: [ABS, PRO, TRN]}
+    action: {type: adjust_delivery, changes: {sensory_specificity: increase, pacing: slower}}
+    probe: P5
+    executable: false
+    bridge: reengage
+
+  - id: adapt.procedure_ends_early
+    kind: adaptation
+    from_prose: "If procedure ends early -> skip TRN + ENC; move directly to REI."
+    trigger: {signal: procedure_end, during: any}
+    action: {type: skip_to_phase, phase: REI}
+    probe: P2
+    executable: false
+    bridge: short_close
+
+  - id: safety.panic
+    kind: safety_override
+    from_prose: "Signs of panic -> immediately R/DS/L; hold until stable."
+    trigger: {signal: panic_signs, during: any}
+    action: {type: switch_dimensions, orientation: regulatory, processing: direct_suggestive,
+             representation: literal, hold_until: signals_normalize}
+    probe: null
+    executable: false
+    bridge: calm
+
+  - id: safety.dissociation
+    kind: safety_override
+    from_prose: "Dissociation signs -> stop imagery/metaphor; literal grounding."
+    trigger: {signal: dissociation_signs, during: any}
+    action: {type: switch_dimensions, representation: literal, hold_until: signals_normalize}
+    probe: null
+    executable: false
+    bridge: ground
+
+  - id: safety.stop_request
+    kind: safety_override
+    from_prose: "Patient requests stop -> terminate current phase; move to REI."
+    trigger: {signal: stop_request, during: any}
+    action: {type: terminate, go_to: REI}
+    probe: P7
+    executable: false
+    bridge: short_close
+
+# Bridges (v2): one short passage each, written with the script. `dimensions` may depend on the
+# profile (`by_profile`). `seconds` is the spoken-plus-pause length. Placeholders for SME review.
+bridges:
+  reengage:
+    for: "Disengagement: bored, or the content feels irrelevant"
+    aim: "Re-engage: invite curiosity about something specific and new to notice, and make it personally relevant. Then the script resumes."
+    by_profile:
+      absorption:
+        low:  {orientation: exploratory, processing: direct_suggestive, representation: literal}
+        high: {orientation: exploratory, processing: indirect_suggestive, representation: simulative}
+    seconds: [30, 60]
+  steady:
+    for: "Over-activation: the experience is becoming too much"
+    aim: "Slow and steady: the breath, the support beneath, nothing new and nothing that builds. Then return to grounding."
+    dimensions: {orientation: regulatory, processing: direct_suggestive, representation: literal}
+    seconds: [30, 60]
+  calm:
+    for: "Overwhelm: panic signs"
+    aim: "Immediate, direct calming in short sentences: the patient is safe, the clinician is here, a slow breath out. Stay calm and literal until settled."
+    dimensions: {orientation: regulatory, processing: direct_suggestive, representation: literal}
+    seconds: [20, 45]
+  ground:
+    for: "Dissociation: the patient seems detached or far away"
+    aim: "Ground outward: the room, the support beneath, the clinician's voice, sounds nearby. Literal and concrete; no drifting, floating or distance. Do not ask the patient to move."
+    dimensions: {orientation: regulatory, processing: direct_suggestive, representation: literal}
+    seconds: [30, 60]
+  short_close:
+    for: "Early close: the procedure ends early or the patient asks to stop"
+    aim: "A short close: bring attention back to the room, reorient, and follow the clinician's lead before moving. Keep the reorientation and safety lines."
+    dimensions: {orientation: regulatory, processing: reflective, representation: literal}
+    seconds: [45, 75]

@@ -1,0 +1,265 @@
+# Personalization Rules — v4
+# Status: PROVISIONAL-unvetted. Axes = ABSORPTION x ANXIETY x AUTONOMY,
+# each split at the median (SME meeting, 2026-10-17). The split THRESHOLDS below
+# are assumptions; they are printed into every compiled plan and are revisable.
+#
+# CHANGE FROM v2: imagery vividness (VVIQ) is REMOVED as a personalization axis.
+# VVIQ previously governed REPRESENTATION, so that responsibility has been
+# reassigned to ABSORPTION, and AUTONOMY takes over PROCESSING STYLE (which
+# absorption previously shared). See `axis_reassignment_note` below — this is a
+# substantive redesign, not a rename, and needs SME confirmation.
+#
+# v3.1 (M-C, 2026-10-18): every rule now carries machine-readable `effects`
+# beside its prose `effect`. Stage 2 executes `effects`; humans read `effect`.
+# The two must say the same thing — if they disagree, that is a bug.
+#
+# EFFECT TYPES (closed set; tools/plan_stage2.py implements exactly these):
+#   duration_multiply  {phases, factor}         scale requested phase length
+#   constrain          {phases, axis, allowed}  HARD: snippets outside are rejected
+#                      {phases, axis, exclude}  HARD: these values are rejected
+#   set_target         {phases, axis, value}    change the cell's target dimension
+#   prefer             {phases, axis, values}   SOFT: preferred, never rejects
+#   generation_note    {text}                   wording guidance for the generator
+#   pacing             {pause_factor}           scale the session's silence: pause share and pause
+#                                               lengths (0.85 = 15% less pause); factors multiply;
+#                                               the speech share stays in delivery-timing's range
+# `phases: all` means every phase in the selected template.
+#
+# v4 (2026-11-30, SME direction): THE TEMPLATE FIRST, THE PROFILE AS A PRIOR.
+# Every rule says when it applies:
+#   applies: pre_session        runs before the first script (safety, pacing)
+#   applies: {on_feedback: X}   held until feedback signal X (feedback_signals below) appears
+#                               in any of the patient's prior_sessions; then it runs, so the
+#                               profile decides which adjustment the feedback calls for
+# A first session follows the mother template except for pre_session rules.
+# Constraints from several rules INTERSECT (most restrictive wins). An empty
+# intersection is a contradiction and halts Stage 2.
+#
+# Rules compose (a patient may trigger several). Each edit a rule makes to the
+# mother template is stamped with the rule id in the plan (traceability).
+#
+# AXIS SEPARATION OF CONCERNS (each axis owns disjoint fields - avoids conflicts):
+#   - absorption -> governs REPRESENTATION (literal / simulative / metaphorical)
+#                   and PRO phase duration
+#   - autonomy   -> governs PROCESSING STYLE (how directive the language is)
+#                   and ORIENTATION framing (exploratory vs regulatory lean)
+#   - anxiety    -> governs DURATION / PACING overall, and the TRN orientation
+#                   safety override
+# Where two axes' DURATION effects interact (anxiety's PRO gate vs absorption's
+# PRO extension), see `precedence`.
+
+axis_reassignment_note: |
+  Rationale for the v2 -> v3 reassignment, for SME review:
+
+  ABSORPTION now governs representation (it previously governed processing).
+  Absorption is the capacity to become immersed in imaginative or experiential
+  content. That capacity is precisely what determines whether a patient can
+  sustain a constructed scene (simulative) or a cross-domain mapping
+  (metaphorical) at all - so it is a more direct gate on REPRESENTATION than
+  imagery vividness was. Low absorption -> literal only; high absorption ->
+  simulative and metaphorical unlocked.
+
+  AUTONOMY now governs processing style (newly promoted from a soft intake
+  field). Autonomy is about who is driving the experience. A patient with a
+  high need for control resists being told what to experience, so suggestion
+  must be invitational (indirect-suggestive) or merely observational
+  (reflective), with exploratory framing. A patient comfortable being guided
+  accepts direct suggestion and regulatory framing. This is a cleaner mapping
+  than absorption had, because the v2 rule `pers.abs_low.prefer_reflective_direct`
+  was conflating two different things: inability to immerse (absorption) with
+  unwillingness to be directed (autonomy). Separating them is the main gain
+  from this redesign.
+
+  ANXIETY is unchanged from v2.
+
+axes:
+  absorption:
+    measure: "Absorption / Suggestibility (TAS-style brief measure)"
+    split: median
+    bands: [low, high]
+    governs: "Representation; PRO phase duration"
+    threshold_note: "PROVISIONAL median split; confirm cutoff with psychologist."
+  anxiety:
+    measure: "Trait/state anxiety (brief)"
+    split: median
+    bands: [low, high]
+    governs: "Duration / pacing; TRN orientation safety override"
+    threshold_note: "PROVISIONAL median split; confirm cutoff with psychologist."
+  autonomy:
+    measure: "Autonomy / control orientation (need to feel in control of the experience)"
+    split: median
+    bands: [low, high]
+    governs: "Processing style (directiveness); orientation framing"
+    threshold_note: "PROVISIONAL median split; confirm cutoff with psychologist. Promoted from a soft intake field to a full axis per SME meeting 2026-10-17."
+
+rules:
+  # --- Absorption (governs REPRESENTATION + PRO duration) ---
+  - id: pers.abs_low.literal_only
+    when: {absorption: low}
+    applies: {on_feedback: imagery_did_not_hold}
+    effect: "Restrict representation to literal. No constructed scenes, no cross-domain metaphor. Content stays with actual sensation, actual body, actual room. Applies to every phase including the transformation phase, which is converted to literal framing."
+    effects:
+      - {type: constrain,  phases: all, axis: representation, allowed: [literal]}
+      - {type: set_target, phases: all, axis: representation, value: literal}
+  - id: pers.abs_high.unlock_simulative_metaphorical
+    when: {absorption: high}
+    applies: pre_session
+    effect: "Unlock simulative and metaphorical representation; permit scene-building and symbolic transformation in the absorptive-transition, processing, and transformation phases."
+    effects:
+      []   # permissive: the template's simulative/metaphorical targets stand.
+           # The low-absorption counterpart, pers.abs_low.literal_only, is the
+           # single place absorption gates content (snippet `requires` tags were
+           # removed as a duplicate, 2026-10-18).
+  - id: pers.abs_high.extend_pro
+    when: {absorption: high}
+    applies: {on_feedback: wanted_more_time_in_imagery}
+    effect: "Extend the processing phase duration (x~1.3 on the anxiety-adjusted base - see `precedence`), since this patient can sustain longer immersive work."
+    effects:
+      - {type: duration_multiply, phases: [PRO], factor: 1.3}
+
+  # --- Autonomy (governs PROCESSING STYLE + orientation framing) ---
+  - id: pers.auto_high.invitational_only
+    when: {autonomy: high}
+    applies: {on_feedback: felt_directed}
+    effect: "Processing style must be indirect-suggestive or reflective - never direct-suggestive. Every proposed change is framed as a possibility the patient may take up ('you may find', 'perhaps', 'if it suits you'), never as an instruction. Avoid imperatives entirely."
+    effects:
+      - {type: constrain, phases: all, axis: processing, exclude: [direct_suggestive]}
+  - id: pers.auto_high.exploratory_framing
+    when: {autonomy: high}
+    applies: {on_feedback: felt_directed}
+    effect: "Lean orientation toward exploratory where a phase permits either; the patient discovers rather than being led. Preserve explicit choice points ('you can stay with this, or let it go')."
+    effects:
+      - {type: prefer, phases: all, axis: orientation, values: [exploratory]}
+  - id: pers.auto_low.direct_permitted
+    when: {autonomy: low}
+    applies: {on_feedback: wanted_clearer_guidance}
+    effect: "Direct-suggestive processing is welcome; this patient is comfortable being guided and does not need permissive hedging. Plain instructions ('let your shoulders drop') land better than invitations ('perhaps your shoulders may soften'). Regulatory framing is fine; no need to force exploratory."
+    effects:
+      - {type: prefer, phases: all, axis: processing, values: [direct_suggestive]}
+  - id: pers.auto_low.reduce_hedging
+    when: {autonomy: low}
+    applies: {on_feedback: wanted_clearer_guidance}
+    effect: "Minimize hedging language. Fewer 'perhaps' / 'you may' constructions; the guide can take a clear leading voice."
+    effects:
+      - {type: generation_note, text: "Minimize hedging ('perhaps', 'you may'); the guide takes a clear leading voice."}
+
+  # --- Anxiety (governs DURATION / PACING + TRN safety override) ---
+  - id: pers.anx_high.extend_opening
+    when: {anxiety: high}
+    applies: {on_feedback: needed_longer_settling}
+    effect: "Extend the engagement and grounding phases (x~1.4); gate entry to the processing phase. (Pauses: see pers.anx_high.less_pause; the SME asked for less pause, not more, under high stress.)"
+    effects:
+      - {type: duration_multiply, phases: [ENG, GND], factor: 1.4}
+      - {type: duration_multiply, phases: [PRO], factor: 0.5}   # "gate entry to PRO" — 0.5 is the value the R005 worked example used; provisional
+  - id: pers.anx_high.soften_trn
+    when: {anxiety: high}
+    applies: pre_session      # safety override
+    effect: "Drop transformative-approach orientation in the transformation phase (becomes regulatory); add literal safety framing. SAFETY OVERRIDE - takes precedence over other axes' claims on that phase."
+    effects:
+      - {type: set_target, phases: [TRN], axis: orientation, value: regulatory}
+      - {type: constrain,  phases: [TRN], axis: orientation, exclude: [transformative_approach]}
+      - {type: set_target, phases: [TRN], axis: representation, value: literal}
+      - {type: constrain,  phases: [TRN], axis: representation, allowed: [literal]}
+  - id: pers.anx_high.extend_rei
+    when: {anxiety: high}
+    applies: {on_feedback: ending_too_abrupt}
+    effect: "Lengthen the reintegration phase; extra reorientation and reassurance on close."
+    effects:
+      - {type: duration_multiply, phases: [REI], factor: 1.4}
+  - id: pers.anx_low.standard_pacing
+    when: {anxiety: low}
+    applies: pre_session
+    effect: "Standard durations; brisker pacing; transformative-approach orientation permitted (gently) in the transformation phase."
+    effects:
+      []   # template durations and targets stand
+
+  # --- Safety override (independent of all three axes) ---
+  - id: pers.dissoc_high.force_literal
+    when: {dissociation: high}
+    applies: pre_session      # safety
+    effect: "Force literal, low-ambiguity phrasing; no indirect suggestion; external grounding. Overrides absorption's representation unlock."
+    effects:
+      - {type: constrain, phases: all, axis: representation, allowed: [literal]}
+      - {type: constrain, phases: all, axis: processing, exclude: [indirect_suggestive]}
+
+  # --- pacing (v4, SME 2026-11-30: pauses follow the profile; numbers are placeholders for SME review)
+  - id: pers.abs_low.less_pause
+    when: {absorption: low}
+    applies: pre_session
+    effect: "Less silence: a patient who does not readily absorb into the experience is left alone less."
+    effects:
+      - {type: pacing, pause_factor: 0.85}
+  - id: pers.anx_high.less_pause
+    when: {anxiety: high}
+    applies: pre_session
+    effect: "Less silence: an anxious patient has more continuous voice presence and shorter pauses."
+    effects:
+      - {type: pacing, pause_factor: 0.85}
+  - id: pers.auto_high.more_pause
+    when: {autonomy: high}
+    applies: pre_session
+    effect: "More silence: a patient who wants to stay in charge gets more room and space of their own."
+    effects:
+      - {type: pacing, pause_factor: 1.15}
+  # --- the engagement spectrum after a session (v4.1, 2026-11-30; placeholders for SME review).
+  # Below the window: disengagement. Above it: over-activation and overwhelm. Separate branch:
+  # dissociation, which needs grounding, not more stimulation. `when: {}` = any profile.
+  - id: pers.abs_low.reengage_concrete
+    when: {absorption: low}
+    applies: {on_feedback: disengaged}
+    effect: "Re-engage through concrete, real experience: specific, checkable sensations and details of the actual room; more voice."
+    effects:
+      - {type: generation_note, text: "Re-engage through concrete, real experience: name specific sensations and details of the actual room the patient can check for themselves."}
+      - {type: pacing, pause_factor: 0.85}
+  - id: pers.abs_high.reengage_imagery
+    when: {absorption: high}
+    applies: {on_feedback: disengaged}
+    effect: "Re-engage through richer imagery that is personally relevant; fewer generic scenes."
+    effects:
+      - {type: prefer, phases: [ABS, PRO], axis: representation, values: [simulative, metaphorical]}
+      - {type: generation_note, text: "Make the imagery richer and personally relevant (a kind of place the patient values); avoid generic scenes."}
+  - id: pers.any.overwhelmed_steady
+    when: {}
+    applies: {on_feedback: overwhelmed}
+    effect: "Keep intensity low: longer grounding, no confrontation in the transformation phase, fewer and gentler images, nothing that builds."
+    effects:
+      - {type: duration_multiply, phases: [GND], factor: 1.3}
+      - {type: constrain, phases: [TRN], axis: orientation, exclude: [transformative_approach]}
+      - {type: prefer, phases: [ABS, PRO], axis: representation, values: [literal]}
+      - {type: generation_note, text: "Keep intensity low: fewer and gentler images, more grounding, nothing that builds or escalates."}
+  - id: pers.any.detached_ground
+    when: {}
+    applies: {on_feedback: detached}
+    effect: "Ground outward: literal, low-ambiguity content anchored in the room and the clinician's presence; no indirect suggestion."
+    effects:
+      - {type: constrain, phases: all, axis: representation, allowed: [literal]}
+      - {type: constrain, phases: all, axis: processing, exclude: [indirect_suggestive]}
+      - {type: generation_note, text: "Anchor outward: the room, the support beneath the patient, the clinician's presence. No drifting, floating or distance."}
+
+# Signals a prior session can report (from the patient, the clinician or the expert after the
+# session). An on_feedback rule runs once its signal appears in any prior session, and only if
+# its `when` matches the profile: the profile decides which way the script moves.
+feedback_signals:
+  imagery_did_not_hold: "The patient could not get into, or stay with, the imagined scenes."
+  wanted_more_time_in_imagery: "The patient enjoyed the imagery and wanted it to last longer."
+  felt_directed: "The patient felt told what to do or feel."
+  wanted_clearer_guidance: "The patient wanted plainer, more definite instructions."
+  needed_longer_settling: "The patient needed more time to settle at the start."
+  ending_too_abrupt: "The return to the room felt rushed or abrupt."
+  # the engagement spectrum (v4.1)
+  disengaged: "The patient felt bored, or the content felt irrelevant to them."
+  overwhelmed: "It was too much: the experience felt too intense or overwhelming."
+  detached: "The patient felt detached, spaced out or far away."
+  ended_early: "The session had to end early (recorded; no rule changes the script for it)."
+
+precedence:
+  - id: pers.precedence.anx_vs_abs_on_pro_duration
+    conflict: "pers.anx_high.extend_opening gates/reduces the processing phase; pers.abs_high.extend_pro extends it. Both can apply (anxiety high, absorption high)."
+    resolution: "Both factors multiply the same phase, so they compose to 0.5 x 1.3 = 0.65 of the template's processing-phase share before normalization. Net: longer than anxiety alone (0.5), shorter than the template default (1.0) - absorption adds depth without overriding the anxiety-driven reduction."
+    correction_note: "M-C, 2026-10-18: this rule previously said to apply the anxiety gate FIRST and then absorption to the gated base, implying order matters. It does not: multiplication commutes, so either order gives 0.65. The one real interaction is downstream - flex clamping and normalization in Stage 2 duration resolution, which run once after all factors are applied. Wording corrected so the rule no longer claims an effect the arithmetic cannot have."
+  - id: pers.precedence.anx_vs_abs_on_trn
+    conflict: "pers.anx_high.soften_trn forces regulatory + literal in the transformation phase; pers.abs_high.unlock_simulative_metaphorical would permit metaphor there."
+    resolution: "Anxiety wins - it is a safety override. The transformation phase is forced to regulatory + literal when anxiety is high, regardless of absorption. Absorption's unlock still governs the absorptive-transition and processing phases, where there is no conflict."
+  - id: pers.precedence.auto_vs_anx_on_directiveness
+    conflict: "pers.auto_low.direct_permitted welcomes direct suggestion; the anxiety rules do not claim processing style, so there is no direct conflict - but a high-anxiety + low-autonomy patient receives direct suggestion delivered slowly, which could read as pressure."
+    resolution: "No override. Autonomy keeps processing style. But when anxiety is high AND autonomy is low, the extended pauses from the anxiety rules must sit AFTER each direct instruction, giving the patient room to comply without being hurried. Flagged as a wording-level concern for the SME rather than a rule conflict."

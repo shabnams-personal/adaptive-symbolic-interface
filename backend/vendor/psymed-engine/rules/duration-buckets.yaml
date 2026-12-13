@@ -1,0 +1,19 @@
+# Duration Buckets — Stage 1 input vocabulary
+# buckets_version: v1
+#
+# Coarse session-length classes. Mother templates declare which buckets they
+# serve (`applies_to.duration_buckets`) and size their phases in PERCENT of the
+# session, so one template serves every length inside its buckets.
+#
+# The bucket only classifies. The actual session target in seconds comes from
+# the procedure (`rules/procedures/<id>.yaml`, audio budget), resolved in
+# Stage 2. Example: LLLT runs 20 min -> bucket `standard`; audio target 18 min
+# (2-minute buffer for setup, clinician talk, late starts).
+
+buckets_version: v1
+
+buckets:
+  brief:    {range_min: [5, 10],  typical: "quick procedural support"}
+  short:    {range_min: [10, 15], typical: "short procedure"}
+  standard: {range_min: [15, 25], typical: "LLLT at 20 minutes lands here"}
+  extended: {range_min: [25, 40], typical: "full session; home practice"}

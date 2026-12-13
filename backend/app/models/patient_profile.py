@@ -4,6 +4,8 @@ from sqlalchemy import String, Integer, Float, Enum, DateTime, ForeignKey, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.database import Base
 
+psychology_band_enum = Enum("low", "high", name="psychology_band_enum")
+
 
 class PatientProfile(Base):
     __tablename__ = "patient_profiles"
@@ -21,11 +23,17 @@ class PatientProfile(Base):
         nullable=False,
     )
     voice_preference: Mapped[str] = mapped_column(
-        Enum("alloy", "echo", "fable", "onyx", "nova", "shimmer", name="voice_preference_enum"),
+        Enum("aoede", "kore", "leda", "charon", "fenrir", "puck", name="voice_preference_enum"),
         nullable=False,
-        default="nova",
+        default="leda",
     )
     communication_style: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    absorption: Mapped[str] = mapped_column(psychology_band_enum, nullable=False, default="low")
+    anxiety: Mapped[str] = mapped_column(psychology_band_enum, nullable=False, default="low")
+    autonomy: Mapped[str] = mapped_column(psychology_band_enum, nullable=False, default="low")
+    dissociation: Mapped[str] = mapped_column(psychology_band_enum, nullable=False, default="low")
+    treatment_type: Mapped[str] = mapped_column(String(50), nullable=False, default="lllt")
+    treatment_duration_min: Mapped[int] = mapped_column(Integer, nullable=False, default=20)
     current_valence_dial: Mapped[float] = mapped_column(Float, nullable=False, default=0.5)
     current_intervention_type: Mapped[str] = mapped_column(
         Enum("cognitive_reframing", "interoceptive_attention", name="intervention_type_enum"),

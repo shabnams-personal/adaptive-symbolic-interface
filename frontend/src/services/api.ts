@@ -1,4 +1,5 @@
 import axios from 'axios'
+import type { TreatmentOption, TreatmentSettings } from '../types'
 
 const api = axios.create({
   baseURL: '/api',
@@ -49,7 +50,7 @@ export const sessionApi = {
   getById: (id: string) => api.get(`/sessions/${id}`),
   updateSession: (id: string, data: { status?: string; current_phase?: string | null }) =>
     api.patch(`/sessions/${id}`, data),
-  getAudioUrl: (id: string, phase: string) => `/api/sessions/${id}/audio/${phase}`,
+  getAudioUrl: (id: string) => `/api/sessions/${id}/audio`,
 }
 
 // Feedback
@@ -72,4 +73,7 @@ export const clinicianApi = {
   getPatients: () => api.get('/clinician/patients'),
   getPatientSummary: (id: string) => api.get(`/clinician/patients/${id}/summary`),
   getPatientSessions: (id: string) => api.get(`/clinician/patients/${id}/sessions`),
+  getTreatments: () => api.get<TreatmentOption[]>('/clinician/treatments'),
+  updatePatientSettings: (id: string, data: { treatment_type?: string; treatment_duration_min?: number }) =>
+    api.patch<TreatmentSettings>(`/clinician/patients/${id}/settings`, data),
 }

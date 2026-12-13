@@ -1,0 +1,22 @@
+{
+  "entry_id": "2026-12-01-Q0000",
+  "signature": "de84ba763f653756",
+  "template": "pain-clinic-lllt",
+  "profile": {
+    "absorption": "low",
+    "anxiety": "low",
+    "autonomy": "low",
+    "dissociation": "low"
+  },
+  "first_session": true,
+  "session_s": 1380,
+  "review_status": "unreviewed",
+  "added": "2026-12-01",
+  "made_by": "deep",
+  "safety_check": {
+    "model": "global.anthropic.claude-opus-5-5",
+    "effort": "high",
+    "passed": true,
+    "violations": []
+  }
+}

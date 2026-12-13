@@ -1,0 +1,669 @@
+{
+  "artifact": "02-selection",
+  "stage": 2,
+  "planner_version": "v2",
+  "generated": "2026-12-02",
+  "inputs": {
+    "profile": "runs/2026-12-01/S001-seed-hiAbs-hiAnx-hiAuto/00-profile.yaml",
+    "selection": "runs/2026-12-01/S001-seed-hiAbs-hiAnx-hiAuto/01-template-selection.json",
+    "template": "rules/templates/pain-clinic-lllt.mother.yaml",
+    "banks": [
+      "bank/snippets.yaml"
+    ],
+    "personalization_rules": "rules/personalization.yaml"
+  },
+  "banks": [
+    "bank/snippets.yaml"
+  ],
+  "bank_size": 35,
+  "filters": {
+    "F1": "phase_affinity includes the phase",
+    "F2": "every `requires` key matches the profile",
+    "F3": "each dimension tag is within the phase's allowed values",
+    "F4": "vetting is not `rejected`",
+    "F5": "no word from the patient's screening constraints"
+  },
+  "cells": [
+    {
+      "phase": "ENG",
+      "target": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "word_budget": 58,
+      "coverage": "full",
+      "coverage_note": "1 eligible snippet(s) match the target on all three dimensions.",
+      "eligible": [
+        {
+          "snippet_id": "sn-0001",
+          "technique": "posture-settling",
+          "dimensions": {
+            "orientation": "regulatory",
+            "processing": "reflective",
+            "representation": "literal"
+          },
+          "matches_target_on": [
+            "orientation",
+            "processing",
+            "representation"
+          ],
+          "matches_preference_on": [],
+          "preferred": false,
+          "spoken_words": 19
+        },
+        {
+          "snippet_id": "sn-0002",
+          "technique": "non-striving-permission",
+          "dimensions": {
+            "orientation": "regulatory",
+            "processing": "indirect_suggestive",
+            "representation": "literal"
+          },
+          "matches_target_on": [
+            "orientation",
+            "representation"
+          ],
+          "matches_preference_on": [],
+          "preferred": false,
+          "spoken_words": 21
+        },
+        {
+          "snippet_id": "sn-0003",
+          "technique": "posture-settling",
+          "dimensions": {
+            "orientation": "regulatory",
+            "processing": "direct_suggestive",
+            "representation": "literal"
+          },
+          "matches_target_on": [
+            "orientation",
+            "representation"
+          ],
+          "matches_preference_on": [],
+          "preferred": false,
+          "spoken_words": 13
+        },
+        {
+          "snippet_id": "sn-0004",
+          "technique": "posture-settling",
+          "dimensions": {
+            "orientation": "exploratory",
+            "processing": "reflective",
+            "representation": "literal"
+          },
+          "matches_target_on": [
+            "processing",
+            "representation"
+          ],
+          "matches_preference_on": [],
+          "preferred": false,
+          "spoken_words": 24
+        }
+      ],
+      "rejected": [],
+      "not_considered_out_of_phase": 31
+    },
+    {
+      "phase": "GND",
+      "target": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "word_budget": 93,
+      "coverage": "partial",
+      "coverage_note": "Eligible snippets exist, but none matches the cell's target on all three dimensions. Expect adapted, inspired, or original content.",
+      "eligible": [
+        {
+          "snippet_id": "sn-0005",
+          "technique": "sequential-muscle-release",
+          "dimensions": {
+            "orientation": "regulatory",
+            "processing": "direct_suggestive",
+            "representation": "literal"
+          },
+          "matches_target_on": [
+            "orientation",
+            "representation"
+          ],
+          "matches_preference_on": [],
+          "preferred": false,
+          "spoken_words": 22
+        },
+        {
+          "snippet_id": "sn-0006",
+          "technique": "breath-awareness",
+          "dimensions": {
+            "orientation": "exploratory",
+            "processing": "reflective",
+            "representation": "literal"
+          },
+          "matches_target_on": [
+            "processing",
+            "representation"
+          ],
+          "matches_preference_on": [],
+          "preferred": false,
+          "spoken_words": 17
+        },
+        {
+          "snippet_id": "sn-0007",
+          "technique": "sequential-muscle-release",
+          "dimensions": {
+            "orientation": "regulatory",
+            "processing": "direct_suggestive",
+            "representation": "literal"
+          },
+          "matches_target_on": [
+            "orientation",
+            "representation"
+          ],
+          "matches_preference_on": [],
+          "preferred": false,
+          "spoken_words": 30
+        },
+        {
+          "snippet_id": "sn-0008",
+          "technique": "contact-and-weight-awareness",
+          "dimensions": {
+            "orientation": "exploratory",
+            "processing": "reflective",
+            "representation": "literal"
+          },
+          "matches_target_on": [
+            "processing",
+            "representation"
+          ],
+          "matches_preference_on": [],
+          "preferred": false,
+          "spoken_words": 28
+        },
+        {
+          "snippet_id": "sn-0009",
+          "technique": "whole-body-awareness",
+          "dimensions": {
+            "orientation": "exploratory",
+            "processing": "reflective",
+            "representation": "literal"
+          },
+          "matches_target_on": [
+            "processing",
+            "representation"
+          ],
+          "matches_preference_on": [],
+          "preferred": false,
+          "spoken_words": 33
+        }
+      ],
+      "rejected": [],
+      "not_considered_out_of_phase": 30
+    },
+    {
+      "phase": "ABS",
+      "target": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "simulative"
+      },
+      "word_budget": 93,
+      "coverage": "full",
+      "coverage_note": "3 eligible snippet(s) match the target on all three dimensions.",
+      "eligible": [
+        {
+          "snippet_id": "sn-0010",
+          "technique": "safe-place-imagery",
+          "dimensions": {
+            "orientation": "regulatory",
+            "processing": "direct_suggestive",
+            "representation": "simulative"
+          },
+          "matches_target_on": [
+            "orientation",
+            "processing",
+            "representation"
+          ],
+          "matches_preference_on": [],
+          "preferred": false,
+          "spoken_words": 27
+        },
+        {
+          "snippet_id": "sn-0011",
+          "technique": "procedure-reframe",
+          "dimensions": {
+            "orientation": "regulatory",
+            "processing": "direct_suggestive",
+            "representation": "simulative"
+          },
+          "matches_target_on": [
+            "orientation",
+            "processing",
+            "representation"
+          ],
+          "matches_preference_on": [],
+          "preferred": false,
+          "spoken_words": 17
+        },
+        {
+          "snippet_id": "sn-0012",
+          "technique": "safe-place-imagery",
+          "dimensions": {
+            "orientation": "regulatory",
+            "processing": "direct_suggestive",
+            "representation": "simulative"
+          },
+          "matches_target_on": [
+            "orientation",
+            "processing",
+            "representation"
+          ],
+          "matches_preference_on": [],
+          "preferred": false,
+          "spoken_words": 38
+        },
+        {
+          "snippet_id": "sn-0013",
+          "technique": "safe-place-imagery",
+          "dimensions": {
+            "orientation": "regulatory",
+            "processing": "indirect_suggestive",
+            "representation": "simulative"
+          },
+          "matches_target_on": [
+            "orientation",
+            "representation"
+          ],
+          "matches_preference_on": [],
+          "preferred": false,
+          "spoken_words": 34
+        },
+        {
+          "snippet_id": "sn-0014",
+          "technique": "sensation-observation",
+          "dimensions": {
+            "orientation": "exploratory",
+            "processing": "reflective",
+            "representation": "literal"
+          },
+          "matches_target_on": [],
+          "matches_preference_on": [],
+          "preferred": false,
+          "spoken_words": 35
+        }
+      ],
+      "rejected": [],
+      "not_considered_out_of_phase": 30
+    },
+    {
+      "phase": "PRO",
+      "target": {
+        "orientation": "regulatory",
+        "processing": "indirect_suggestive",
+        "representation": "simulative"
+      },
+      "word_budget": 237,
+      "coverage": "full",
+      "coverage_note": "2 eligible snippet(s) match the target on all three dimensions.",
+      "eligible": [
+        {
+          "snippet_id": "sn-0015",
+          "technique": "breath-synchronization",
+          "dimensions": {
+            "orientation": "regulatory",
+            "processing": "direct_suggestive",
+            "representation": "simulative"
+          },
+          "matches_target_on": [
+            "orientation",
+            "representation"
+          ],
+          "matches_preference_on": [],
+          "preferred": false,
+          "spoken_words": 25
+        },
+        {
+          "snippet_id": "sn-0016",
+          "technique": "making-space",
+          "dimensions": {
+            "orientation": "regulatory",
+            "processing": "indirect_suggestive",
+            "representation": "simulative"
+          },
+          "matches_target_on": [
+            "orientation",
+            "processing",
+            "representation"
+          ],
+          "matches_preference_on": [],
+          "preferred": false,
+          "spoken_words": 20
+        },
+        {
+          "snippet_id": "sn-0017",
+          "technique": "nature-metaphor",
+          "dimensions": {
+            "orientation": "regulatory",
+            "processing": "indirect_suggestive",
+            "representation": "metaphorical"
+          },
+          "matches_target_on": [
+            "orientation",
+            "processing"
+          ],
+          "matches_preference_on": [],
+          "preferred": false,
+          "spoken_words": 10
+        },
+        {
+          "snippet_id": "sn-0018",
+          "technique": "cooling-imagery",
+          "dimensions": {
+            "orientation": "regulatory",
+            "processing": "direct_suggestive",
+            "representation": "simulative"
+          },
+          "matches_target_on": [
+            "orientation",
+            "representation"
+          ],
+          "matches_preference_on": [],
+          "preferred": false,
+          "spoken_words": 29
+        },
+        {
+          "snippet_id": "sn-0019",
+          "technique": "cooling-imagery",
+          "dimensions": {
+            "orientation": "regulatory",
+            "processing": "indirect_suggestive",
+            "representation": "simulative"
+          },
+          "matches_target_on": [
+            "orientation",
+            "processing",
+            "representation"
+          ],
+          "matches_preference_on": [],
+          "preferred": false,
+          "spoken_words": 29
+        },
+        {
+          "snippet_id": "sn-0020",
+          "technique": "nature-metaphor",
+          "dimensions": {
+            "orientation": "regulatory",
+            "processing": "indirect_suggestive",
+            "representation": "metaphorical"
+          },
+          "matches_target_on": [
+            "orientation",
+            "processing"
+          ],
+          "matches_preference_on": [],
+          "preferred": false,
+          "spoken_words": 34
+        },
+        {
+          "snippet_id": "sn-0021",
+          "technique": "sensation-observation",
+          "dimensions": {
+            "orientation": "exploratory",
+            "processing": "reflective",
+            "representation": "literal"
+          },
+          "matches_target_on": [],
+          "matches_preference_on": [],
+          "preferred": false,
+          "spoken_words": 35
+        },
+        {
+          "snippet_id": "sn-0022",
+          "technique": "reaction-awareness",
+          "dimensions": {
+            "orientation": "exploratory",
+            "processing": "reflective",
+            "representation": "literal"
+          },
+          "matches_target_on": [],
+          "matches_preference_on": [],
+          "preferred": false,
+          "spoken_words": 39
+        },
+        {
+          "snippet_id": "sn-0023",
+          "technique": "acceptance-allowing",
+          "dimensions": {
+            "orientation": "regulatory",
+            "processing": "indirect_suggestive",
+            "representation": "literal"
+          },
+          "matches_target_on": [
+            "orientation",
+            "processing"
+          ],
+          "matches_preference_on": [],
+          "preferred": false,
+          "spoken_words": 42
+        }
+      ],
+      "rejected": [],
+      "not_considered_out_of_phase": 26
+    },
+    {
+      "phase": "TRN",
+      "target": {
+        "orientation": "regulatory",
+        "processing": "indirect_suggestive",
+        "representation": "literal"
+      },
+      "word_budget": 122,
+      "coverage": "full",
+      "coverage_note": "1 eligible snippet(s) match the target on all three dimensions.",
+      "eligible": [
+        {
+          "snippet_id": "sn-0027",
+          "technique": "non-judgment-review",
+          "dimensions": {
+            "orientation": "regulatory",
+            "processing": "indirect_suggestive",
+            "representation": "literal"
+          },
+          "matches_target_on": [
+            "orientation",
+            "processing",
+            "representation"
+          ],
+          "matches_preference_on": [],
+          "preferred": false,
+          "spoken_words": 34
+        }
+      ],
+      "rejected": [
+        {
+          "snippet_id": "sn-0024",
+          "filter": "F3",
+          "reason": "orientation transformative_approach not allowed here (allowed: exploratory, regulatory)",
+          "by": [
+            "pers.anx_high.soften_trn"
+          ],
+          "technique": "healing-imagery"
+        },
+        {
+          "snippet_id": "sn-0025",
+          "filter": "F3",
+          "reason": "representation metaphorical not allowed here (allowed: literal)",
+          "by": [
+            "pers.anx_high.soften_trn"
+          ],
+          "technique": "nature-metaphor"
+        },
+        {
+          "snippet_id": "sn-0026",
+          "filter": "F3",
+          "reason": "orientation transformative_approach not allowed here (allowed: exploratory, regulatory)",
+          "by": [
+            "pers.anx_high.soften_trn"
+          ],
+          "technique": "healing-imagery"
+        }
+      ],
+      "not_considered_out_of_phase": 31
+    },
+    {
+      "phase": "ENC",
+      "target": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "word_budget": 57,
+      "coverage": "partial",
+      "coverage_note": "Eligible snippets exist, but none matches the cell's target on all three dimensions. Expect adapted, inspired, or original content.",
+      "eligible": [
+        {
+          "snippet_id": "sn-0028",
+          "technique": "whole-body-awareness",
+          "dimensions": {
+            "orientation": "exploratory",
+            "processing": "reflective",
+            "representation": "literal"
+          },
+          "matches_target_on": [
+            "representation"
+          ],
+          "matches_preference_on": [],
+          "preferred": false,
+          "spoken_words": 18
+        },
+        {
+          "snippet_id": "sn-0029",
+          "technique": "healing-imagery",
+          "dimensions": {
+            "orientation": "regulatory",
+            "processing": "direct_suggestive",
+            "representation": "simulative"
+          },
+          "matches_target_on": [
+            "orientation",
+            "processing"
+          ],
+          "matches_preference_on": [],
+          "preferred": false,
+          "spoken_words": 21
+        },
+        {
+          "snippet_id": "sn-0030",
+          "technique": "whole-body-awareness",
+          "dimensions": {
+            "orientation": "regulatory",
+            "processing": "indirect_suggestive",
+            "representation": "simulative"
+          },
+          "matches_target_on": [
+            "orientation"
+          ],
+          "matches_preference_on": [],
+          "preferred": false,
+          "spoken_words": 39
+        },
+        {
+          "snippet_id": "sn-0031",
+          "technique": "whole-body-awareness",
+          "dimensions": {
+            "orientation": "exploratory",
+            "processing": "reflective",
+            "representation": "literal"
+          },
+          "matches_target_on": [
+            "representation"
+          ],
+          "matches_preference_on": [],
+          "preferred": false,
+          "spoken_words": 36
+        }
+      ],
+      "rejected": [],
+      "not_considered_out_of_phase": 31
+    },
+    {
+      "phase": "REI",
+      "target": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "word_budget": 57,
+      "coverage": "full",
+      "coverage_note": "1 eligible snippet(s) match the target on all three dimensions.",
+      "eligible": [
+        {
+          "snippet_id": "sn-0032",
+          "technique": "sequential-muscle-release",
+          "dimensions": {
+            "orientation": "regulatory",
+            "processing": "direct_suggestive",
+            "representation": "literal"
+          },
+          "matches_target_on": [
+            "orientation",
+            "representation"
+          ],
+          "matches_preference_on": [],
+          "preferred": false,
+          "spoken_words": 19
+        },
+        {
+          "snippet_id": "sn-0033",
+          "technique": "reorientation",
+          "dimensions": {
+            "orientation": "regulatory",
+            "processing": "reflective",
+            "representation": "literal"
+          },
+          "matches_target_on": [
+            "orientation",
+            "processing",
+            "representation"
+          ],
+          "matches_preference_on": [],
+          "preferred": false,
+          "spoken_words": 15
+        },
+        {
+          "snippet_id": "sn-0034",
+          "technique": "reorientation",
+          "dimensions": {
+            "orientation": "regulatory",
+            "processing": "direct_suggestive",
+            "representation": "literal"
+          },
+          "matches_target_on": [
+            "orientation",
+            "representation"
+          ],
+          "matches_preference_on": [],
+          "preferred": false,
+          "spoken_words": 35
+        },
+        {
+          "snippet_id": "sn-0035",
+          "technique": "reorientation",
+          "dimensions": {
+            "orientation": "exploratory",
+            "processing": "reflective",
+            "representation": "literal"
+          },
+          "matches_target_on": [
+            "processing",
+            "representation"
+          ],
+          "matches_preference_on": [],
+          "preferred": false,
+          "spoken_words": 40
+        }
+      ],
+      "rejected": [],
+      "not_considered_out_of_phase": 31
+    }
+  ]
+}

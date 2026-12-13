@@ -1,0 +1,206 @@
+# Psymedics — Dimension Taxonomy
+# Version: v3.1
+# Source of truth: docs/Comprehensive Framework - Adaptive Therapeutic Script
+#   Design and Runtime Evaluation.md  PLUS
+#   docs/sme-feedback/PSYMEDICS_RPO_AI_Validation_Protocol_Reordered.md
+#   (SME revision, September 2026 — see CHANGELOG.md)
+#
+# Changes from v1:
+#   - representation: `imaginal` (I) → `simulative` (S)
+#   - processing: `suggestive_direct` (Sd) → `direct_suggestive` (DS)
+#   - processing: `suggestive_indirect` (Si) → `indirect_suggestive` (IS)
+#   - orientation: `confrontational` (C) → `transformative_approach` (TA)
+# See CHANGELOG.md and migrations/v1_to_v2.yaml.
+#
+# Changes in v3.1 (2026-11-04; SME unit review of 2026-10-31, sheet C, + Sina's rulings):
+#   - orientation: calm vs discovery decides imagery (not the word 'notice'); an optional
+#     second orientation value when a segment is genuinely split
+#   - representation: a scene that stands for the target is Metaphorical
+#   - processing: instructions inside an imagined setting are Direct-Suggestive
+#   - segments: an action instruction is coded as an action; only a pure cue joins what it prepares
+#   See CHANGELOG.md, "v3.1".
+#
+# Changes from v2 (2026-10-26; SME coding review of 2026-10-25 + Sina's rulings):
+#   - values unchanged (no migration); decision rules sharpened and
+#     `coding_rules` added: pragmatics over wording, segments not single
+#     statements, and statement roles (script, framing, stage direction).
+#   See CHANGELOG.md, "v3".
+
+taxonomy_version: v3.1
+source_of_truth: "docs/Comprehensive Framework - Adaptive Therapeutic Script Design and Runtime Evaluation.md + docs/sme-feedback/PSYMEDICS_RPO_AI_Validation_Protocol_Reordered.md"
+
+cardinality:
+  primary: required
+  secondary: optional
+  # The secondary slot exists on ALL THREE axes.
+  # §17.4 demonstrates processing blends (R-Sd/Si-I) and representation blends (R-Si-L/M).
+
+position_code:
+  order: [orientation, processing, representation]
+  axis_separator: "/"
+  blend_separator: "+"   # e.g. R/DS+IS/S
+
+axes:
+
+  # =========================================================================
+  orientation:
+    field: experiential_orientation
+    secondary_field: experiential_orientation_secondary
+    core_question: "What immediate therapeutic direction is that engagement intended to serve?"
+    # ↑ Reworded per RPO protocol §3 table
+    definition: "The primary directional stance the intervention adopts toward the client's ongoing experience."
+    note: "Within imagery and sensory scenes, decide by intention, not by the word 'notice'. Regulatory: the scene is a space to experience and notice things that calm or settle (the sound of rain on a roof, a warm breeze). Exploratory: the scene invites discovering something new: change, surprise, a small adventure, what an image brings up, or something new about one's own body or breathing. If a segment is genuinely split between the two, give the main value and the other as a second orientation. Attention practice (bringing the mind back to a focus) is judged by the aim of the practice, not by this test."
+    values:
+      exploratory:
+        code: E
+        label: exploratory
+        goal: "Obtain information, awareness, differentiation, discovery, or understanding."
+        linguistic_markers: [notice, observe, "become aware", explore, "pay attention", "see what happens", describe]
+        decision_rule: "Code when the immediate purpose is discovery or experiential contact without prescribing a change."
+        exclusion: "Not exploratory if it primarily reduces experience, intensifies exposure, induces relaxation, or implants expectancy."
+        note: "Describing how a method works, or the criteria for telling a relaxed from an unrelaxed state, is Exploratory (and Reflective, Literal). An imagined scene is Exploratory only when it invites discovery (see the orientation note); a calming scene is Regulatory."
+      regulatory:
+        code: R
+        label: regulatory
+        goal: "Modulation toward a more tolerable, stable, flexible, or functionally appropriate state. This can include appropriate activation as well as calming; it is not limited to relaxation."
+        # ↑ Exact protocol wording (§3 Orientation rules)
+        linguistic_markers: [relax, soften, "let go", release, calm, settle, ground, stabilize, "breathe out tension", activate, energize]
+        decision_rule: "Code when the immediate purpose is state modulation — moving toward a more tolerable, stable, flexible, or functionally appropriate state. Includes both down-regulation (calming, releasing) and up-regulation (appropriate activation). Toleration is Regulatory when chiefly used to stabilize a state; it is Transformative-Approach when chiefly used to change avoidance or engagement."
+        exclusion: "Not regulatory if the primary goal is discovery or insight (Exploratory), or if the purpose is to alter an established relationship to experience/avoidance beyond stabilisation (Transformative-Approach)."
+        note: "Noticing the sensations that accompany a change the passage is producing serves that change and is Regulatory. Statements that build expectancy or credibility for a relaxation method (it has been studied, it is believed to help) are Regulatory. Bringing attention back after it wanders takes the orientation of the practice it returns to: Regulatory when that practice stabilizes a state."
+      transformative_approach:
+        code: TA
+        label: transformative-approach
+        was: confrontational    # v1 name — see migrations/v1_to_v2.yaml
+        goal: "Alter an established relationship to experience, avoidance, challenge, or action through engagement, toleration, reorganisation, or new action."
+        linguistic_markers: ["turn toward", "stay with", face, "enter into", approach, "allow yourself to feel", "move closer to", "remain with"]
+        decision_rule: "Code when the immediate purpose is to change avoidance or engagement (not merely to stabilize). Toleration is Regulatory when chiefly stabilizing; Transformative-Approach when chiefly changing the relationship to experience."
+        exclusion: "Not transformative-approach if activation is incidental, or if the purpose is only observation or state regulation."
+        note: "Deliberate engagement with a disliked or avoided stimulus (a colour you dislike), rehearsing a new response to an urge, or re-organising one's stance (uniting with what is highest within you) is Transformative-Approach."
+
+  # =========================================================================
+  processing:
+    field: processing_mode
+    secondary_field: processing_mode_secondary
+    core_question: "How is the person invited to engage with that representation?"
+    definition: "The primary mechanism through which the intervention attempts to produce therapeutic change."
+    note: "The three values form a spectrum from no-prescription (Reflective) through contingent invitation (Indirect-Suggestive) to explicit realization (Direct-Suggestive). 'Perhaps' and 'might' alone do not establish suggestion — 'perhaps notice what is happening' remains Reflective."
+    values:
+      reflective:
+        code: Rf
+        label: reflective
+        goal: "Invite observation, discrimination, examination, appraisal, or meaning-making without prescribing a particular experiential result."
+        linguistic_markers: [notice, recognize, understand, reflect, realize, observe, "become aware", "think about"]
+        decision_rule: "Code when no specific response or change is proposed beyond the act of observing. An imperative to observe ('notice') can still be Reflective."
+        note: "Reflective applies to observing actual experience. Inside an imagined setting the script has set up, instructions to attend, stay with or let the image develop are Direct-Suggestive: the setting itself is suggested (in your special place, notice what you can see)."
+        exclusion: "Not reflective if a specific experiential change is being proposed."
+      indirect_suggestive:
+        code: IS
+        label: indirect-suggestive
+        was: suggestive_indirect   # v1 name
+        goal: "Propose a target response as an emerging, contingent, implicit, or interpretively open possibility."
+        linguistic_markers: [perhaps, "you may notice", "some people discover", "as if", "it's possible that", "might", "in its own time"]
+        decision_rule: "A specific direction must still be identifiable — 'perhaps some ease may emerge' differs from open-ended observation because ease is being suggested. The response is invited as possible rather than specified for realization."
+        exclusion: "Not indirect-suggestive if the invitation is fully open (Reflective) or if the response is directly prescribed (Direct-Suggestive)."
+        note: "Typical forms: the response is left to emerge on its own ('let the breath find its own pace'), or carried implicitly inside a frame of noticing ('notice how slow and regular your breathing is becoming'; 'feel how the release spreads through your whole body'). A rationale offering relaxation as the method's likely effect is Indirect-Suggestive."
+      direct_suggestive:
+        code: DS
+        label: direct-suggestive
+        was: suggestive_direct   # v1 name
+        goal: "Explicitly propose a particular experiential, bodily, emotional, cognitive, or behavioural response for realization."
+        linguistic_markers: ["you will", "allow X to soften", "your body is becoming", "feel yourself becoming", "let the breath"]
+        decision_rule: "The response is directly specified for realization. Permissive or courteous wording does not change the classification — 'allow your shoulders to soften' is Direct-Suggestive."
+        exclusion: "Not direct-suggestive if the proposed change is framed as contingent or possible (Indirect-Suggestive)."
+        note: "Hedged wording does not soften a specified response: 'you may decide to take a walk along the beach' and 'perhaps you can smell the pine trees' specify what to do or experience, so they are Direct-Suggestive. An instruction directing attention to a named place ('turn your attention to your shoulders') is Direct-Suggestive unless its context makes it open observation."
+
+  # =========================================================================
+  representation:
+    field: representation
+    secondary_field: representation_secondary
+    core_question: "In what form is the therapeutic experience represented?"
+    definition: "The dominant mode through which experience or meaning is symbolically or experientially encoded."
+    note: "Decision order: if cross-domain mapping is central → Metaphorical; else if as-if experiential construction is required → Simulative; else → Literal. Incidental figurative wording does not override the predominant operation. Future tense alone does not establish simulation. Figurative wording that carries the suggested change is central, not incidental: 'a wave of relaxation descending', 'let your weight flow out' are Metaphorical."
+    values:
+      literal:
+        code: L
+        label: literal
+        goal: "Refer directly to actual experience, bodily action, or factual content."
+        decision_rule: "No construction of an as-if experience and no cross-domain transfer is required. Observing actual pressure or inviting actual shoulders to soften can both be Literal."
+        exclusion: "Not literal if an as-if experiential construction or a source-domain mapping is central."
+      simulative:
+        code: S
+        label: simulative
+        was: imaginal   # v1 name
+        goal: "Evoke or construct a possible experience that could in principle occur directly in the person's body, perception, action, emotion, relationships, or lived world."
+        note: "The simulation may be visual, auditory, bodily, affective, behavioural, relational, or multimodal. It does NOT require a separate source domain to structure the target. A scene experienced for itself (a pleasant place, an imagined action or bodily state) is Simulative. If the scene stands in for a target experience the session works on, it is Metaphorical (see Metaphorical). Imagined rehearsal (picturing yourself calm at the next appointment, having an alternative for every urge) and imagined bodily states (your arms resting in warm water) are Simulative."
+        linguistic_markers: [imagine, visualize, picture, sense, "feel the warmth/light/path", "as if you were"]
+        decision_rule: "Central to the unit is the construction of a possible experience. No cross-domain mapping is needed or present."
+        exclusion: "Not simulative if a separate source domain structures the experience (that is Metaphorical). Not simulative if content directly concerns actual experience without as-if construction (that is Literal)."
+      metaphorical:
+        code: M
+        label: metaphorical
+        goal: "Organise the target through properties, relations, or meanings imported from a distinct source domain."
+        note: "The coder must identify both source domain and target domain and the mapping between them. An imagined beach is not automatically Metaphorical; a tide that carries away tension uses a cross-domain mapping and is Metaphorical. The test: if the imagined scene stands in for the target experience (pain, contractions, tension, healing), it is Metaphorical; if it is the experience, it is Simulative. The mapping may be implicit in the passage when its title or the surrounding script makes the target clear (a mountain path climbed in a passage about recovery stands for recovery). Imagined rehearsal of the real situation is not a stand-in, so it stays Simulative."
+        linguistic_markers: [like, "as if", "symbolic narratives", analogies, "figurative imagery"]
+        decision_rule: "Cross-domain mapping is the central organising operation. Identify source domain, target domain, and the mapping."
+        exclusion: "Not metaphorical if the imagery is purely simulative without cross-domain transfer."
+
+# ---------------------------------------------------------------------------
+# CODING RULES (v3) — how the definitions above are applied.
+#   general: for everyone who codes (the dimension coder, the writer, the critic)
+#   segments, roles: for coding a source passage statement by statement
+# ---------------------------------------------------------------------------
+coding_rules:
+  general:
+    - id: pragmatics
+      rule: "Code what the statement does in the session (its pragmatic function), not what its wording looks like. Wording is evidence, not the decision."
+      example: "'Feel how the release wave spreads in your whole body' looks Exploratory and Reflective, but it works to bring about release: Regulatory, Indirect-Suggestive."
+      source: "SME, coding review 2026-10-25 (G01)"
+    - id: context
+      rule: "Read every statement in the context of the statements before and after it. When a short or neutral statement could fit more than one value, the surrounding statements decide."
+      source: "SME (R17) and Sina, 2026-10-26"
+  segments:
+    - id: group_by_default
+      rule: "Code a passage as segments: runs of consecutive statements that share one coding. Keep statements together unless the dimensions clearly switch; start a new segment only at a clear transition."
+      source: "Sina, 2026-10-26"
+    - id: no_neutral_buckets
+      rule: "A pure cue (an announcement, an attention cue such as 'focus next on …', a connective, a single short phrase) is not an independent act: it joins the segment it prepares. An instruction that is itself an action (settle into the chair, rest your hands in your lap, a posture) is coded as an action, Direct-Suggestive, and joins neighbouring action instructions, not the observation that follows it."
+      source: "Sina, 2026-10-26; refined from the SME unit review 2026-10-31"
+    - id: incomplete_statements
+      rule: "A statement whose meaning is completed by the next one, or depends on the previous one, is never a segment by itself ('I'm going to count slowly from one to ten.' goes with what the counting is for)."
+      source: "SME, coding review 2026-10-25 (R05, R07)"
+  second_orientation:
+    - id: genuinely_split
+      rule: "When a segment is genuinely split between two orientations (most often calming vs discovery in a scene), give the main value as orientation and the other as orientation_secondary; otherwise leave orientation_secondary empty. Only orientation takes a second value. Search, scoring and sourcing use the main value."
+      source: "Sina, 2026-11-04"
+  roles:
+    script: "Spoken to the listener as part of the exercise."
+    framing: "Spoken, but introduces the method before the exercise: what it is, how it works, why it helps, what will happen. Coded on the dimensions like any statement; belongs to the Engagement & Framing phase, not the main script."
+    stage_direction: "An instruction to the practitioner, not spoken to the listener ('the instructor presents passive relaxation'). Not coded for use and never offered to the writer."
+    source: "SME, coding review 2026-10-25 (R01, R10, R12)"
+
+# ---------------------------------------------------------------------------
+# ALIASES — divergent vocabulary resolved to canonical on input.
+# ---------------------------------------------------------------------------
+aliases:
+  orientation:
+    releasing: regulatory
+    activating: transformative_approach
+    confrontational: transformative_approach   # v1 name
+  processing:
+    reflective: reflective
+    suggestive: direct_suggestive              # bare "suggestive" defaults to Direct
+    direct: direct_suggestive
+    indirect: indirect_suggestive
+    suggestive_direct: direct_suggestive       # v1 name
+    suggestive_indirect: indirect_suggestive   # v1 name
+  representation:
+    imaginal: simulative                        # v1 name — primary SME change
+    embodied: simulative
+    sensory: simulative
+    narrative: metaphorical
+
+unmapped:
+  orientation: [integrative]
+  processing: [cognitive, somatic, grounding, absorptive]
+  representation: [enactive, relational]

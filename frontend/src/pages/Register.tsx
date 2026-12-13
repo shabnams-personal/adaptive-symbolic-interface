@@ -42,39 +42,32 @@ export default function Register() {
   }
 
   return (
-    <Layout>
-      <div className="text-center mb-8">
-        <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-blue-100 mb-4">
-          <svg className="w-6 h-6 text-blue-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-          </svg>
-        </div>
-        <h1 className="text-2xl font-semibold text-slate-800">ASI Portal</h1>
-        <p className="text-sm text-slate-500 mt-1">Adaptive Symbolic Interface — Pain Management</p>
-      </div>
-
-      <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-8">
-        <h2 className="text-lg font-semibold text-slate-800 mb-6">Create your account</h2>
+    <Layout brandSubtitle="Set up your personalised comfort practice">
+      <div className="asi-surface p-7 sm:p-8">
+        <h2 className="font-display text-xl font-semibold text-ink mb-1">Create your space</h2>
+        <p className="text-sm text-ink-soft mb-6">
+          A few details so we can tailor your sessions to you.
+        </p>
 
         {error && (
-          <div className="mb-4 p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm">
+          <div className="mb-4 rounded-2xl border border-danger/20 bg-danger-soft px-4 py-3 text-sm text-danger">
             {error}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">I am a</label>
-            <div className="flex gap-3">
+            <label className="mb-2 block text-sm font-medium text-ink">I am a</label>
+            <div className="grid grid-cols-2 gap-2">
               {(['patient', 'clinician'] as const).map((r) => (
                 <button
                   key={r}
                   type="button"
                   onClick={() => setRole(r)}
-                  className={`flex-1 py-2 px-3 rounded-lg text-sm font-medium border transition-colors ${
+                  className={`rounded-2xl border px-3 py-3 text-sm font-semibold transition-all ${
                     role === r
-                      ? 'bg-blue-700 text-white border-blue-700'
-                      : 'bg-white text-slate-600 border-slate-300 hover:border-blue-400'
+                      ? 'border-sea bg-sea-soft text-sea-deep shadow-sm'
+                      : 'border-line bg-white/50 text-ink-soft hover:border-sea/40'
                   }`}
                 >
                   {r.charAt(0).toUpperCase() + r.slice(1)}
@@ -84,33 +77,35 @@ export default function Register() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Email address</label>
+            <label className="mb-1.5 block text-sm font-medium text-ink">Email</label>
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="asi-input"
               placeholder="you@example.com"
+              autoComplete="email"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Password</label>
+            <label className="mb-1.5 block text-sm font-medium text-ink">Password</label>
             <input
               type="password"
               required
               minLength={8}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="asi-input"
               placeholder="Minimum 8 characters"
+              autoComplete="new-password"
             />
           </div>
 
           {role === 'clinician' && (
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">
+              <label className="mb-1.5 block text-sm font-medium text-ink">
                 Clinician invite code
               </label>
               <input
@@ -118,32 +113,27 @@ export default function Register() {
                 required
                 value={inviteCode}
                 onChange={(e) => setInviteCode(e.target.value)}
-                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="asi-input"
                 placeholder="Provided by the study coordinator"
               />
             </div>
           )}
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full py-2.5 px-4 bg-blue-700 hover:bg-blue-800 disabled:bg-blue-400 text-white font-medium rounded-lg text-sm transition-colors"
-          >
-            {loading ? 'Creating account…' : 'Create account'}
+          <button type="submit" disabled={loading} className="asi-btn asi-btn-primary w-full mt-2">
+            {loading ? 'Creating account…' : 'Continue'}
           </button>
         </form>
 
-        <p className="text-center text-sm text-slate-500 mt-6">
+        <p className="mt-6 text-center text-sm text-ink-soft">
           Already registered?{' '}
-          <Link to="/login" className="text-blue-700 font-medium hover:underline">
+          <Link to="/login" className="font-semibold text-sea hover:text-sea-deep">
             Sign in
           </Link>
         </p>
       </div>
 
-      <p className="text-xs text-slate-400 text-center mt-4 leading-relaxed">
-        This is a research prototype supporting your medical treatment.
-        It does not replace clinical care.
+      <p className="mt-6 text-center text-xs leading-relaxed text-ink-soft/80">
+        Research prototype supporting medical treatment. It does not replace clinical care.
       </p>
     </Layout>
   )

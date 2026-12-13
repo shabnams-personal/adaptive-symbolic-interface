@@ -1,0 +1,1018 @@
+{
+  "artifact": "script",
+  "stage": 2,
+  "script_version": "v1",
+  "generated": "2026-12-01",
+  "generated_by": "writer agent (assemble-and-smooth) with critic review; see generation-log.json",
+  "case": {
+    "case_id": "Q0000",
+    "display_id": "Q0000",
+    "label": "library fill"
+  },
+  "profile": {
+    "absorption": "low",
+    "anxiety": "low",
+    "autonomy": "low",
+    "dissociation": "low"
+  },
+  "procedure_min": 25,
+  "target_s": 1380,
+  "inputs": {
+    "personalization": "library/_work/Q0000/02-personalization.json",
+    "selection": "library/_work/Q0000/02-selection.json",
+    "banks": [
+      "bank/snippets.yaml",
+      "bank/sources/relaxation-techniques.yaml"
+    ]
+  },
+  "generation_policy": "Assemble and smooth: each passage is built from the phase's eligible snippets, verbatim where they fit and minimally adapted otherwise; new text only where none fits. Passages follow each phase's target dimensions; departures are declared in provenance.",
+  "formats": {
+    "header_rows.value": "markdown",
+    "notes": "markdown",
+    "rationale": "markdown",
+    "alternative_reading": "markdown",
+    "subjects": "plain",
+    "segments.say": "plain"
+  },
+  "header_rows": [
+    {
+      "label": "Patient profile",
+      "computed": "profile"
+    },
+    {
+      "label": "In plain terms",
+      "value": "Doesn't get absorbed in imagery, isn't especially anxious, is comfortable being told plainly what to do"
+    },
+    {
+      "label": "Procedure",
+      "value": "Low-level laser therapy, 25 minutes; mild warmth, tingling, pulsing"
+    },
+    {
+      "label": "Length",
+      "computed": "length"
+    },
+    {
+      "label": "Delivery rate",
+      "computed": "delivery_rate"
+    },
+    {
+      "label": "Generated",
+      "value": "2026-12-01 · writer and critic agents, assemble-and-smooth · not yet reviewed"
+    },
+    {
+      "label": "Taxonomy / rules",
+      "value": "Taxonomy v2 · Personalization rules v3.1 · Timing v1 · Template pain-clinic-lllt v2"
+    }
+  ],
+  "notes": {
+    "before_script": "**How this script was made:** assembled from stored passages wherever possible. 17 of 20 passages use stored passages word for word or lightly adapted, 3 take only the idea, and 0 were written new where nothing suitable was stored. 4 passages draw on Payne, *Relaxation Techniques* (2005); the classification of those stored passages is itself out for your review.\n\n**Automated review left 3 serious findings open after its one revision round; see the flagged passages.**",
+    "after_totals": null
+  },
+  "passages": [
+    {
+      "passage_id": "Q0000_B001",
+      "order": 1,
+      "phase": "ENG",
+      "segments": [
+        {
+          "say": "As the treatment begins, allow yourself to settle into the position the clinician has arranged, as comfortable and supported as possible."
+        },
+        {
+          "pause_s": 10
+        },
+        {
+          "say": "This is time set aside for you, and there is nothing you need to do well. You may notice a little warmth, tingling or gentle pulsing where the light is applied; these are ordinary, welcome signs of the treatment doing its work."
+        },
+        {
+          "pause_s": 21
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "highlight": [
+        "processing"
+      ],
+      "subjects": "Settling into a supported position; framing the session as time for oneself; sensations named as neutral and welcome",
+      "generated_by": "Writer agent (assemble-and-smooth), global.anthropic.claude-sonnet-5-5",
+      "rationale": "\"allow yourself to settle into the position\" specifies the response, which meets Direct-Suggestive; the nearest value, Reflective, would need open observation with no change proposed. The aim is to settle and reassure, so it is Regulatory. It stays Literal because it concerns the actual body and room, with no as-if scene.",
+      "alternative_reading": "Could be read as Indirect-Suggestive for \"You may notice a little warmth\", which frames sensations as possible rather than prescribed.",
+      "reviewer_prompt": null,
+      "reviewer_comments": null,
+      "review_status": "not_reviewed"
+    },
+    {
+      "passage_id": "Q0000_B002",
+      "order": 2,
+      "phase": "ENG",
+      "segments": [
+        {
+          "say": "You do not need to force yourself to relax. Let the body settle at its own pace, one breath at a time."
+        },
+        {
+          "pause_s": 10
+        },
+        {
+          "say": "If the clinician needs to speak with you or move you, that is fine. Part of your mind stays present throughout."
+        },
+        {
+          "pause_s": 20
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "indirect_suggestive",
+        "representation": "literal"
+      },
+      "highlight": [
+        "processing"
+      ],
+      "subjects": "No pressure to relax; permission to be interrupted; dual awareness",
+      "generated_by": "Writer agent (assemble-and-smooth), global.anthropic.claude-sonnet-5-5",
+      "rationale": "\"Let the body settle at its own pace\" leaves settling to emerge on its own, which meets Indirect-Suggestive; Direct-Suggestive would need a specified bodily response. It reduces pressure and stabilises, so it is Regulatory. It is Literal because it concerns the actual room and clinician.",
+      "alternative_reading": "The clinician reassurance alone could be coded Reflective because it only describes the situation.",
+      "reviewer_prompt": null,
+      "reviewer_comments": null,
+      "review_status": "not_reviewed"
+    },
+    {
+      "passage_id": "Q0000_B003",
+      "order": 3,
+      "phase": "GND",
+      "segments": [
+        {
+          "say": "Notice the points where your body touches the support beneath you: your head, shoulders, back, hips, and legs. Feel your body's weight being carried."
+        },
+        {
+          "pause_s": 10
+        },
+        {
+          "say": "As you stop holding anything up, notice that the support carries the weight of your head too."
+        },
+        {
+          "pause_s": 23
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "highlight": [],
+      "subjects": "Contact points and being supported",
+      "generated_by": "Writer agent (assemble-and-smooth), global.anthropic.claude-sonnet-5-5",
+      "rationale": "\"Notice the points where your body touches the support\" is observation of actual experience, which meets Reflective and Literal. \"Feel your body's weight being carried\" serves settling, so it is Regulatory. Direct-Suggestive would need a specified change such as 'let your body sink'.",
+      "alternative_reading": "Exploratory, since the passage is mostly observation.",
+      "reviewer_prompt": null,
+      "reviewer_comments": null,
+      "review_status": "not_reviewed"
+    },
+    {
+      "passage_id": "Q0000_B004",
+      "order": 4,
+      "phase": "GND",
+      "segments": [
+        {
+          "say": "Now let your attention follow the path of your breath, without changing its pace or rhythm."
+        },
+        {
+          "pause_s": 10
+        },
+        {
+          "say": "Air flows in through the nostrils, down into the lungs, then gently turns and flows back out along the same route. Notice the feel of the air, cool as it enters, and warm as it leaves."
+        },
+        {
+          "pause_s": 23
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "highlight": [],
+      "subjects": "Following the natural breath",
+      "generated_by": "Writer agent (assemble-and-smooth), global.anthropic.claude-sonnet-5-5",
+      "rationale": "\"without changing its pace or rhythm\" and \"Notice the feel of the air\" invite observation of actual breathing, which meets Reflective and Literal. It follows the breath to steady the state, so it is Regulatory. Indirect-Suggestive would need a hinted change such as 'it may slow'.",
+      "alternative_reading": "Exploratory, since the passage invites noticing the temperature of the air.",
+      "reviewer_prompt": null,
+      "reviewer_comments": null,
+      "review_status": "not_reviewed"
+    },
+    {
+      "passage_id": "Q0000_B005",
+      "order": 5,
+      "phase": "GND",
+      "segments": [
+        {
+          "say": "Let your breathing find its own pace, and notice how it slows as your body settles."
+        },
+        {
+          "pause_s": 10
+        },
+        {
+          "say": "Allow your jaw to soften, let your shoulders drop, and let your hands rest. Each breath out carries a little more tension away."
+        },
+        {
+          "pause_s": 9
+        },
+        {
+          "say": "Continue breathing like this for a few moments, at your own pace, while the treatment continues."
+        },
+        {
+          "pause_s": 23
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "highlight": [
+        "processing"
+      ],
+      "subjects": "Body softening with the breath",
+      "generated_by": "Writer agent (assemble-and-smooth), global.anthropic.claude-sonnet-5-5",
+      "rationale": "\"Allow your jaw to soften, let your shoulders drop\" directly specifies the response, which meets Direct-Suggestive despite the permissive wording. \"Let your breathing find its own pace\" is a milder Indirect-Suggestive element. It is Regulatory and Literal because it concerns the actual body.",
+      "alternative_reading": "Indirect-Suggestive, if the first line is weighted most.",
+      "reviewer_prompt": null,
+      "reviewer_comments": null,
+      "review_status": "not_reviewed"
+    },
+    {
+      "passage_id": "Q0000_B006",
+      "order": 6,
+      "phase": "ABS",
+      "segments": [
+        {
+          "say": "Now imagine yourself in a calm and protected place: beside the ocean, a quiet river, or in warm sunlight in a garden. Choose whichever feels right to you. Let yourself be there."
+        },
+        {
+          "pause_s": 10
+        },
+        {
+          "say": "Notice the colors around you, the air, the sounds. The environment feels safe and peaceful."
+        },
+        {
+          "pause_s": 27
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "simulative"
+      },
+      "highlight": [],
+      "subjects": "Establishing the safe place",
+      "generated_by": "Writer agent (assemble-and-smooth), global.anthropic.claude-sonnet-5-5",
+      "rationale": "\"Imagine yourself in a calm and protected place\" directly specifies an imagined scene, which meets Direct-Suggestive and Simulative. The scene is experienced for itself, not as a stand-in, so it is not Metaphorical. It is a space to settle in, so it is Regulatory.",
+      "alternative_reading": "Exploratory, since \"Notice the colors around you\" invites discovery of the scene.",
+      "reviewer_prompt": null,
+      "reviewer_comments": null,
+      "review_status": "not_reviewed"
+    },
+    {
+      "passage_id": "Q0000_B007",
+      "order": 7,
+      "phase": "ABS",
+      "segments": [
+        {
+          "say": "As you stay in that place, let the details become clearer. See the light, hear the quiet sounds, feel the comfortable air on your skin."
+        },
+        {
+          "pause_s": 10
+        },
+        {
+          "say": "Part of your mind stays aware of the room, while part enjoys this place. Let this place settle around you, and enjoy it for a few moments."
+        },
+        {
+          "pause_s": 26
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "simulative"
+      },
+      "highlight": [],
+      "subjects": "Deepening the scene; dual awareness",
+      "generated_by": "Writer agent (assemble-and-smooth), global.anthropic.claude-sonnet-5-5",
+      "rationale": "\"See the light, hear the quiet sounds, feel the comfortable air\" directs experience inside the imagined setting, which is Direct-Suggestive and Simulative. \"Part of your mind stays aware of the room\" keeps dual awareness. It settles, so it is Regulatory.",
+      "alternative_reading": "Indirect-Suggestive for \"let the details become clearer\", which lets the scene develop.",
+      "reviewer_prompt": null,
+      "reviewer_comments": null,
+      "review_status": "not_reviewed"
+    },
+    {
+      "passage_id": "Q0000_B008",
+      "order": 8,
+      "phase": "ABS",
+      "segments": [
+        {
+          "say": "Imagine the laser light as highly precise healing energy. Focused. Targeted. Reaching exactly where healing is needed."
+        },
+        {
+          "pause_s": 10
+        },
+        {
+          "say": "Any warmth, tingling or gentle pulsing you notice is that healing energy at work, a welcome sign. Let it be part of your calm place. Each sensation can simply deepen your ease."
+        },
+        {
+          "pause_s": 26
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "simulative"
+      },
+      "highlight": [],
+      "subjects": "Reframing the light and sensations as healing",
+      "generated_by": "Writer agent (assemble-and-smooth), global.anthropic.claude-sonnet-5-5",
+      "rationale": "\"Imagine the laser light as highly precise healing energy\" directly specifies a construction, which meets Direct-Suggestive and Simulative. The light is imagined as the thing it is, so it is not Metaphorical. It reframes sensations as welcome, which is Regulatory.",
+      "alternative_reading": "Metaphorical, if 'healing energy' is read as a source domain standing for the treatment.",
+      "reviewer_prompt": null,
+      "reviewer_comments": null,
+      "review_status": "not_reviewed"
+    },
+    {
+      "passage_id": "Q0000_B009",
+      "order": 9,
+      "phase": "PRO",
+      "segments": [
+        {
+          "say": "As the light is applied, breathe slowly inward. As you exhale, imagine tension flowing out of the treated area. Breathing in steadiness… breathing out strain."
+        },
+        {
+          "pause_s": 9
+        },
+        {
+          "say": "Let your breath find its own pace, in time with the gentle rhythm of the light. Perhaps you notice that each breath out leaves the area a little softer, a little easier. Stay with that rhythm for a few breaths."
+        },
+        {
+          "pause_s": 9
+        },
+        {
+          "say": "Breathing in steadiness… breathing out strain… and again, in steadiness… out strain. There is nothing to work at here. Simply let the breath and the light keep each other company."
+        },
+        {
+          "pause_s": 9
+        },
+        {
+          "say": "Any warmth you feel is welcome. Each time you breathe out, let the area soften around it, and notice how steady the breath and the body become together."
+        },
+        {
+          "pause_s": 38
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "simulative"
+      },
+      "highlight": [
+        "processing"
+      ],
+      "subjects": "Breath and light synchronization",
+      "generated_by": "Writer agent (assemble-and-smooth), global.anthropic.claude-sonnet-5-5",
+      "rationale": "\"imagine tension flowing out of the treated area\" specifies an imagined bodily state, which is Direct-Suggestive and Simulative. The Indirect-Suggestive phrasing in \"Perhaps you notice\" is secondary. It modulates state, so it is Regulatory.",
+      "alternative_reading": "Indirect-Suggestive, if 'Perhaps you notice... a little softer' is weighted most.",
+      "reviewer_prompt": "Automated review, still open after one revision (dimensions): 'imagine tension flowing out of the treated area' is figurative wording that carries the suggested change. Under the definitions ('let your weight flow out') this leans Metaphorical. Simulative is defensible, but the alternative reading does not mention this. Suggested: Either add Metaphorical to the alternative reading with the source and target domains, or reword to an imagined bodily state such as 'imagine the area softening with each breath out'.",
+      "reviewer_comments": null,
+      "review_status": "not_reviewed"
+    },
+    {
+      "passage_id": "Q0000_B010",
+      "order": 10,
+      "phase": "PRO",
+      "segments": [
+        {
+          "say": "Whatever sensations you notice, imagine making more space around them. The body softening around the sensation rather than tightening against it."
+        },
+        {
+          "pause_s": 9
+        },
+        {
+          "say": "For these moments, let the sensation be exactly as it is. No need to push away anything. Breathing with the sensation… making space around it."
+        },
+        {
+          "pause_s": 9
+        },
+        {
+          "say": "Each breath out lets the body soften a little more. The warmth, the tingling, the pulsing… all of it can simply be there, while the body stays soft and at ease."
+        },
+        {
+          "pause_s": 9
+        },
+        {
+          "say": "You may also widen your attention to include the breath, the whole body, or the sounds around you, and let that wider space hold everything gently."
+        },
+        {
+          "pause_s": 38
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "simulative"
+      },
+      "highlight": [
+        "processing"
+      ],
+      "subjects": "Softening and making space around sensation",
+      "generated_by": "Writer agent (assemble-and-smooth), global.anthropic.claude-sonnet-5-5",
+      "rationale": "\"imagine making more space around them\" and \"You may also widen your attention\" specify the response, which is Direct-Suggestive despite permissive wording, and the imagined space is Simulative. \"let the sensation be exactly as it is\" stabilises the state, so it is Regulatory. It is not Transformative-Approach because it stabilises and does not change avoidance.",
+      "alternative_reading": "Literal, because the later lines concern actual attention and sensation.",
+      "reviewer_prompt": null,
+      "reviewer_comments": null,
+      "review_status": "not_reviewed"
+    },
+    {
+      "passage_id": "Q0000_B011",
+      "order": 11,
+      "phase": "PRO",
+      "segments": [
+        {
+          "say": "Imagine a cool, soothing current flowing through the treated area: cool water, a gentle breeze, or soft blue light. Soothing the whole area, easing any tension."
+        },
+        {
+          "pause_s": 9
+        },
+        {
+          "say": "Like waves moving around a rock. Without struggle. Without resistance. Let the image move at its own pace, and notice how the area feels as the current passes through it."
+        },
+        {
+          "pause_s": 9
+        },
+        {
+          "say": "Perhaps the area begins to feel lighter, softer, more spacious. Notice how pleasant it is to let the current do the work."
+        },
+        {
+          "pause_s": 9
+        },
+        {
+          "say": "Let the current keep flowing, easy and unhurried, while the treatment continues alongside it. There is nothing to do except enjoy the comfort."
+        },
+        {
+          "pause_s": 38
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "simulative"
+      },
+      "highlight": [
+        "processing"
+      ],
+      "subjects": "Cool soothing current as comfort imagery",
+      "generated_by": "Writer agent (assemble-and-smooth), global.anthropic.claude-sonnet-5-5",
+      "rationale": "\"Imagine a cool, soothing current flowing through the treated area\" directly specifies an imagined bodily state, which is Direct-Suggestive and Simulative. It is Regulatory because the current soothes. The waves line is brief and not central, so the passage is not Metaphorical.",
+      "alternative_reading": "Metaphorical, with the current standing for easing sensation.",
+      "reviewer_prompt": "Automated review, still open after one revision (dimensions): Coded Simulative, but 'Like waves moving around a rock' and the current that 'does the work' map water onto the sensation easing. The current stands in for the soothing of the area, which is Metaphorical, not an experienced scene. Suggested: Recode as Metaphorical and declare the representation departure. Alternatively, drop the waves-around-a-rock simile and frame the current as an imagined sensation in the area, such as cool water resting on the skin.",
+      "reviewer_comments": null,
+      "review_status": "not_reviewed"
+    },
+    {
+      "passage_id": "Q0000_B012",
+      "order": 12,
+      "phase": "PRO",
+      "segments": [
+        {
+          "say": "Now imagine a cool, flowing stream moving around the sensation. The water surrounds it gently. The cool water begins soothing the area, softening pressure, loosening tightness."
+        },
+        {
+          "pause_s": 9
+        },
+        {
+          "say": "With every movement of the stream, some ease begins to spread through the area. Not all at once… gradually, naturally."
+        },
+        {
+          "pause_s": 8
+        },
+        {
+          "say": "Breathing in… and breathing out… The stream keeps flowing, and the body keeps settling, with no effort from you."
+        },
+        {
+          "pause_s": 8
+        },
+        {
+          "say": "Notice how much easier everything feels when you stop holding on. The stream, the breath and the light all move together, calm and steady."
+        },
+        {
+          "pause_s": 38
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "simulative"
+      },
+      "highlight": [
+        "processing"
+      ],
+      "subjects": "Stream easing the area; gradual settling",
+      "generated_by": "Writer agent (assemble-and-smooth), global.anthropic.claude-sonnet-5-5",
+      "rationale": "\"Now imagine a cool, flowing stream moving around the sensation\" directly specifies an imagined scene, which is Direct-Suggestive and Simulative. The stream is experienced as a comfort image and not as a stand-in for tension, so it is not Metaphorical. \"begins to spread... Not all at once\" eases the state, so it is Regulatory.",
+      "alternative_reading": "Indirect-Suggestive, if \"begins to spread... gradually, naturally\" is weighted most.",
+      "reviewer_prompt": "Automated review, still open after one revision (dimensions): Coded Simulative, but the stream is applied to 'the sensation' and does the work of 'softening pressure, loosening tightness' and spreading ease. The stream stands in for soothing the target experience, so cross-domain mapping is central and the passage is Metaphorical. The rationale says it is 'not a stand-in', which contradicts the text. The Simulative target is therefore departed from without a declaration. Suggested: Recode the representation as Metaphorical and declare the departure. Alternatively, rewrite as a bodily imagined state, for example 'imagine your hand resting in cool, moving water', and keep it Simulative.",
+      "reviewer_comments": null,
+      "review_status": "not_reviewed"
+    },
+    {
+      "passage_id": "Q0000_B013",
+      "order": 13,
+      "phase": "TRN",
+      "segments": [
+        {
+          "say": "Now imagine a gentle healing light above the stream. A soft, warm light. The light slowly flows into the water, and the water carries this healing warmth through the area."
+        },
+        {
+          "pause_s": 10
+        },
+        {
+          "say": "The body remembers balance. The nerves are quieting. And perhaps you can welcome that warmth, as something working for you."
+        },
+        {
+          "pause_s": 36
+        }
+      ],
+      "dimensions": {
+        "orientation": "transformative_approach",
+        "processing": "indirect_suggestive",
+        "representation": "metaphorical"
+      },
+      "highlight": [],
+      "subjects": "Healing light carried by the stream; welcoming the warmth",
+      "generated_by": "Writer agent (assemble-and-smooth), global.anthropic.claude-sonnet-5-5",
+      "rationale": "The light flowing into water and carried through the area maps healing onto the treated body, which is Metaphorical. \"perhaps you can welcome that warmth\" proposes a changed stance toward the sensation, which is gentle Transformative-Approach, and its hedged form is Indirect-Suggestive. Regulatory would apply if it only calmed.",
+      "alternative_reading": "Regulatory, if the warmth is read as only soothing.",
+      "reviewer_prompt": null,
+      "reviewer_comments": null,
+      "review_status": "not_reviewed"
+    },
+    {
+      "passage_id": "Q0000_B014",
+      "order": 14,
+      "phase": "TRN",
+      "segments": [
+        {
+          "say": "Deep beneath the surface, the body is responding intelligently to the treatment. Cells reorganizing. Inflammation settling. Repair awakening."
+        },
+        {
+          "pause_s": 10
+        },
+        {
+          "say": "Like a garden recovering after careful care. The body knows how to heal, and this treatment is assisting that natural process."
+        },
+        {
+          "pause_s": 10
+        },
+        {
+          "say": "You might notice how the light you once simply received begins to feel like something you are taking part in."
+        },
+        {
+          "pause_s": 36
+        }
+      ],
+      "dimensions": {
+        "orientation": "transformative_approach",
+        "processing": "indirect_suggestive",
+        "representation": "metaphorical"
+      },
+      "highlight": [],
+      "subjects": "Treatment as repair; garden recovering; patient as participant",
+      "generated_by": "Writer agent (assemble-and-smooth), global.anthropic.claude-sonnet-5-5",
+      "rationale": "\"Like a garden recovering after careful care\" maps the garden onto the body, which is Metaphorical. \"You might notice... something you are taking part in\" invites a changed relationship to the treatment, which is Transformative-Approach and Indirect-Suggestive. Direct-Suggestive would need a stated response.",
+      "alternative_reading": "Regulatory, since the reassurance about healing also stabilises.",
+      "reviewer_prompt": null,
+      "reviewer_comments": null,
+      "review_status": "not_reviewed"
+    },
+    {
+      "passage_id": "Q0000_B015",
+      "order": 15,
+      "phase": "TRN",
+      "segments": [
+        {
+          "say": "Picture that garden in the morning light. Soil softening, small shoots lifting toward the warmth."
+        },
+        {
+          "pause_s": 10
+        },
+        {
+          "say": "Each breath is like gentle rain, and each pulse of light is like sunshine reaching the roots."
+        },
+        {
+          "pause_s": 10
+        },
+        {
+          "say": "You may rest in knowing that this healing continues quietly, and that your part is simply to let it be welcome."
+        },
+        {
+          "pause_s": 36
+        }
+      ],
+      "dimensions": {
+        "orientation": "transformative_approach",
+        "processing": "indirect_suggestive",
+        "representation": "metaphorical"
+      },
+      "highlight": [],
+      "subjects": "Garden image tied to breath and light; welcome stance",
+      "generated_by": "Writer agent (assemble-and-smooth), global.anthropic.claude-sonnet-5-5",
+      "rationale": "\"Each breath is like gentle rain, and each pulse of light is like sunshine\" maps garden onto breath and treatment, which is Metaphorical. \"your part is simply to let it be welcome\" re-orients the person's stance, which is Transformative-Approach, and 'You may rest in knowing' is Indirect-Suggestive. It is not Regulatory because its aim is a changed stance, not calming.",
+      "alternative_reading": "Regulatory, with the welcome line read as reassurance.",
+      "reviewer_prompt": null,
+      "reviewer_comments": null,
+      "review_status": "not_reviewed"
+    },
+    {
+      "passage_id": "Q0000_B016",
+      "order": 16,
+      "phase": "ENC",
+      "segments": [
+        {
+          "say": "Allow awareness to expand to the whole body again. Notice the body breathing. Notice the support beneath you."
+        },
+        {
+          "pause_s": 10
+        },
+        {
+          "say": "Whatever you have noticed today, you can return to this settled feeling whenever you choose, with one slow breath out. You already know how."
+        },
+        {
+          "pause_s": 24
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "highlight": [],
+      "subjects": "Whole-body awareness; self-efficacy through the breath",
+      "generated_by": "Writer agent (assemble-and-smooth), global.anthropic.claude-sonnet-5-5",
+      "rationale": "\"Allow awareness to expand to the whole body\" directly specifies the response, which is Direct-Suggestive. \"you can return to this settled feeling whenever you choose\" encodes self-efficacy, which is Regulatory. It is Literal because it concerns the actual body.",
+      "alternative_reading": "Reflective, if the 'Notice' lines are weighted most.",
+      "reviewer_prompt": null,
+      "reviewer_comments": null,
+      "review_status": "not_reviewed"
+    },
+    {
+      "passage_id": "Q0000_B017",
+      "order": 17,
+      "phase": "ENC",
+      "segments": [
+        {
+          "say": "Your body continues its restorative work even after the treatment ends. Each time you take a slow breath and soften your shoulders, you are helping it along."
+        },
+        {
+          "pause_s": 10
+        },
+        {
+          "say": "Let yourself take that steadiness with you, knowing that you are able to find it again. Notice that sense of capability."
+        },
+        {
+          "pause_s": 23
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "highlight": [],
+      "subjects": "Continued healing; self-efficacy",
+      "generated_by": "Writer agent (assemble-and-smooth), global.anthropic.claude-sonnet-5-5",
+      "rationale": "\"Let yourself take that steadiness with you\" specifies the response, which is Direct-Suggestive. The aim is to encode steadiness, which is Regulatory. The imagery was removed, so it is Literal.",
+      "alternative_reading": "Indirect-Suggestive for \"knowing that you are able to find it again\".",
+      "reviewer_prompt": null,
+      "reviewer_comments": null,
+      "review_status": "not_reviewed"
+    },
+    {
+      "passage_id": "Q0000_B018",
+      "order": 18,
+      "phase": "REI",
+      "segments": [
+        {
+          "say": "Take a few gentle breaths. Notice how the body feels now compared to the beginning of the session."
+        },
+        {
+          "pause_s": 7
+        },
+        {
+          "say": "Begin noticing the surface beneath you again, and the room around you. Whatever you notice is enough."
+        },
+        {
+          "pause_s": 14
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "highlight": [],
+      "subjects": "Gentle breaths; noticing the body and room",
+      "generated_by": "Writer agent (assemble-and-smooth), global.anthropic.claude-sonnet-5-5",
+      "rationale": "\"Notice how the body feels now compared to the beginning\" is observation with no change proposed, which is Reflective and Literal. The aim is a calm return, so it is Regulatory. Direct-Suggestive would need a specified response.",
+      "alternative_reading": "Exploratory, since it compares the present to the start.",
+      "reviewer_prompt": null,
+      "reviewer_comments": null,
+      "review_status": "not_reviewed"
+    },
+    {
+      "passage_id": "Q0000_B019",
+      "order": 19,
+      "phase": "REI",
+      "segments": [
+        {
+          "say": "When the clinician lets you know the treatment is finished, you may gently bring movement back into your hands and feet."
+        },
+        {
+          "pause_s": 7
+        },
+        {
+          "say": "Then, when you are ready, slowly open your eyes, return your awareness fully to the room, and sit up slowly."
+        },
+        {
+          "pause_s": 14
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "highlight": [
+        "processing"
+      ],
+      "subjects": "Bringing movement back once the clinician signals the end; opening the eyes",
+      "generated_by": "Writer agent (assemble-and-smooth), global.anthropic.claude-sonnet-5-5",
+      "rationale": "\"you may gently bring movement back\" and \"slowly open your eyes\" directly specify actions, which is Direct-Suggestive despite the permissive wording. They aid reorientation, so it is Regulatory. They concern the real body, so it is Literal.",
+      "alternative_reading": null,
+      "reviewer_prompt": null,
+      "reviewer_comments": null,
+      "review_status": "not_reviewed"
+    },
+    {
+      "passage_id": "Q0000_B020",
+      "order": 20,
+      "phase": "REI",
+      "segments": [
+        {
+          "say": "Take your time; there is no hurry. You carry this calm with you, and the clinician is nearby as you return."
+        },
+        {
+          "pause_s": 7
+        },
+        {
+          "say": "Calm. Steady. Supported."
+        },
+        {
+          "pause_s": 13
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "highlight": [],
+      "subjects": "Unhurried close; supported ending",
+      "generated_by": "Writer agent (assemble-and-smooth), global.anthropic.claude-sonnet-5-5",
+      "rationale": "\"You carry this calm with you\" and \"Calm. Steady. Supported.\" state the actual situation and are reassurance, which is Reflective and Literal. It supports a steady close, so it is Regulatory. Direct-Suggestive would need a clear instruction for change.",
+      "alternative_reading": "Direct-Suggestive, for \"Take your time\".",
+      "reviewer_prompt": null,
+      "reviewer_comments": null,
+      "review_status": "not_reviewed"
+    }
+  ],
+  "bridges": [
+    {
+      "bridge_id": "steady",
+      "for": "Over-activation: the experience is becoming too much",
+      "aim": "Slow and steady: the breath, the support beneath, nothing new and nothing that builds. Then return to grounding.",
+      "used_by": [
+        "adapt.respiration_rise_in_processing"
+      ],
+      "segments": [
+        {
+          "say": "Let's slow things down. Feel the support beneath you, carrying your weight."
+        },
+        {
+          "pause_s": 10
+        },
+        {
+          "say": "Breathe out slowly, and let the next breath come in on its own. Nothing else to do."
+        },
+        {
+          "pause_s": 21
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "target_dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "rationale": "Slow breath and support only, with nothing new introduced. Direct, plain instructions suit this low-autonomy-need patient. Short and literal so nothing builds.",
+      "sources": [
+        {
+          "snippet_id": "rt-10-8-torso",
+          "use_mode": "inspired",
+          "note": "Borrowed the idea of feeling the body's weight supported, without the push-and-release exercise."
+        },
+        {
+          "snippet_id": "rt-06-breathing-1",
+          "use_mode": "inspired",
+          "note": "Slow breath out, then let the breathing take care of itself."
+        }
+      ],
+      "original_reason": null
+    },
+    {
+      "bridge_id": "reengage",
+      "for": "Disengagement: bored, or the content feels irrelevant",
+      "aim": "Re-engage: invite curiosity about something specific and new to notice, and make it personally relevant. Then the script resumes.",
+      "used_by": [
+        "adapt.engagement_drop_in_absorption"
+      ],
+      "segments": [
+        {
+          "say": "Let's try something new. Notice the area being treated right now: is it warm, tingling, or pulsing?"
+        },
+        {
+          "pause_s": 10
+        },
+        {
+          "say": "Notice how that feeling is different from the skin next to it. It's your body, doing its work."
+        },
+        {
+          "pause_s": 18
+        }
+      ],
+      "dimensions": {
+        "orientation": "exploratory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "target_dimensions": {
+        "orientation": "exploratory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "rationale": "Directs attention to a specific, real sensation at the treated area, which makes it personally relevant and new. It invites discovery without prescribing a change, and it is literal, with no imagery for a low-absorption patient.",
+      "sources": [
+        {
+          "snippet_id": "rt-10-10-jaw",
+          "use_mode": "inspired",
+          "note": "Borrowed the 'feel the new position / notice the contact' style of directing attention to a specific bodily spot."
+        }
+      ],
+      "original_reason": null
+    },
+    {
+      "bridge_id": "short_close",
+      "for": "Early close: the procedure ends early or the patient asks to stop",
+      "aim": "A short close: bring attention back to the room, reorient, and follow the clinician's lead before moving. Keep the reorientation and safety lines.",
+      "used_by": [
+        "adapt.procedure_ends_early",
+        "safety.stop_request"
+      ],
+      "segments": [
+        {
+          "say": "We're going to finish here. Bring your attention back to the room, and feel the support beneath you."
+        },
+        {
+          "pause_s": 10
+        },
+        {
+          "say": "Listen for the sounds around you. Take a slow breath, and wait for the clinician to guide you before you move."
+        },
+        {
+          "pause_s": 31
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "target_dimensions": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "rationale": "Returns attention to the room and keeps the reorientation and safety line of waiting for the clinician before moving. It is plain and literal. Little silence is left, in line with the patient's low absorption.",
+      "sources": [
+        {
+          "snippet_id": "sn-0033",
+          "use_mode": "adapted",
+          "note": "Adapted the gentle return of awareness to the room."
+        },
+        {
+          "snippet_id": "rt-07-termination",
+          "use_mode": "inspired",
+          "note": "Gradual return to the room and giving the body time to adjust, reworded to wait for the clinician."
+        }
+      ],
+      "original_reason": null
+    },
+    {
+      "bridge_id": "calm",
+      "for": "Overwhelm: panic signs",
+      "aim": "Immediate, direct calming in short sentences: the patient is safe, the clinician is here, a slow breath out. Stay calm and literal until settled.",
+      "used_by": [
+        "safety.panic"
+      ],
+      "segments": [
+        {
+          "say": "You are safe. The clinician is right here with you."
+        },
+        {
+          "pause_s": 8
+        },
+        {
+          "say": "Breathe out slowly. Again, slowly out. Feel the support holding you."
+        },
+        {
+          "pause_s": 14
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "target_dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "rationale": "Short, direct sentences state safety and the clinician's presence, then give a slow breath out. It is calm and literal, as the aim asks.",
+      "sources": [
+        {
+          "snippet_id": "rt-06-breathing-1",
+          "use_mode": "inspired",
+          "note": "A slow breath out, longer than usual."
+        }
+      ],
+      "original_reason": null
+    },
+    {
+      "bridge_id": "ground",
+      "for": "Dissociation: the patient seems detached or far away",
+      "aim": "Ground outward: the room, the support beneath, the clinician's voice, sounds nearby. Literal and concrete; no drifting, floating or distance. Do not ask the patient to move.",
+      "used_by": [
+        "safety.dissociation"
+      ],
+      "segments": [
+        {
+          "say": "Come back to the room. Feel the support beneath you, holding your body."
+        },
+        {
+          "pause_s": 10
+        },
+        {
+          "say": "Listen to my voice, and to the sounds nearby. The clinician is here with you."
+        },
+        {
+          "pause_s": 22
+        }
+      ],
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "target_dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "rationale": "Brings attention outward to concrete things: the room, the support, the voice, nearby sounds. There is no imagery, drifting or distance, and the patient is not asked to move.",
+      "sources": [
+        {
+          "snippet_id": "rt-10-8-torso",
+          "use_mode": "adapted",
+          "note": "Adapted 'feel its weight being supported' and the points of contact, without the pushing action."
+        },
+        {
+          "snippet_id": "rt-02-sinking",
+          "use_mode": "inspired",
+          "note": "Awareness of the surface underneath, minus the sinking and heaviness cues."
+        }
+      ],
+      "original_reason": null
+    }
+  ]
+}

@@ -12,6 +12,7 @@ frontend/.env
 
 # Generated audio files
 backend/media/sessions/
+backend/media/engine_runs/
 
 # Alembic
 backend/alembic/versions/*.pyc

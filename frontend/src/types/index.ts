@@ -7,8 +7,9 @@ export interface User {
 }
 
 export type TonePreference = 'direct_informative' | 'balanced' | 'supportive_sustaining'
-export type VoicePreference = 'alloy' | 'echo' | 'fable' | 'onyx' | 'nova' | 'shimmer'
+export type VoicePreference = 'aoede' | 'kore' | 'leda' | 'charon' | 'fenrir' | 'puck'
 export type InterventionType = 'cognitive_reframing' | 'interoceptive_attention'
+export type PsychologyBand = 'low' | 'high'
 
 export interface PatientProfile {
   id: string
@@ -22,6 +23,10 @@ export interface PatientProfile {
   tone_preference: TonePreference
   voice_preference: VoicePreference
   communication_style: string
+  absorption: PsychologyBand
+  anxiety: PsychologyBand
+  autonomy: PsychologyBand
+  dissociation: PsychologyBand
   current_valence_dial: number
   current_intervention_type: InterventionType
   created_at: string
@@ -47,12 +52,8 @@ export interface RitualSession {
   status: SessionStatus
   error_message: string | null
   current_phase: SessionPhase | null
-  script_before: string | null
-  script_during: string | null
-  script_after: string | null
-  audio_before_path: string | null
-  audio_during_path: string | null
-  audio_after_path: string | null
+  script_text: string | null
+  audio_path: string | null
   intervention_type: InterventionType
   valence_dial: number
   duration_seconds: number | null
@@ -97,4 +98,16 @@ export interface PatientSummary {
   avg_pain_baseline: number
   avg_pain_post: number | null
   last_session_date: string | null
+}
+
+export interface TreatmentOption {
+  id: string
+  name: string
+  default_duration_min: number | null
+}
+
+export interface TreatmentSettings {
+  treatment_type: string
+  treatment_duration_min: number
+  duration_bucket: string
 }

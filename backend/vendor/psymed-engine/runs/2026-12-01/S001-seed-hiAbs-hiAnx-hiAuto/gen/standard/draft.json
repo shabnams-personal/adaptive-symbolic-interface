@@ -1,0 +1,170 @@
+[
+  {
+    "phase": "ENG",
+    "source_id": "sn-0001",
+    "text": "As the treatment begins, allow yourself to settle into a position that feels as comfortable and supported as possible.",
+    "words": 19,
+    "trimmed": false,
+    "gap": false
+  },
+  {
+    "phase": "ENG",
+    "source_id": "sn-0002",
+    "text": "You do not need to force yourself to relax. Simply allowing the body to settle gradually, one breath at a time.",
+    "words": 21,
+    "trimmed": false,
+    "gap": false
+  },
+  {
+    "phase": "ENG",
+    "source_id": "sn-0003",
+    "text": "Allow yourself to settle into a comfortable position. Let your eyes gently close.",
+    "words": 13,
+    "trimmed": false,
+    "gap": false
+  },
+  {
+    "phase": "GND",
+    "source_id": "sn-0005",
+    "text": "Take a slow breath in... and gently exhale. Allow the muscles around the face, the shoulders, and the hands to soften slightly.",
+    "words": 22,
+    "trimmed": false,
+    "gap": false
+  },
+  {
+    "phase": "GND",
+    "source_id": "sn-0006",
+    "text": "Become aware of the rhythm of your breathing. With each exhalation, imagine the body releasing unnecessary tension.",
+    "words": 17,
+    "trimmed": false,
+    "gap": false
+  },
+  {
+    "phase": "GND",
+    "source_id": "sn-0007",
+    "text": "Again, breathing in calmness, and breathing out tension. With each breath, allow the body's muscles to loosen slightly: the forehead softens, the jaw relaxes, the shoulders release, the hands loosen.",
+    "words": 30,
+    "trimmed": false,
+    "gap": false
+  },
+  {
+    "phase": "ABS",
+    "source_id": "sn-0010",
+    "text": "Imagine yourself in a calm and protected place - beside the ocean, a quiet river, or warm sunlight in a garden. Notice the colors, the air, the sounds.",
+    "words": 28,
+    "trimmed": false,
+    "gap": false
+  },
+  {
+    "phase": "ABS",
+    "source_id": "sn-0011",
+    "text": "Imagine the laser light as highly precise healing energy. Focused. Targeted. Reaching exactly where healing is needed.",
+    "words": 17,
+    "trimmed": false,
+    "gap": false
+  },
+  {
+    "phase": "ABS",
+    "source_id": "sn-0012",
+    "text": "Imagine now that you are in a peaceful, natural place. Perhaps a quiet forest, a mountain meadow, or a calm place beside water. Notice the colors around you. The air is comfortable. The environment feels safe and peaceful.",
+    "words": 38,
+    "trimmed": false,
+    "gap": false
+  },
+  {
+    "phase": "PRO",
+    "source_id": "sn-0016",
+    "text": "If sensations grow, imagine making more space around them. The body softening around the sensation rather than tightening against it.",
+    "words": 20,
+    "trimmed": false,
+    "gap": false
+  },
+  {
+    "phase": "PRO",
+    "source_id": "sn-0015",
+    "text": "As the light is applied, breathe slowly inward. As you exhale, imagine tension flowing out of the treated area. Breathing in steadiness... breathing out strain.",
+    "words": 25,
+    "trimmed": false,
+    "gap": false
+  },
+  {
+    "phase": "PRO",
+    "source_id": "sn-0017",
+    "text": "Like waves moving around a rock. Without struggle. Without resistance.",
+    "words": 10,
+    "trimmed": false,
+    "gap": false
+  },
+  {
+    "phase": "PRO",
+    "source_id": "sn-0018",
+    "text": "Imagine a cool, soothing current flowing through the treated area - cool water, a gentle breeze, or soft blue light. Cooling where there is warmth, calming where there is irritation.",
+    "words": 30,
+    "trimmed": false,
+    "gap": false
+  },
+  {
+    "phase": "PRO",
+    "source_id": "",
+    "text": "",
+    "words": 152,
+    "gap": true,
+    "aim": "Core work: breath-light synchronization, softening around sensation, comfort imagery."
+  },
+  {
+    "phase": "TRN",
+    "source_id": "sn-0027",
+    "text": "Notice how the body feels now compared to the beginning of the practice. There is no need to judge the experience. Whatever was present is enough. Acknowledging your willingness to remain present with experience.",
+    "words": 34,
+    "trimmed": false,
+    "gap": false
+  },
+  {
+    "phase": "TRN",
+    "source_id": "",
+    "text": "",
+    "words": 88,
+    "gap": true,
+    "aim": "Transform meaning of the treatment (healing/repair); symbolic reframing."
+  },
+  {
+    "phase": "ENC",
+    "source_id": "sn-0029",
+    "text": "Imagine the treated area now surrounded by calm and circulation. The body continues its restorative work even after the procedure ends.",
+    "words": 21,
+    "trimmed": false,
+    "gap": false
+  },
+  {
+    "phase": "ENC",
+    "source_id": "sn-0028",
+    "text": "Allow awareness to expand to the whole body again. Notice the body breathing. Notice the support beneath you.",
+    "words": 18,
+    "trimmed": false,
+    "gap": false
+  },
+  {
+    "phase": "REI",
+    "source_id": "sn-0033",
+    "text": "When you are ready, gently return your awareness fully to the room. Calm. Steady. Supported.",
+    "words": 15,
+    "trimmed": false,
+    "gap": false
+  },
+  {
+    "phase": "REI",
+    "source_id": "sn-0032",
+    "text": "Take a few slower, deeper breaths. Allowing the jaw to soften, the shoulders to release, the hands to rest.",
+    "words": 19,
+    "trimmed": false,
+    "gap": false
+  },
+  {
+    "phase": "REI",
+    "source_id": "",
+    "text": "",
+    "words": 23,
+    "gap": true,
+    "aim": "Reorient to the room; calm, steady, supported close."
+  }
+]

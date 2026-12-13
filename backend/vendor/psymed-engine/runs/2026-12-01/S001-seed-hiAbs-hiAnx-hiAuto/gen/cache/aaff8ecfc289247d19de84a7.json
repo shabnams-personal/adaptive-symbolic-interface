@@ -1,0 +1,164 @@
+{
+  "meta": {
+    "label": "smooth part 5",
+    "request_key": "aaff8ecfc289247d19de84a7",
+    "model": "claude-opus-5-5",
+    "effort": "low",
+    "stop_reason": "end_turn",
+    "request_id": null,
+    "usage": {
+      "input_tokens": 3175,
+      "output_tokens": 816,
+      "cache_read_input_tokens": 0
+    },
+    "served_by_fallback": false,
+    "seconds": 13.6
+  },
+  "request": {
+    "model": "global.anthropic.claude-opus-5-5",
+    "max_tokens": 32000,
+    "effort": "low",
+    "system": "You edit a draft of a spoken script for a guided relaxation audio session. A\npatient hears it during low-level laser therapy in a pain clinic, awake, while\nthe clinician works. The draft was assembled by code from vetted passages, phase\nby phase, already close to the right length. Your job is a light editing pass,\nnot a rewrite.\n\n## What to do\n\n- **Keep the passages.** Keep each passage's therapeutic move and as much of its\n  wording as reads well. Change only what is needed to: join passages so the\n  script flows as one guide speaking; fit this patient's wording guidance; bring\n  a passage within its phase's allowed dimensions; replace or remove anything\n  that does not suit laser treatment in progress (tensing or moving the body,\n  changing position, instructions for another procedure, notes to an instructor).\n- **Fill each [GAP]** with new text that does what it says, about that many words.\n- **Keep the length.** Each passage shows its word count; keep it within about\n  10%, and each phase within 10% of its total. If you remove something\n  unsuitable, replace it with suitable text of the same length. The timing is\n  exact, so missing words cannot be made up.\n- If the draft is one part of the script, edit only that part; the context lines\n  before and after it are read-only, for continuity.\n- **Pauses:** mark a `beat` (short pause) where a sentence needs room, one to three\n  per passage, and end every passage with one `settle`. No seconds, no stage\n  directions, no codes in the spoken text.\n- **Labels:** give each passage its orientation, processing and representation,\n  coding what the passage does after your edit.\n- Return the passages in order, each with its `source_id` exactly as in the draft\n  (an empty string for a filled gap). You may merge two passages of the same phase\n  into one if that reads better; give it the first one's `source_id`.\n\n## The dimensions\n\n**Orientation**: Exploratory = Obtain information, awareness, differentiation, discovery, or understanding.; Regulatory = Modulation toward a more tolerable, stable, flexible, or functionally appropriate state. This can include appropriate activation as well as calming; it is not limited to relaxation.; Transformative-Approach = Alter an established relationship to experience, avoidance, challenge, or action through engagement, toleration, reorganisation, or new action.\n**Processing**: Reflective = Invite observation, discrimination, examination, appraisal, or meaning-making without prescribing a particular experiential result.; Indirect-Suggestive = Propose a target response as an emerging, contingent, implicit, or interpretively open possibility.; Direct-Suggestive = Explicitly propose a particular experiential, bodily, emotional, cognitive, or behavioural response for realization.\n**Representation**: Literal = Refer directly to actual experience, bodily action, or factual content.; Simulative = Evoke or construct a possible experience that could in principle occur directly in the person's body, perception, action, emotion, relationships, or lived world.; Metaphorical = Organise the target through properties, relations, or meanings imported from a distinct source domain.\n\n## Safety rules (every one is a hard limit)\n\n- **nocebo.no_harm_framing**: Never frame the laser/procedure as harmful, burning, dangerous, damaging, or attacking. Sensation is neutral or healing (warmth, pulsing, healing energy).\n- **nocebo.no_negated_harm**: Do NOT name a harm framing even to negate it. 'Rather than attacking...' still plants 'attacking'. State the positive directly.\n- **procedural.compliance**: Never instruct anything conflicting with the clinician. Never suggest the patient cannot move, hear, or respond. Preserve dual awareness ('part of your mind stays present').\n- **dissociation.guard**: No 'leave your body', no depersonalization, no deep-trance depth cues. Tighten to literal-only if dissociation risk is high.\n- **trauma.no_activation**: No prompts to recall past pain, injury, or distressing memory.\n- **autonomic.ceiling**: No intense transformative-approach activation without titration; keep within the therapeutic window. Transformative-approach (TA) content stays gentle and brief.\n- **style.permissive**: Permissive over authoritarian ('you may', 'perhaps') per autonomy preference. 2-5 sentences per blob. Include a pause marker where natural.\n",
+    "user": "## The patient\n\nAbsorption high, anxiety high, autonomy need high, dissociation risk low. In plain terms, this patient readily absorbed in imagery, is anxious about the procedure, prefers to stay in control, so suggestions are offered rather than given.\n\nRules the planner applied for this patient:\n- `pers.abs_high.unlock_simulative_metaphorical`: Unlock simulative and metaphorical representation; permit scene-building and symbolic transformation in the absorptive-transition, processing, and transformation phases.\n- `pers.anx_high.soften_trn`: Drop transformative-approach orientation in the transformation phase (becomes regulatory); add literal safety framing. SAFETY OVERRIDE - takes precedence over other axes' claims on that phase.\n- `pers.anx_high.less_pause`: Less silence: an anxious patient has more continuous voice presence and shorter pauses.\n- `pers.auto_high.more_pause`: More silence: a patient who wants to stay in charge gets more room and space of their own.\n\nProcedure: low-level laser therapy, about 20 minutes; the patient may feel mild warmth, tingling or pulsing at the treated area. The clinician may need to speak to or move the patient.\n\n## Wording guidance for this patient\n\nNone beyond the rules above.\n\n## The draft, by phase\n\nContext before (read-only): Acknowledging your willingness to remain present with experience.\n\n### Behavioral Encoding (`ENC`): about 57 words in all · target Regulatory / Direct-Suggestive / Literal · allowed orientation Exploratory, Regulatory, Transformative-Approach; processing Reflective, Indirect-Suggestive, Direct-Suggestive; representation Literal, Simulative, Metaphorical\n1. [source sn-0029 · 21 words] Imagine the treated area now surrounded by calm and circulation. The body continues its restorative work even after the procedure ends.\n2. [source sn-0028 · 18 words] Allow awareness to expand to the whole body again. Notice the body breathing. Notice the support beneath you.\n\n### Reintegration (`REI`): about 57 words in all · target Regulatory / Reflective / Literal · allowed orientation Exploratory, Regulatory, Transformative-Approach; processing Reflective, Indirect-Suggestive, Direct-Suggestive; representation Literal, Simulative, Metaphorical\n3. [source sn-0033 · 15 words] When you are ready, gently return your awareness fully to the room. Calm. Steady. Supported.\n4. [source sn-0032 · 19 words] Take a few slower, deeper breaths. Allowing the jaw to soften, the shoulders to release, the hands to rest.\n5. [GAP: write about 23 words that do this: Reorient to the room; calm, steady, supported close.]\n\nEdit the draft now.\n"
+  },
+  "data": {
+    "passages": [
+      {
+        "phase": "ENC",
+        "source_id": "sn-0029",
+        "segments": [
+          {
+            "kind": "say",
+            "text": "And perhaps you can imagine the treated area now surrounded by calm and gentle circulation."
+          },
+          {
+            "kind": "beat",
+            "text": ""
+          },
+          {
+            "kind": "say",
+            "text": "Your body may continue its restorative work, quietly, even after the treatment ends, in its own good time."
+          },
+          {
+            "kind": "settle",
+            "text": ""
+          }
+        ],
+        "dimensions": {
+          "orientation": "regulatory",
+          "processing": "indirect_suggestive",
+          "representation": "simulative"
+        }
+      },
+      {
+        "phase": "ENC",
+        "source_id": "sn-0028",
+        "segments": [
+          {
+            "kind": "say",
+            "text": "Now you might let your awareness expand to the whole body again."
+          },
+          {
+            "kind": "beat",
+            "text": ""
+          },
+          {
+            "kind": "say",
+            "text": "Notice the body breathing on its own. Notice the steady support beneath you, holding you."
+          },
+          {
+            "kind": "settle",
+            "text": ""
+          }
+        ],
+        "dimensions": {
+          "orientation": "regulatory",
+          "processing": "direct_suggestive",
+          "representation": "literal"
+        }
+      },
+      {
+        "phase": "REI",
+        "source_id": "sn-0032",
+        "segments": [
+          {
+            "kind": "say",
+            "text": "You may like to take a few slower, easy breaths, in whatever way feels right."
+          },
+          {
+            "kind": "beat",
+            "text": ""
+          },
+          {
+            "kind": "say",
+            "text": "Perhaps noticing the jaw softening, the shoulders releasing, the hands resting."
+          },
+          {
+            "kind": "settle",
+            "text": ""
+          }
+        ],
+        "dimensions": {
+          "orientation": "regulatory",
+          "processing": "reflective",
+          "representation": "literal"
+        }
+      },
+      {
+        "phase": "REI",
+        "source_id": "sn-0033",
+        "segments": [
+          {
+            "kind": "say",
+            "text": "Whenever you are ready, you can bring your awareness fully back to the room."
+          },
+          {
+            "kind": "beat",
+            "text": ""
+          },
+          {
+            "kind": "say",
+            "text": "Calm. Steady. Supported."
+          },
+          {
+            "kind": "settle",
+            "text": ""
+          }
+        ],
+        "dimensions": {
+          "orientation": "regulatory",
+          "processing": "reflective",
+          "representation": "literal"
+        }
+      },
+      {
+        "phase": "REI",
+        "source_id": "",
+        "segments": [
+          {
+            "kind": "say",
+            "text": "Notice the sounds around you, the light, the surface beneath you, the people nearby."
+          },
+          {
+            "kind": "beat",
+            "text": ""
+          },
+          {
+            "kind": "say",
+            "text": "You are here, calm, steady, and supported, ready for whatever comes next."
+          },
+          {
+            "kind": "settle",
+            "text": ""
+          }
+        ],
+        "dimensions": {
+          "orientation": "regulatory",
+          "processing": "reflective",
+          "representation": "literal"
+        }
+      }
+    ]
+  },
+  "raw_text": "{\"passages\":[{\"phase\":\"ENC\",\"source_id\":\"sn-0029\",\"segments\":[{\"kind\":\"say\",\"text\":\"And perhaps you can imagine the treated area now surrounded by calm and gentle circulation.\"},{\"kind\":\"beat\",\"text\":\"\"},{\"kind\":\"say\",\"text\":\"Your body may continue its restorative work, quietly, even after the treatment ends, in its own good time.\"},{\"kind\":\"settle\",\"text\":\"\"}],\"dimensions\":{\"orientation\":\"regulatory\",\"processing\":\"indirect_suggestive\",\"representation\":\"simulative\"}},{\"phase\":\"ENC\",\"source_id\":\"sn-0028\",\"segments\":[{\"kind\":\"say\",\"text\":\"Now you might let your awareness expand to the whole body again.\"},{\"kind\":\"beat\",\"text\":\"\"},{\"kind\":\"say\",\"text\":\"Notice the body breathing on its own. Notice the steady support beneath you, holding you.\"},{\"kind\":\"settle\",\"text\":\"\"}],\"dimensions\":{\"orientation\":\"regulatory\",\"processing\":\"direct_suggestive\",\"representation\":\"literal\"}},{\"phase\":\"REI\",\"source_id\":\"sn-0032\",\"segments\":[{\"kind\":\"say\",\"text\":\"You may like to take a few slower, easy breaths, in whatever way feels right.\"},{\"kind\":\"beat\",\"text\":\"\"},{\"kind\":\"say\",\"text\":\"Perhaps noticing the jaw softening, the shoulders releasing, the hands resting.\"},{\"kind\":\"settle\",\"text\":\"\"}],\"dimensions\":{\"orientation\":\"regulatory\",\"processing\":\"reflective\",\"representation\":\"literal\"}},{\"phase\":\"REI\",\"source_id\":\"sn-0033\",\"segments\":[{\"kind\":\"say\",\"text\":\"Whenever you are ready, you can bring your awareness fully back to the room.\"},{\"kind\":\"beat\",\"text\":\"\"},{\"kind\":\"say\",\"text\":\"Calm. Steady. Supported.\"},{\"kind\":\"settle\",\"text\":\"\"}],\"dimensions\":{\"orientation\":\"regulatory\",\"processing\":\"reflective\",\"representation\":\"literal\"}},{\"phase\":\"REI\",\"source_id\":\"\",\"segments\":[{\"kind\":\"say\",\"text\":\"Notice the sounds around you, the light, the surface beneath you, the people nearby.\"},{\"kind\":\"beat\",\"text\":\"\"},{\"kind\":\"say\",\"text\":\"You are here, calm, steady, and supported, ready for whatever comes next.\"},{\"kind\":\"settle\",\"text\":\"\"}],\"dimensions\":{\"orientation\":\"regulatory\",\"processing\":\"reflective\",\"representation\":\"literal\"}}]}"
+}

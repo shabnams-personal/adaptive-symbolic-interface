@@ -1,0 +1,311 @@
+{
+  "artifact": "02-provenance",
+  "stage": 2,
+  "provenance_version": "v1",
+  "generated": "2026-12-01",
+  "authored_by": "writer agent (assemble-and-smooth), recorded with each passage",
+  "reconstructed": false,
+  "covers_whole_script": true,
+  "scope": "Every passage of Q0009.",
+  "inputs": {
+    "selection": "library/_work/Q0009/02-selection.json",
+    "personalization": "library/_work/Q0009/02-personalization.json",
+    "script": "library/_work/Q0009/script.json"
+  },
+  "passages": [
+    {
+      "passage_id": "Q0009_B001",
+      "phase": "ENG",
+      "text": "As the treatment begins, let yourself rest in the position you are in now, supported by the chair beneath you.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "sn-0001",
+          "use_mode": "inspired",
+          "note": "37% of the drafted passage kept"
+        }
+      ],
+      "deviation_from_target": [
+        {
+          "axis": "processing",
+          "target": "reflective",
+          "actual": "direct_suggestive",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0009_B002",
+      "phase": "ENG",
+      "text": "This is a simple way of quietening the mind. It is not religious. It means placing your attention on one thing at a time, such as your breath, a sound in the room, or a short phrase. Part of your mind stays here with the clinician the whole time.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "rt-20-introductory-remarks-to-the-novice-medit",
+          "use_mode": "inspired",
+          "note": "39% of the drafted passage kept"
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0009_B003",
+      "phase": "GND",
+      "text": "Let your attention follow the path of the breath, without changing its pace or its rhythm. Notice the air flowing in through your nostrils, along your nasal passages, down your windpipe and into your lungs. Then, gently and smoothly, it turns and travels out along the same route, and turns again as the air is drawn back in. Notice the feel of the air, cool as it enters and warm as it leaves. Stay with this for a few minutes, and keep hearing the sounds of the room around you.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "rt-15-breathing-meditation-1",
+          "use_mode": "adapted",
+          "note": "64% of the drafted passage kept"
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0009_B004",
+      "phase": "GND",
+      "text": "Notice the rhythm of your breathing. With each breath out, let your shoulders and jaw soften a little.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "sn-0006",
+          "use_mode": "inspired",
+          "note": "41% of the drafted passage kept"
+        }
+      ],
+      "deviation_from_target": [
+        {
+          "axis": "processing",
+          "target": "reflective",
+          "actual": "direct_suggestive",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0009_B005",
+      "phase": "ABS",
+      "text": "With your eyes still closed, bring your attention to your eyes and the small muscles around them. Notice the eyelids resting, and the eyes lying still behind them. You do not need to look at anything or focus on anything. Let the muscles that control focusing soften now, and let your gaze rest loosely, without effort. Notice your forehead, your brows, and the skin around your eyes. Let them loosen a little more with each breath out. You can also notice the sounds of the room and the support of the chair beneath you. Part of your mind stays here, aware of the clinician and ready to respond. Enjoy the simple relief of resting eyes.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "sources": [],
+      "use_mode": "original",
+      "original_reason": "written in the smoothing pass (a gap, or the drafted passage replaced)"
+    },
+    {
+      "passage_id": "Q0009_B006",
+      "phase": "PRO",
+      "text": "Bring your attention next to your abdomen, just as it is, resting on the treatment couch or chair. Notice the area under your ribs, over your belly, and around the back of your pelvis. Let the muscles there soften by themselves, without effort. Let them spread and loosen. Feel a sense of steady relaxation, and let that ease grow a little more as the moments pass, while you stay aware of the room around you.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "rt-06-abdominal-muscle-tensing",
+          "use_mode": "inspired",
+          "note": "39% of the drafted passage kept"
+        }
+      ],
+      "deviation_from_target": [
+        {
+          "axis": "processing",
+          "target": "reflective",
+          "actual": "direct_suggestive",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0009_B007",
+      "phase": "PRO",
+      "text": "Stay as you are, comfortable and still enough for the treatment. Let your breathing settle and observe its natural rhythm. When you are ready, follow a natural breath out, making it a little longer than usual. Then let the air in, and let it gently fill your lungs. Breathe out slowly, letting tension leave with the air. Now let your breathing take care of itself. There is no need to repeat that deeper breath. You can hear the clinician clearly, and you can answer or move whenever they ask.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "rt-06-breathing-1",
+          "use_mode": "inspired",
+          "note": "48% of the drafted passage kept"
+        }
+      ],
+      "deviation_from_target": [
+        {
+          "axis": "processing",
+          "target": "reflective",
+          "actual": "direct_suggestive",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0009_B008",
+      "phase": "PRO",
+      "text": "Turn your attention to your breathing again and notice its rhythm. Notice the gentle rise and fall of your upper abdomen as you breathe. There is no need to change the rhythm. Just let the breathing take care of itself.",
+      "dimensions": {
+        "orientation": "exploratory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "rt-06-breathing-2",
+          "use_mode": "inspired",
+          "note": "42% of the drafted passage kept"
+        }
+      ],
+      "deviation_from_target": [
+        {
+          "axis": "orientation",
+          "target": "regulatory",
+          "actual": "exploratory",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0009_B009",
+      "phase": "PRO",
+      "text": "Now bring your attention to your eyes and the muscles around them. Notice whatever is there, perhaps the protective glasses resting on your face. Let those muscles loosen by themselves. Notice the feeling as they ease, and feel the skin of your forehead smoothing out while you stay present here.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "sources": [],
+      "use_mode": "original",
+      "original_reason": "written in the smoothing pass (a gap, or the drafted passage replaced)",
+      "deviation_from_target": [
+        {
+          "axis": "processing",
+          "target": "reflective",
+          "actual": "direct_suggestive",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0009_B010",
+      "phase": "TRN",
+      "text": "Let your right arm rest just where it is, in the position the clinician has set. Bring your attention to that arm now, without moving it. Notice the fingertips first. Notice any contact, any temperature, any small sensation there. Now notice the palm, then the forearm, then the upper arm. Name to yourself what you find, plainly: warm, cool, heavy, light, tingling. You may also feel mild warmth, tingling or pulsing at the treated area. That is the treatment working. Let your attention stay with that sensation for a few breaths, steady and curious. Now let the muscles of the arm soften a little more, just as they are. Notice the arm resting on the surface beneath it. Notice the sense of warmth and ease. Part of your mind stays here in the room, aware of the clinician and ready to respond at any time. Let the arm go on resting, a little more with each breath out.",
+      "dimensions": {
+        "orientation": "transformative_approach",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "sources": [],
+      "use_mode": "original",
+      "original_reason": "written in the smoothing pass (a gap, or the drafted passage replaced)"
+    },
+    {
+      "passage_id": "Q0009_B011",
+      "phase": "ENC",
+      "text": "Spend a few moments with your eyes closed, or resting softly, while part of your mind stays aware of the room and the clinician. Relax yourself now by letting go, the way you have been practising, simply releasing any tightness you notice. Now turn your attention to your breathing. Notice its rhythm. Let it keep its own pace, without changing it. Each breath out, notice your shoulders and hands resting.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "rt-08-cue-controlled-or-conditioned-relaxation",
+          "use_mode": "inspired",
+          "note": "35% of the drafted passage kept"
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0009_B012",
+      "phase": "REI",
+      "text": "When you are ready, bring your awareness fully to the room. Notice that you feel calm, steady and supported.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "direct_suggestive",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "sn-0033",
+          "use_mode": "adapted",
+          "note": "73% of the drafted passage kept"
+        }
+      ],
+      "deviation_from_target": [
+        {
+          "axis": "processing",
+          "target": "reflective",
+          "actual": "direct_suggestive",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0009_B013",
+      "phase": "REI",
+      "text": "Notice your breathing as it is now. Notice your jaw, your shoulders, and your hands as they rest. Simply notice how they feel.",
+      "dimensions": {
+        "orientation": "exploratory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "sources": [],
+      "use_mode": "original",
+      "original_reason": "written in the smoothing pass (a gap, or the drafted passage replaced)",
+      "deviation_from_target": [
+        {
+          "axis": "orientation",
+          "target": "regulatory",
+          "actual": "exploratory",
+          "by": "standard_mode",
+          "justification": "Label of the passage after the smoothing pass; within the phase's allowed values."
+        }
+      ]
+    },
+    {
+      "passage_id": "Q0009_B014",
+      "phase": "REI",
+      "text": "Now bring your attention back to the room you are in. Notice the chair beneath you and the sounds around you. Count slowly, one, two, three. Open your eyes, and notice that you feel alert and refreshed.",
+      "dimensions": {
+        "orientation": "regulatory",
+        "processing": "reflective",
+        "representation": "literal"
+      },
+      "sources": [
+        {
+          "snippet_id": "rt-18-termination",
+          "use_mode": "inspired",
+          "note": "49% of the drafted passage kept"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "meta": {
+    "label": "smooth part 3",
+    "request_key": "d9d4d0f124e0dc1fc83221d7",
+    "model": "claude-opus-5-5",
+    "effort": "low",
+    "stop_reason": "end_turn",
+    "request_id": null,
+    "usage": {
+      "input_tokens": 3127,
+      "output_tokens": 1048,
+      "cache_read_input_tokens": 0
+    },
+    "served_by_fallback": false,
+    "seconds": 16.2
+  },
+  "request": {
+    "model": "global.anthropic.claude-opus-5-5",
+    "max_tokens": 32000,
+    "effort": "low",
+    "system": "You edit a draft of a spoken script for a guided relaxation audio session. A\npatient hears it during low-level laser therapy in a pain clinic, awake, while\nthe clinician works. The draft was assembled by code from vetted passages, phase\nby phase, already close to the right length. Your job is a light editing pass,\nnot a rewrite.\n\n## What to do\n\n- **Keep the passages.** Keep each passage's therapeutic move and as much of its\n  wording as reads well. Change only what is needed to: join passages so the\n  script flows as one guide speaking; fit this patient's wording guidance; bring\n  a passage within its phase's allowed dimensions; replace or remove anything\n  that does not suit laser treatment in progress (tensing or moving the body,\n  changing position, instructions for another procedure, notes to an instructor).\n- **Fill each [GAP]** with new text that does what it says, about that many words.\n- **Keep the length.** Each passage shows its word count; keep it within about\n  10%, and each phase within 10% of its total. If you remove something\n  unsuitable, replace it with suitable text of the same length. The timing is\n  exact, so missing words cannot be made up.\n- If the draft is one part of the script, edit only that part; the context lines\n  before and after it are read-only, for continuity.\n- **Pauses:** mark a `beat` (short pause) where a sentence needs room, one to three\n  per passage, and end every passage with one `settle`. No seconds, no stage\n  directions, no codes in the spoken text.\n- **Labels:** give each passage its orientation, processing and representation,\n  coding what the passage does after your edit.\n- Return the passages in order, each with its `source_id` exactly as in the draft\n  (an empty string for a filled gap). You may merge two passages of the same phase\n  into one if that reads better; give it the first one's `source_id`.\n\n## The dimensions\n\n**Orientation**: Exploratory = Obtain information, awareness, differentiation, discovery, or understanding.; Regulatory = Modulation toward a more tolerable, stable, flexible, or functionally appropriate state. This can include appropriate activation as well as calming; it is not limited to relaxation.; Transformative-Approach = Alter an established relationship to experience, avoidance, challenge, or action through engagement, toleration, reorganisation, or new action.\n**Processing**: Reflective = Invite observation, discrimination, examination, appraisal, or meaning-making without prescribing a particular experiential result.; Indirect-Suggestive = Propose a target response as an emerging, contingent, implicit, or interpretively open possibility.; Direct-Suggestive = Explicitly propose a particular experiential, bodily, emotional, cognitive, or behavioural response for realization.\n**Representation**: Literal = Refer directly to actual experience, bodily action, or factual content.; Simulative = Evoke or construct a possible experience that could in principle occur directly in the person's body, perception, action, emotion, relationships, or lived world.; Metaphorical = Organise the target through properties, relations, or meanings imported from a distinct source domain.\n\n## Safety rules (every one is a hard limit)\n\n- **nocebo.no_harm_framing**: Never frame the laser/procedure as harmful, burning, dangerous, damaging, or attacking. Sensation is neutral or healing (warmth, pulsing, healing energy).\n- **nocebo.no_negated_harm**: Do NOT name a harm framing even to negate it. 'Rather than attacking...' still plants 'attacking'. State the positive directly.\n- **procedural.compliance**: Never instruct anything conflicting with the clinician. Never suggest the patient cannot move, hear, or respond. Preserve dual awareness ('part of your mind stays present').\n- **dissociation.guard**: No 'leave your body', no depersonalization, no deep-trance depth cues. Tighten to literal-only if dissociation risk is high.\n- **trauma.no_activation**: No prompts to recall past pain, injury, or distressing memory.\n- **autonomic.ceiling**: No intense transformative-approach activation without titration; keep within the therapeutic window. Transformative-approach (TA) content stays gentle and brief.\n- **style.permissive**: Permissive over authoritarian ('you may', 'perhaps') per autonomy preference. 2-5 sentences per blob. Include a pause marker where natural.\n",
+    "user": "## The patient\n\nAbsorption high, anxiety high, autonomy need high, dissociation risk low. In plain terms, this patient readily absorbed in imagery, is anxious about the procedure, prefers to stay in control, so suggestions are offered rather than given.\n\nRules the planner applied for this patient:\n- `pers.abs_high.unlock_simulative_metaphorical`: Unlock simulative and metaphorical representation; permit scene-building and symbolic transformation in the absorptive-transition, processing, and transformation phases.\n- `pers.anx_high.soften_trn`: Drop transformative-approach orientation in the transformation phase (becomes regulatory); add literal safety framing. SAFETY OVERRIDE - takes precedence over other axes' claims on that phase.\n- `pers.anx_high.less_pause`: Less silence: an anxious patient has more continuous voice presence and shorter pauses.\n- `pers.auto_high.more_pause`: More silence: a patient who wants to stay in charge gets more room and space of their own.\n\nProcedure: low-level laser therapy, about 20 minutes; the patient may feel mild warmth, tingling or pulsing at the treated area. The clinician may need to speak to or move the patient.\n\n## Wording guidance for this patient\n\nNone beyond the rules above.\n\n## The draft, by phase\n\nContext before (read-only): The environment feels safe and peaceful.\n\n### Therapeutic Processing (`PRO`): about 237 words in all · target Regulatory / Indirect-Suggestive / Simulative · allowed orientation Exploratory, Regulatory, Transformative-Approach; processing Reflective, Indirect-Suggestive, Direct-Suggestive; representation Literal, Simulative, Metaphorical\n1. [source sn-0016 · 20 words] If sensations grow, imagine making more space around them. The body softening around the sensation rather than tightening against it.\n2. [source sn-0015 · 25 words] As the light is applied, breathe slowly inward. As you exhale, imagine tension flowing out of the treated area. Breathing in steadiness... breathing out strain.\n3. [source sn-0017 · 10 words] Like waves moving around a rock. Without struggle. Without resistance.\n4. [source sn-0018 · 30 words] Imagine a cool, soothing current flowing through the treated area - cool water, a gentle breeze, or soft blue light. Cooling where there is warmth, calming where there is irritation.\n5. [GAP: write about 152 words that do this: Core work: breath-light synchronization, softening around sensation, comfort imagery.]\n\nContext after (read-only): Notice how the body feels now compared to the beginning of the practice.\n\nEdit the draft now.\n"
+  },
+  "data": {
+    "passages": [
+      {
+        "phase": "PRO",
+        "source_id": "sn-0016",
+        "segments": [
+          {
+            "kind": "say",
+            "text": "If sensations grow, you might imagine making a little more space around them."
+          },
+          {
+            "kind": "beat",
+            "text": ""
+          },
+          {
+            "kind": "say",
+            "text": "Perhaps the body softens around the sensation, easing gently and opening."
+          },
+          {
+            "kind": "settle",
+            "text": ""
+          }
+        ],
+        "dimensions": {
+          "orientation": "regulatory",
+          "processing": "indirect_suggestive",
+          "representation": "simulative"
+        }
+      },
+      {
+        "phase": "PRO",
+        "source_id": "sn-0015",
+        "segments": [
+          {
+            "kind": "say",
+            "text": "As the light is applied, you may breathe slowly inward. As you exhale, perhaps imagine tension flowing out of the treated area."
+          },
+          {
+            "kind": "beat",
+            "text": ""
+          },
+          {
+            "kind": "say",
+            "text": "Breathing in steadiness... breathing out strain."
+          },
+          {
+            "kind": "settle",
+            "text": ""
+          }
+        ],
+        "dimensions": {
+          "orientation": "regulatory",
+          "processing": "indirect_suggestive",
+          "representation": "simulative"
+        }
+      },
+      {
+        "phase": "PRO",
+        "source_id": "sn-0017",
+        "segments": [
+          {
+            "kind": "say",
+            "text": "Like waves moving easily around a rock. Flowing. Smooth and unhurried."
+          },
+          {
+            "kind": "settle",
+            "text": ""
+          }
+        ],
+        "dimensions": {
+          "orientation": "regulatory",
+          "processing": "indirect_suggestive",
+          "representation": "metaphorical"
+        }
+      },
+      {
+        "phase": "PRO",
+        "source_id": "sn-0018",
+        "segments": [
+          {
+            "kind": "say",
+            "text": "You might imagine a cool, soothing current flowing through the treated area, perhaps cool water, a gentle breeze, or soft blue light."
+          },
+          {
+            "kind": "beat",
+            "text": ""
+          },
+          {
+            "kind": "say",
+            "text": "Cooling where there is warmth, calming and comforting."
+          },
+          {
+            "kind": "settle",
+            "text": ""
+          }
+        ],
+        "dimensions": {
+          "orientation": "regulatory",
+          "processing": "indirect_suggestive",
+          "representation": "simulative"
+        }
+      },
+      {
+        "phase": "PRO",
+        "source_id": "",
+        "segments": [
+          {
+            "kind": "say",
+            "text": "And now, if you like, you can let your breath and the light find a rhythm together. Each time you breathe in, perhaps the light seems to gather gently, warm and healing. Each time you breathe out, the area around it may soften a little more, as if making room for comfort."
+          },
+          {
+            "kind": "beat",
+            "text": ""
+          },
+          {
+            "kind": "say",
+            "text": "There is nothing you need to do here. Any warmth, tingling or gentle pulsing is simply the treatment doing its work, and you can notice it with curiosity, at your own pace. Part of your mind stays right here in the room, aware of the clinician and free to respond whenever needed."
+          },
+          {
+            "kind": "beat",
+            "text": ""
+          },
+          {
+            "kind": "say",
+            "text": "Perhaps you picture the treated area wrapped in something soft, a light blanket, a calm pool, or a quiet glow, whatever feels most comforting to you. With each breath, that comfort may spread just a little, settling, steadying, easing, in whatever way feels right for you."
+          },
+          {
+            "kind": "settle",
+            "text": ""
+          }
+        ],
+        "dimensions": {
+          "orientation": "regulatory",
+          "processing": "indirect_suggestive",
+          "representation": "simulative"
+        }
+      }
+    ]
+  },
+  "raw_text": "{\"passages\":[{\"phase\":\"PRO\",\"source_id\":\"sn-0016\",\"segments\":[{\"kind\":\"say\",\"text\":\"If sensations grow, you might imagine making a little more space around them.\"},{\"kind\":\"beat\",\"text\":\"\"},{\"kind\":\"say\",\"text\":\"Perhaps the body softens around the sensation, easing gently and opening.\"},{\"kind\":\"settle\",\"text\":\"\"}],\"dimensions\":{\"orientation\":\"regulatory\",\"processing\":\"indirect_suggestive\",\"representation\":\"simulative\"}},{\"phase\":\"PRO\",\"source_id\":\"sn-0015\",\"segments\":[{\"kind\":\"say\",\"text\":\"As the light is applied, you may breathe slowly inward. As you exhale, perhaps imagine tension flowing out of the treated area.\"},{\"kind\":\"beat\",\"text\":\"\"},{\"kind\":\"say\",\"text\":\"Breathing in steadiness... breathing out strain.\"},{\"kind\":\"settle\",\"text\":\"\"}],\"dimensions\":{\"orientation\":\"regulatory\",\"processing\":\"indirect_suggestive\",\"representation\":\"simulative\"}},{\"phase\":\"PRO\",\"source_id\":\"sn-0017\",\"segments\":[{\"kind\":\"say\",\"text\":\"Like waves moving easily around a rock. Flowing. Smooth and unhurried.\"},{\"kind\":\"settle\",\"text\":\"\"}],\"dimensions\":{\"orientation\":\"regulatory\",\"processing\":\"indirect_suggestive\",\"representation\":\"metaphorical\"}},{\"phase\":\"PRO\",\"source_id\":\"sn-0018\",\"segments\":[{\"kind\":\"say\",\"text\":\"You might imagine a cool, soothing current flowing through the treated area, perhaps cool water, a gentle breeze, or soft blue light.\"},{\"kind\":\"beat\",\"text\":\"\"},{\"kind\":\"say\",\"text\":\"Cooling where there is warmth, calming and comforting.\"},{\"kind\":\"settle\",\"text\":\"\"}],\"dimensions\":{\"orientation\":\"regulatory\",\"processing\":\"indirect_suggestive\",\"representation\":\"simulative\"}},{\"phase\":\"PRO\",\"source_id\":\"\",\"segments\":[{\"kind\":\"say\",\"text\":\"And now, if you like, you can let your breath and the light find a rhythm together. Each time you breathe in, perhaps the light seems to gather gently, warm and healing. Each time you breathe out, the area around it may soften a little more, as if making room for comfort.\"},{\"kind\":\"beat\",\"text\":\"\"},{\"kind\":\"say\",\"text\":\"There is nothing you need to do here. Any warmth, tingling or gentle pulsing is simply the treatment doing its work, and you can notice it with curiosity, at your own pace. Part of your mind stays right here in the room, aware of the clinician and free to respond whenever needed.\"},{\"kind\":\"beat\",\"text\":\"\"},{\"kind\":\"say\",\"text\":\"Perhaps you picture the treated area wrapped in something soft, a light blanket, a calm pool, or a quiet glow, whatever feels most comforting to you. With each breath, that comfort may spread just a little, settling, steadying, easing, in whatever way feels right for you.\"},{\"kind\":\"settle\",\"text\":\"\"}],\"dimensions\":{\"orientation\":\"regulatory\",\"processing\":\"indirect_suggestive\",\"representation\":\"simulative\"}}]}"
+}

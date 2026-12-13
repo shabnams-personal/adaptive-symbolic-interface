@@ -11,15 +11,15 @@ The plan is solid for a prototype — the tech stack is appropriate, the structu
 
 **A. No "failed" status in the session state machine**
 
-The status enum is `scheduled | generating | ready | in_progress | completed | skipped`. If the OpenAI LLM or TTS call fails mid-generation, the session is permanently stuck in `generating`. Add `failed` as a status. The frontend needs to handle this too (show an error state and allow retry).
+The status enum is `scheduled | generating | ready | in_progress | completed | skipped`. If the script call or the Google Cloud TTS call fails mid-generation, the session is permanently stuck in `generating`. Add `failed` as a status. The frontend needs to handle this too (show an error state and allow retry).
 
 **B. `FastAPI BackgroundTasks` is fragile for this workload**
 
 Generating 3 LLM scripts + 3 TTS audio files will take 30–90 seconds per session. `BackgroundTasks` runs in the same process — if the server restarts, the job silently vanishes. For a prototype this is tolerable, but you need at minimum: (1) a `failed` status fallback with error capture, and (2) a retry endpoint (`POST /api/sessions/{id}/regenerate` or re-calling generate). Consider noting this as a known risk.
 
-**C. OpenAI TTS has a 4,096-character input limit per call**
+**C. Google Cloud TTS has a 5,000-byte limit per synthesize call**
 
-A 5–10 minute guided session script will likely exceed this. The plan doesn't mention chunking text or concatenating audio segments. This is a **hard technical blocker** — you'll need either `pydub`-based audio concatenation or a chunking strategy in `tts_service.py`. This should be explicitly addressed in the plan before Phase 4.
+A full session script will exceed this. `tts_service.py` splits the SSML under 4,500 bytes, calls Google Cloud TTS once per chunk, and joins the MP3s. Pauses are SSML `<break>` tags inside those requests.
 
 **D. Local audio file storage is risky**
 

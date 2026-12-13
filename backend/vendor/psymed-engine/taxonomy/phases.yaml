@@ -1,0 +1,166 @@
+# Psymedics — Phase Taxonomy
+# Version: v1
+# Updated: v2 — dominant_* values use the v2 dimension vocabulary (simulative,
+#   direct_suggestive, indirect_suggestive, transformative_approach).
+# Source of truth: docs/Comprehensive Framework - Adaptive Therapeutic Script
+#   Design and Runtime Evaluation.md  (Ch. 5 "Session Phases", Ch. 4.5
+#   "Macro-Phase Scope", Ch. 6.1 dominant configurations, Ch. 9.3 phase codes)
+#
+# Per archive/plan/EXECUTION-PLAN.md §2.1: the phase CODE is the stable identifier. Sequence
+# is `phase_order` scoped to a plan (§5.2 numbers phases 1-9; §17.4 renumbers the
+# SAME phases 1-7 for the abbreviated set). Store NO global phase number.
+#
+# §5.4 blesses abbreviated phase sets, so a plan omitting phases (e.g. the LLLT
+# mother template drops ATT and CON) is conformant, not a deviation.
+
+taxonomy_version: v2
+source_of_truth: "docs/Comprehensive Framework - Adaptive Therapeutic Script Design and Runtime Evaluation.md"
+
+# ---------------------------------------------------------------------------
+# Macro-phase scopes (Ch. 4.5) — the SECONDARY organization of the Subject Pool.
+# Subject selection cell = (representational basin from the R axis) x (macro scope).
+# A subject may appear in more than one scope (e.g. breath spans all three).
+# ---------------------------------------------------------------------------
+macro_scopes:
+  opening_and_grounding:
+    label: "Opening & Grounding"
+    phases: [ENG, ATT, GND]
+    typical_subjects: [breath, "body regions", "surface / contact", "safe place"]
+  absorption_and_processing:
+    label: "Absorption & Processing"
+    phases: [ABS, PRO, TRN]
+    typical_subjects: ["safe place", "the pain sensation", "healing light", "cool current", "symbolic transformations"]
+  integration_and_closing:
+    label: "Integration & Closing"
+    phases: [ENC, CON, REI]
+    typical_subjects: ["whole-body awareness", "continued healing", "the room", movement]
+
+# ---------------------------------------------------------------------------
+# The nine canonical phases (Ch. 5.2 functions/shifts; Ch. 6.1 dominant config).
+# `dominant_*` fields are the phase CENTROID, not a per-blob constraint — per
+# archive/plan/EXECUTION-PLAN.md §3.4, guards check DISTRIBUTION (is the envelope the plurality
+# code in the phase?), never per-blob identity. §17.4's own GND blobs mostly
+# diverge from its R/Rf/L envelope and that is correct.
+# ---------------------------------------------------------------------------
+phases:
+
+  ENG:
+    name: "Engagement & Framing"
+    canonical_index: 1
+    core_function: "Establish therapeutic field"
+    regulatory_shift: "Threat -> Safety"
+    operations: ["alliance formation", psychoeducation, "expectancy framing", consent, "therapeutic positioning"]
+    macro_scope: opening_and_grounding
+    dominant_orientation: [regulatory, exploratory]
+    dominant_processing: [reflective]
+    dominant_representation: [literal]
+
+  ATT:
+    name: "Attentional Organization"
+    canonical_index: 2
+    core_function: "Reduce cognitive fragmentation"
+    regulatory_shift: "Diffusion -> Coherence"
+    operations: ["attentional stabilization", orienting, "sensory focusing", "breath awareness", pacing]
+    macro_scope: opening_and_grounding
+    dominant_orientation: [exploratory]
+    dominant_processing: [reflective]
+    dominant_representation: [literal]        # "Literal -> Mild Imaginal" (Ch. 6.1)
+
+  GND:
+    name: "Self-State Regulation & Grounding"
+    canonical_index: 3
+    core_function: "Stabilize psychophysiological state"
+    regulatory_shift: "Dysregulation -> Regulation"
+    operations: [grounding, "paced breathing", PMR, "vagal regulation", containment]
+    macro_scope: opening_and_grounding
+    dominant_orientation: [regulatory]
+    dominant_processing: [reflective, direct_suggestive]
+    dominant_representation: [literal, simulative]   # "Literal + Embodied Imaginal" (Ch. 6.1)
+
+  ABS:
+    name: "Absorptive Transition"
+    canonical_index: 4
+    core_function: "Shift into experiential mode"
+    regulatory_shift: "Analytical dominance -> Absorptive engagement"
+    operations: [induction, "rhythmic pacing", "imagery transition", "attentional narrowing"]
+    macro_scope: absorption_and_processing
+    dominant_orientation: [regulatory, exploratory]
+    dominant_processing: [direct_suggestive, indirect_suggestive]
+    dominant_representation: [simulative]
+
+  PRO:
+    name: "Therapeutic Processing"
+    canonical_index: 5
+    core_function: "Activate therapeutic mechanisms"
+    regulatory_shift: "Static organization -> Active experiential processing"
+    operations: ["guided imagery", "symbolic processing", hypnosis, exposure, "emotional activation"]
+    macro_scope: absorption_and_processing
+    dominant_orientation: [exploratory, transformative_approach]
+    dominant_processing: [reflective, direct_suggestive, indirect_suggestive]
+    dominant_representation: [simulative, metaphorical]
+
+  TRN:
+    name: "Cognitive–Emotional Transformation"
+    canonical_index: 6
+    core_function: "Update meaning structures"
+    regulatory_shift: "Maladaptive prediction -> Adaptive reorganization"
+    operations: [reframing, reconsolidation, "symbolic reinterpretation", "corrective emotional experience"]
+    macro_scope: absorption_and_processing
+    dominant_orientation: [transformative_approach, regulatory]
+    dominant_processing: [reflective, indirect_suggestive]
+    dominant_representation: [metaphorical, literal]   # "Metaphorical -> Literal reintegration"
+
+  ENC:
+    name: "Behavioral Encoding"
+    canonical_index: 7
+    core_function: "Translate experience into action"
+    regulatory_shift: "State change -> Trait tendency"
+    operations: [rehearsal, cueing, anchoring, "implementation intentions", "behavioral conditioning"]
+    macro_scope: integration_and_closing
+    dominant_orientation: [regulatory]
+    dominant_processing: [direct_suggestive]
+    dominant_representation: [literal, simulative]    # "Literal + Procedural Imaginal"
+
+  CON:
+    name: "Consolidation"
+    canonical_index: 8
+    core_function: "Sustain neurocognitive integration"
+    regulatory_shift: "Temporary gains -> Stabilized adaptation"
+    operations: [homework, repetition, "ecological transfer", "self-practice"]
+    macro_scope: integration_and_closing
+    dominant_orientation: [regulatory, exploratory]
+    dominant_processing: [reflective, direct_suggestive]
+    dominant_representation: [literal, metaphorical]   # "Literal + Mild Metaphorical"
+
+  REI:
+    name: "Reintegration"
+    canonical_index: 9
+    core_function: "Restore ordinary adaptive orientation"
+    regulatory_shift: "Altered state -> Integrated selfhood"
+    operations: [debriefing, closure, reorientation, "exit grounding"]
+    macro_scope: integration_and_closing
+    dominant_orientation: [regulatory]
+    dominant_processing: [reflective]
+    dominant_representation: [literal]
+
+# ---------------------------------------------------------------------------
+# Named abbreviated phase sets (Ch. 5.4). A mother template picks one (or defines
+# its own subset). Ordinals are assigned per-plan from the chosen sequence.
+# ---------------------------------------------------------------------------
+abbreviated_sets:
+  brief_procedural:   [ENG, GND, ABS, PRO, REI]            # "10-15 min"
+  standard_imagery:   [ENG, ATT, GND, ABS, PRO, TRN, REI]  # "30-45 min"
+  full_hypnotherapy:  [ENG, ATT, GND, ABS, PRO, TRN, ENC, CON, REI]
+  mindfulness:        [ENG, ATT, GND, PRO, CON, REI]
+  # The LLLT mother template (§17.3) uses this 7-phase set:
+  lllt_procedure:     [ENG, GND, ABS, PRO, TRN, ENC, REI]
+
+# ---------------------------------------------------------------------------
+# ALIASES — phase names from the blob-table draft, resolved to canonical codes.
+# ---------------------------------------------------------------------------
+aliases:
+  orientation_and_consent: ENG        # blob-draft
+  induction: ABS                       # blob-draft; Ch. 5.3 ABS = "induction"
+  grounding: GND
+  reintegration: REI
+  engagement: ENG
