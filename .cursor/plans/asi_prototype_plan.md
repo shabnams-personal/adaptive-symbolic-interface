@@ -1313,7 +1313,7 @@ cd ..
 
 server {
     listen 80;
-    server_name your-domain.com;   # Or the static IP
+    server_name psymedics.ddns.net;
 
     # Frontend (built static files)
     location / {
@@ -1360,9 +1360,9 @@ sudo systemctl start asi-backend
 7. SSL with Let's Encrypt (if using a domain):
 
 sudo apt install -y certbot python3-certbot-nginx
-sudo certbot --nginx -d your-domain.com
+sudo certbot --nginx -d psymedics.ddns.net
 
-If using just the static IP (no domain), skip this -- the app will run on HTTP. For the demo period this is fine.
+If DNS is not pointed at the GCP static IP yet, fix No-IP first, then rerun certbot.
 
 Production .env differences
 
@@ -1370,7 +1370,7 @@ DATABASE_URL=postgresql://asi_user:your-db-password@localhost:5432/asi_prototype
 OPENAI_API_KEY=sk-...
 JWT_SECRET=<generate with: python3 -c "import secrets; print(secrets.token_hex(32))">
 CLINICIAN_INVITE_CODE=<your-shared-code>
-ALLOWED_ORIGINS=https://your-domain.com
+ALLOWED_ORIGINS=https://psymedics.ddns.net
 
 Deploying updates
 

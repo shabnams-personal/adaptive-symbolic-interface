@@ -138,7 +138,7 @@ export default function Dashboard() {
         <div className="mx-auto flex max-w-lg items-center justify-between">
           <div className="flex items-center gap-2.5">
             <BrandMark size="sm" />
-            <span className="font-display text-base font-semibold text-ink">ASI</span>
+            <span className="font-display text-base font-semibold text-ink">Psymedics</span>
           </div>
           <button
             onClick={handleSignOut}

@@ -132,7 +132,7 @@ export default function ClinicianDashboard() {
             <div className="flex items-center gap-2.5">
               <BrandMark size="sm" />
               <div>
-                <span className="font-display text-sm font-semibold text-ink">ASI Clinician</span>
+                <span className="font-display text-sm font-semibold text-ink">Psymedics Clinician</span>
                 {view === 'detail' && selectedPatient && (
                   <span className="ml-2 text-xs text-ink-soft">— {selectedPatient.first_name}</span>
                 )}

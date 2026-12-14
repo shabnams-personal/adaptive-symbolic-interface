@@ -342,7 +342,7 @@ export default function Onboarding() {
         <div className="asi-surface p-6 sm:p-7">
           {phase === 'basics' && (
             <div>
-              <h2 className="font-display mb-1 text-2xl font-semibold text-ink">Welcome to ASI</h2>
+              <h2 className="font-display mb-1 text-2xl font-semibold text-ink">Welcome to Psymedics</h2>
               <p className="mb-6 text-sm text-ink-soft">
                 Let&apos;s start with a few basics so sessions feel made for you.
               </p>

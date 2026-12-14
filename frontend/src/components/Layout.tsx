@@ -12,8 +12,8 @@ export default function Layout({
   children,
   maxWidth = 'md',
   showBrand = true,
-  brandTitle = 'ASI',
-  brandSubtitle = 'Adaptive Symbolic Interface',
+  brandTitle = 'Psymedics',
+  brandSubtitle = 'Personalized comfort practice',
 }: Props) {
   const widths = {
     sm: 'max-w-sm',

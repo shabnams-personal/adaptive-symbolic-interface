@@ -11,8 +11,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'voice-samples/*.mp3'],
       manifest: {
-        name: 'ASI — Adaptive Symbolic Interface',
-        short_name: 'ASI',
+        name: 'Psymedics',
+        short_name: 'Psymedics',
         description: 'Personalized pain management support system',
         theme_color: '#1d4ed8',
         background_color: '#ffffff',

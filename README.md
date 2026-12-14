@@ -1,4 +1,4 @@
-# ASI — Adaptive Symbolic Interface
+# Psymedics
 
 A patient-facing web app prototype for pain management through personalized symbolic interventions ("placebo boosters"). Designed for clinical trial use under clinician supervision.
 
@@ -123,9 +123,180 @@ Session audio files accumulate in `backend/media/sessions/`. Estimated ~3–5 MB
 
 ## Deployment
 
-See `.cursor/plans/asi_prototype_plan.md` for full GCP Compute Engine first-time deployment instructions.
+**Live site:** https://psymedics.ddns.net  
+**GCP project:** ASI (personal Google account)  
+**VM name:** `asi-prototype`  
+More detail also lives in `.cursor/plans/asi_prototype_plan.md`.
 
-Live site: **https://boost-care.ddns.net**
+> **DNS note:** No-IP may show your home IP (e.g. `174.164.37.18`) until you point
+> `psymedics.ddns.net` at the **GCP static IP** you create below. Do that after step 3.
+
+### First-time setup (recreate VM)
+
+#### 1. Create the VM (GCP Console, project ASI)
+
+1. [Compute Engine → VM instances](https://console.cloud.google.com/compute/instances) → **Create instance**
+2. Settings:
+   - **Name:** `asi-prototype`
+   - **Region / zone:** `us-west1` / `us-west1-a` (or closest to you)
+   - **Machine type:** `e2-small`
+   - **Boot disk:** Change → **Ubuntu 24.04 LTS**, **60 GB** balanced persistent disk
+   - **Firewall:** check **Allow HTTP** and **Allow HTTPS**
+3. Click **Create**
+
+#### 2. Reserve a static IP
+
+1. [VPC network → IP addresses](https://console.cloud.google.com/networking/addresses) → **Reserve external static address**
+2. **Name:** `asi-static-ip`, same region as the VM
+3. Attach it to `asi-prototype`
+4. **Copy the IP** (something like `34.x.x.x` — this is the one you need for DNS)
+
+#### 3. Point the domain at the VM
+
+In No-IP, set hostname **`psymedics.ddns.net`** → the **GCP static IP** from step 2  
+(not your laptop/home IP).
+
+#### 4. SSH into the VM
+
+In Compute Engine → VM instances, click **SSH** next to `asi-prototype`.
+
+#### 5. Initial server config (paste in the SSH window)
+
+```bash
+sudo apt update && sudo apt upgrade -y
+sudo adduser asi
+sudo usermod -aG sudo asi
+sudo ufw allow OpenSSH
+sudo ufw allow 'Nginx Full'
+sudo ufw enable
+```
+
+#### 6. Install dependencies
+
+```bash
+sudo apt install -y postgresql postgresql-contrib python3 python3-venv python3-pip nginx ffmpeg
+curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+sudo apt install -y nodejs
+```
+
+#### 7. PostgreSQL
+
+```bash
+sudo -u postgres createuser asi_user
+sudo -u postgres createdb asi_prototype -O asi_user
+sudo -u postgres psql -c "ALTER USER asi_user WITH PASSWORD 'CHOOSE_A_DB_PASSWORD';"
+```
+
+#### 8. Clone and build the app (as `asi`)
+
+Use a personal GitHub PAT if HTTPS asks for a password.
+
+```bash
+sudo su - asi
+git clone https://shabnams-personal@github.com/shabnams-personal/adaptive-symbolic-interface.git ~/asi-prototype
+cd ~/asi-prototype
+git checkout develop
+
+cd backend
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+nano .env
+```
+
+Set `.env` to (fill secrets; keep the domain as shown):
+
+```bash
+DATABASE_URL=postgresql://asi_user:CHOOSE_A_DB_PASSWORD@localhost:5432/asi_prototype
+OPENAI_API_KEY=sk-...
+GOOGLE_TTS_API_KEY=...
+JWT_SECRET=   # python3 -c "import secrets; print(secrets.token_hex(32))"
+CLINICIAN_INVITE_CODE=asi-clinician-2025
+ALLOWED_ORIGINS=https://psymedics.ddns.net
+```
+
+Then:
+
+```bash
+alembic upgrade head
+mkdir -p media/sessions
+deactivate
+cd ~/asi-prototype/frontend
+npm install
+npm run build
+chmod +x ~/asi-prototype/scripts/deploy-update.sh
+exit
+```
+
+#### 9. Nginx
+
+```bash
+sudo tee /etc/nginx/sites-available/asi >/dev/null <<'EOF'
+server {
+    listen 80;
+    server_name psymedics.ddns.net;
+
+    location / {
+        root /home/asi/asi-prototype/frontend/dist;
+        try_files $uri $uri/ /index.html;
+    }
+
+    location /api/ {
+        proxy_pass http://127.0.0.1:8000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 120s;
+    }
+}
+EOF
+
+sudo ln -sf /etc/nginx/sites-available/asi /etc/nginx/sites-enabled/
+sudo rm -f /etc/nginx/sites-enabled/default
+sudo nginx -t && sudo systemctl restart nginx
+```
+
+#### 10. systemd backend service
+
+```bash
+sudo tee /etc/systemd/system/asi-backend.service >/dev/null <<'EOF'
+[Unit]
+Description=Psymedics FastAPI Backend
+After=network.target postgresql.service
+
+[Service]
+User=asi
+WorkingDirectory=/home/asi/asi-prototype/backend
+Environment="PATH=/home/asi/asi-prototype/backend/venv/bin"
+EnvironmentFile=/home/asi/asi-prototype/backend/.env
+ExecStart=/home/asi/asi-prototype/backend/venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+sudo systemctl daemon-reload
+sudo systemctl enable asi-backend
+sudo systemctl start asi-backend
+sudo systemctl status asi-backend --no-pager
+```
+
+#### 11. HTTPS (Let's Encrypt)
+
+DNS must already point `psymedics.ddns.net` → the GCP static IP.
+
+```bash
+sudo apt install -y certbot python3-certbot-nginx
+sudo certbot --nginx -d psymedics.ddns.net
+```
+
+#### 12. Verify
+
+Open https://psymedics.ddns.net — you should see Psymedics.
 
 ---
 
@@ -176,6 +347,6 @@ chmod +x ~/asi-prototype/scripts/deploy-update.sh
 ### Run from your local machine (optional)
 
 ```bash
-gcloud compute ssh asi-prototype --zone=YOUR_ZONE \
+gcloud compute ssh asi-prototype --zone=us-west1-a \
   --command "sudo su - asi -c '~/asi-prototype/scripts/deploy-update.sh'"
 ```
